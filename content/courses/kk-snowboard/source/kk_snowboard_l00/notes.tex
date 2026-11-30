@@ -1,0 +1,475 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+\newcommand{\notetitle}{KK的单板技能体系}
+\newcommand{\notesubtitle}{第0课：先看懂全局，再学技巧}
+\newcommand{\noteauthors}{根据 B 站「那就试试kk」视频整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{那就试试kk}
+\newcommand{\videopublishdate}{2026年11月25日}
+\newcommand{\videoduration}{15分8秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1sXyEzREEf/}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+
+%% --- 正文内容开始 --- %%
+
+\section{先看懂全局：这张技能图要解决什么问题}
+
+单板学到换刃之后，最常见的麻烦往往不是「下一个动作叫什么」，而是不知道该按什么顺序练。讲者一开场就点出几类卡点：刚学会换刃，接下来该学什么；换刃本身稳了，一上陡坡却发怵；手机里收藏了 100 多个教程，越看越乱，练了很久仍停在瓶颈。他花了很多年才想明白：缺的通常不是更多技术，而是一套完整的系统，以及一张他把自己称为「科学到变态」的单板技能图。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_skill_map_full.jpg}
+\caption{讲者给出的单板进阶技能全图：自上而下由易到难，覆盖基础技能、流畅换刃，以及小回转、刻滑、平花/公园与大山野雪；左侧单独列出反脚滑行。\vtag}
+\end{figure}
+\srcnote{00:00:15--00:00:30}
+
+这张图要覆盖的范围，是从推坡的萌新到野雪大山、做一个业余爱好者所需要的技能。了解它，是为了对自己的能力有更清晰的认识，也是为了在进阶时少走弯路。讲者认为，系统性、针对性地练习，可以提高自己进步的速度。
+
+这张图同时还是他单板教学视频系列的整体框架。每一个子模块都可以在对应的详细教学视频里找到，因此也可以把它当作学习目录：时常翻一翻，找到自己的短板，再根据那一期的内容去练。本讲本身几乎不教具体技巧，目的是先把这张地图看懂。
+
+\begin{importantbox}{这一课的读法}
+先建立全局：六个主模块各自解决什么问题、它们之间如何衔接。然后再用目录对照自己，而不是把图上每一个动作名都当成下一堂必须立刻学会的课。
+\end{importantbox}
+
+\subsection{本章小结}
+
+进阶卡点往往来自缺少地图，而不是技巧不够多。接下来要问的是：这张图怎样分层，六个主模块各自通向哪里，以及如果条件允许，讲者会建议先走哪一条路。
+
+\section{六个主模块与建议的学习顺序}
+
+讲者把单板滑雪中从易到难的技能全部列出来，并分成几个模块。图的上方是基础技能：让完全不懂的小白，先做到在流畅的缓坡上做简单换刃。接着进入第二个模块——流畅的换刃，用来增加滑行中的稳定感和节奏感，从而更安全、快乐、自由地探索大山里基本上所有的雪道。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_skill_map_path.jpg}
+\caption{同一张技能图上的路径示意。完成流畅换刃后，既可以按「弯路」把基本功做扎实，也可以在条件允许时「直达」某个后续模块；图中示例从「核心带转」指向「滚刃练习」。\vtag}
+\end{figure}
+\srcnote{00:00:30--00:00:40}
+
+再往后是 4 个可以分头走的模块：搓雪小回转、刻滑、公园平花和野雪大山。讲者说，这 4 个模块的基础部分难度差不多，可以根据个人喜好和本地雪场的雪况，选择从哪一条路开始进阶。
+
+如果喜好和客观条件都不是大问题，他会给出一个明确建议：先从搓雪小回转开始，然后学习刻滑，把公园平花和大山野雪留在后面。原因是小回转和刻滑会练到非常多滑雪的基本功；把这些基本功精进以后，对其他模块的学习和进阶帮助很大。这两块也是所有欧美滑雪教练体系中，考试时要求最严格、最技术化、信息量最大的两个模块。
+
+\begin{importantbox}{建议顺序（前提是喜好和场地都允许）}
+先搓雪小回转，再刻滑；公园平花和大山野雪可以放在后面。若雪场条件或个人兴趣不允许，四个模块的基础部分也可以按实际情况选择入口，不必把建议顺序当成唯一合法路径。
+\end{importantbox}
+
+大山野雪和公园平花则更多考验在非标准滑行姿态下，身体的稳定性、平衡力，以及对雪板的控制。讲者还指出，这大约也是开始练习反脚滑行的时机：尽量让反脚跟上正脚的水平，对进阶有非常多的帮助。
+
+介绍完六个主模块之后，他花大约 10 到 20 秒的节奏，把每个子模块要掌握的核心技能过一遍，方便读者定位水平和发现短板。学习目录把课时数也写在了图上。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_learning_catalog.jpg}
+\caption{学习目录把技能图收成六个主模块，并标出课时数：基础技能 6、流畅换刃 6、平花/公园 13、小回转 5、刻滑 9、大山野雪 10。\vtag}
+\end{figure}
+\srcnote{00:00:45--00:00:58}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{llc}
+\toprule
+模块 & 在体系中的位置 & 目录中的课时 \\
+\midrule
+基础技能 & 从零到缓坡换刃 & 6 \\
+流畅换刃 & 稳定、节奏、探索大山的前提 & 6 \\
+搓雪小回转 & 建议优先的基本功主线 & 5 \\
+刻滑 & 建议紧随其后的基本功主线 & 9 \\
+平花/公园 & 非标准姿态下的控制 & 13 \\
+大山野雪 & 离开机压雪道的技术与安全 & 10 \\
+\bottomrule
+\end{tabular}
+\caption{六个主模块在讲者体系中的位置与目录课时。小回转另有第 6 课附加课，见后文。}
+\end{table}
+
+\subsection{本章小结}
+
+六个模块不是一份要一次吞下的技巧清单，而是一张分层地图。地基是基础技能和流畅换刃；若场地和兴趣允许，技术主线先走小回转再走刻滑；公园和野雪则更偏应用与风险。下面先把地基上的子模块看清楚。
+
+\section{地基：基础技能与流畅换刃}
+
+\subsection{基础技能：所有人的必经段}
+
+基础技能是所有接触单板的人都要经历的部分。讲者提醒：别看它达成的目标看起来简单，这一模块其实介绍了许多单板里的核心技能。作为运动的初体验，能否科学地学习、打好基础，从而安全而快乐地进步，会影响你是否喜欢并坚持下去。
+
+第一课从认识装备开始，主要分为 3 类。画面把「衣物」写得更具体，称作基础穿搭。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_equipment.jpg}
+\caption{基础技能第一课把装备分成三类：护具（头盔、护臀、护膝），基础穿搭（雪镜、面罩、手套，以及打底、中层、外壳），和滑行道具（雪鞋、固定器、雪板）。\vtag}
+\end{figure}
+\srcnote{00:03:00--00:03:15}
+
+接下来会第一次穿上雪板，尝试单脚和双脚的直滑降。关键是把重心放在板的正中间，让自己能站在雪板上稳定滑行。熟练掌握基础站姿之后，下一步是用推坡来控制速度：只需要调整立刃角度。立刃角度越高，阻力越大，速度越慢；反之亦然。
+
+学会推坡之后，要把速度控制和方向控制结合起来，练习斜滑降和落叶飘。推坡时如果重心均匀分布在两只脚上，两侧阻力一样，板就会直着朝坡下滑。若两脚的压力和立刃角度不同，一侧阻力更大，板就会向阻力小的方向走。熟练掌握重心在板头、板尾之间的转移，以及两只脚立刃角度的细微差别，就可以同时控制速度和方向。
+
+基础技能的最后一步是 J 型弯和换刃。练习 J 型弯时，只需在落叶飘的基础上，每一次让板头朝山下更多，直到能从直板朝山下的滑行转到 90 度，用前刃或后刃刹车停住。换刃更直接：熟练掌握 J 型弯之后，做一个前刃的 J 型弯，接一个后刃的 J 型弯，再接一个前刃的 J 型弯，以此类推，就学会换刃了。
+
+\subsection{流畅换刃：更安全地探索大山}
+
+学完基础之后，下一个进阶模块要让人更安全、更流畅地探索整个大山。目录上这一块是技能图的第 2/6，共六个课时。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_smooth_edge_intro.jpg}
+\caption{流畅换刃模块概览，共六个课时：灵活起伏、速度公式、核心带转、刃上平衡、折叠倾倒、适应地形。标题写明目标是更安全、更自由地探索整个大山。\vtag}
+\end{figure}
+\srcnote{00:04:28--00:04:38}
+
+灵活起伏这一课，学习用重心的上下移动给雪板加压、减压，让换刃过程更轻松，换刃结束之后稳定性更强。把这种加压减压带进换刃里，滑行会变得轻松、流畅。
+
+第二课是速度的四个要素：坡度、弯形、转弯半径和搓雪。它们如何影响滑行速度，以及如何在任何条件下控制其中 1 到多个要素，是这一课的核心。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_speed_four_factors.jpg}
+\caption{「速度的 4 个要素」：坡度（越陡越快）、弯形（J 型弯与 C 型弯）、转弯半径（大半径与小半径）、搓雪（走刃更快、搓雪更慢）。底部强调：在任何条件下，控制 1 到多个要素来控制速度。\vtag}
+\end{figure}
+\srcnote{00:05:15--00:05:25}
+
+接下来是核心带转，包括练习上半身静止的落叶飘，以及上半身静止的花瓣弯。这两个动作都可以激活腹肌、感受核心发力，再把这种感觉带到换刃之中，使换刃控制更快、更准确。
+
+再下一步是提高刃上平衡。讲者会详细讨论两种最常见的摔法——卡刃和倾倒。它们由完全不同的原因导致；把底层逻辑讲清楚后，再用一套练习的方法，让摔跤减少 90\%。
+
+\begin{warningbox}{不要把卡刃和倾倒当成同一种摔}
+讲者强调，这两种摔跤模式的原因并不相同。刃上平衡这一课要解决的，不是「少摔」这个口号，而是先分清机制，再对症练习。
+\end{warningbox}
+
+流畅换刃的最后一课开始挑战陡坡和复杂地形。他会讲到 4 种既常见、又被很多人觉得很难的地形：平地的窄路、黑道陡坡、摩擦力小的冰面，以及起伏不断的蘑菇。目标是讲清每种地形的难点和克服方法，帮助重建信心，从害怕变成享受。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_four_terrains.jpg}
+\caption{适应地形一课中的四种常见挑战：平地、陡坡、冰面和蘑菇（口播里更完整的说法是平地的窄路、黑道陡坡、摩擦力小的冰面，以及起伏不断的蘑菇）。\vtag}
+\end{figure}
+\srcnote{00:06:15--00:06:25}
+
+学到这里，讲者认为你已经拥有安全探索整个大山的所有技能。接下来需要的是增加雪时，把头脑里的知识转变成肌肉记忆。
+
+\subsection{本章小结}
+
+基础技能把人从装备和直滑降带到 J 型弯与换刃；流畅换刃则补上起伏、速度、核心、刃上平衡和地形适应。地基完成后，不是立刻去追公园或野雪里最显眼的动作，而是先决定四条进阶路径怎么走。
+
+\section{两条技术主线：搓雪小回转与刻滑}
+
+接下来 4 个模块可以同时开始，也可以按爱好选择。讲者先讲搓雪小回转：它是这 4 个模块中最基础的一块，也是学习过程中对其他模块帮助最大的一块。
+
+\subsection{搓雪小回转：更短、更快的转弯节奏}
+
+小回转，说白了就是在更短的距离、更快的节奏下，完成一个又一个转弯。它对换刃速度、控制能力和身体协调的要求都很高。模块里一共有五个子模块，另外还有一课附加课。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_short_turn_intro.jpg}
+\caption{搓雪小回转是技能图的第 3/6 块，五个课时为分离立刃、提前换刃、团身换刃、形变与回弹、上下身分离。右侧示意在较短路径里连续转弯并带起雪屑。\vtag}
+\end{figure}
+\srcnote{00:06:42--00:06:55}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_short_vs_long.jpg}
+\caption{同一段垂直距离里，大回转只完成 1 个弯，小回转可以完成 3 个弯，用来说明「更短的距离、更快的节奏」。\vtag}
+\end{figure}
+\srcnote{00:06:45--00:06:55}
+
+第一是分离立刃。核心是让前脚和后脚可以分开立刃：前脚先进入新的一侧刃，后脚仍留在旧的一侧刃上，把雪板稍微拧起来。这样换刃更灵活，也能在换刃的那一刻更早度过横板，更快开始控制雪板。
+
+第二是提前换刃。初学时往往等板头朝向山下再换刃，结果前半程弯没有控制，朝山下时加速过快，后半弯又减速过多，滑出来就是 J 型弯。提前换刃是在入弯 12 点的位置就换到新的一侧刃，把 J 型弯划成一个个 C 型弯，让上半弯也有更多控制，弯形更圆润，速度也更均匀。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_early_edge_JC.jpg}
+\caption{提前换刃的时机对比。J 型弯往往在 3 点、板头朝下才换刃；C 型弯则在入弯 12 点就换到新刃。\vtag}
+\end{figure}
+\srcnote{00:07:34--00:07:40}
+
+第三是团身换刃。它和进阶篇第一课所讲的加压减压、引身换刃不同：要从站起来的换刃，变成蹲下去的换刃。学习要点是在换刃时主动收腿，让雪板从身下快速穿过，而上半身的高度基本保持不变，这样换刃更快、更稳，也更灵活。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_yinshen_tuanshen.jpg}
+\caption{画面将「引身换刃」与「团身换刃」并置。后者在换刃时下肢明显屈曲（红圈标出），对应口播里「主动收腿、上半身高度基本不变」。\vtag}
+\end{figure}
+\srcnote{00:07:50--00:08:00}
+
+第四是上下身分离。先从标准的闭合站姿出发，也就是肩、胯和板在一个平面上的稳定姿态；再变成开放的上半身：上半身向前打开、一直朝着坡下，只用腿和雪板在身体两侧画圆，从而进一步增加换刃的灵活度。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_closed_stance.jpg}
+\caption{上下身分离的起点：标准闭合站姿，肩、胯、板在同一个平面。随后再过渡到上半身朝坡下、腿和板在两侧画圆。\vtag}
+\end{figure}
+\srcnote{00:08:08--00:08:16}
+
+最后一个练习是形变和回弹，讲者也称之为豚跳。入弯时压板头，弯中间压板腰，出弯时压板尾。这股重心转移的力量会在换刃时通过雪板的弹力，把人送入下一个弯。做好以后，就能很好地利用雪板弹性，并大量回收每次转弯中身体向上施压的力量，出现一种「雪板推着你滑」的感觉。讲者认为，这也是滑好蘑菇最重要的一个技能。小回转的最后一个第 6 课附加课，会重新回顾蘑菇地形，用来考验整个模块掌握的技能。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_flexion_rebound.jpg}
+\caption{形变与回弹（豚跳）：入弯压板头、弯中压板腰、出弯压板尾。右侧正面图标出板尾、板腰、板头的受力位置。\vtag}
+\end{figure}
+\srcnote{00:08:26--00:08:32}
+
+五个子模块过完后，仍然沿用整张技能图的用法：对照自己能做到哪一步，找到短板，再去看相应那一期的教学视频，做针对性练习。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_short_turn_checklist.jpg}
+\caption{小回转五个子模块的对照清单，用来定位短板并回到对应课时。\vtag}
+\end{figure}
+\srcnote{00:08:54--00:09:05}
+
+\subsection{刻滑：少转身体，多立刃}
+
+刻滑和搓雪小回转最大的区别，在于换刃过程中减少身体在水平方向的转动，增加立刃角度，更多地利用板刃自身的弧度带着你走。它和小回转一样，是非常练基本功的模块，总共有九个课时。
+
+首先是基础走刃：学会在刃上滑行，感受把重心压在板刃上时，板刃的侧切半径带着你走的感觉，并避免身体在水平方向转动、带动雪板旋转，从而导致搓雪。
+
+有了走刃基础，接下来两课学习如何立刃。直体倒伏是利用全身倾倒来立刃：把身体保持一条直线，整个人往弯内倾倒，让倾倒角度产生的向心力与转弯的离心力形成平衡，以完成每一个弯形。滚刃练习则是在不倾倒的情况下，通过身体的折叠来立刃；熟悉折叠立刃之后，要能迅速从一侧刃换到另一侧刃，并主动保持高立刃。讲者提到，这种倾倒和折叠的立刃方式，在单板提高篇的第五课也有详细介绍，这里是进一步把它用到刻滑中。
+
+之后三个课时调整姿态和动作，并与小回转中练过的内容相呼应：用开放站姿让上半身和胯朝前打开，极大增加换刃时的灵活性，这也是后面做前刃、后刃摸雪的基础；然后是团身和引身，感受换刃时不同的加压减压方式；最后是一顺和八字，看不同角度的固定器会对刻滑姿态和技术产生什么影响。
+
+最后三个课时进入刻滑的进阶和个人表达，包括大家最期待的前刃、后刃摸雪，以及如何在前面所有技术的基础上滑出自己的风格。同样，对照自己做到哪一步，再去看那一期视频，做针对性练习。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_carve_map.jpg}
+\caption{刻滑的九个课时：基础走刃、直体倒伏、滚刃练习、开放站姿、团身展身、一顺和八字，以及作为进阶与个人表达的前刃摸雪、后刃摸雪和个人风格。画面中的「团身展身」与口播里的「团身和引身」指向同一组加压减压练习。\vtag}
+\end{figure}
+\srcnote{00:10:30--00:10:45}
+
+\subsection{本章小结}
+
+小回转解决的是更短、更快节奏下的换刃与身体协调；刻滑则在换刃时少靠身体水平转动，多靠立刃和板刃弧度。两条线都是基本功，建议作为公园和野雪之前优先打牢的技术主线。
+
+\section{两条应用主线：公园平花与大山野雪}
+
+最后两个模块是大山野雪和公园平花。它们更多考验在非标准姿态下，身体的稳定性、平衡力和对雪板的控制。
+
+\subsection{公园平花：共同基础和三条线}
+
+公园平花一共有十三个课时。首先是所有动作共同的基础：弹跳、板头板尾平衡，以及旋转。所有公园和平花动作，都是这三项基础的结合。弹跳和旋转结合，就是常见的 180、360、720；板头板尾平衡和旋转结合起来，则是各种 butter 旋转技巧。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_jump_balance.jpg}
+\caption{公园平花的共同基础之一：弹跳（利用雪板弹性起跳）和板头/板尾平衡（只用板头或板尾支撑）。口播中的第三项基础是旋转。\vtag}
+\end{figure}
+\srcnote{00:11:12--00:11:18}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_jump_spin_720.jpg}
+\caption{弹跳加旋转，得到常见的 180、360、720。画面以跳起来转的俯视示意 720$^{\circ}$。\vtag}
+\end{figure}
+\srcnote{00:11:20--00:11:26}
+
+有了这些基础之后，可以分成 3 条线。第一是雪道上就能完成的平花，包括 butter、前后转的 180 和 360，以及侧空翻 tamedog。第二是道具，最主要的是箱式道具和横杆。第三是跳台：从直飞和抓板开始，到跳台的 360，最后是偏轴转的 cork。讲者明确划了一条边界：从这里再往上进阶，就属于专业选手的范围，那一部分不是他可以教给大家的。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_three_park_paths.jpg}
+\caption{公园平花的十三条进阶内容分成三条线。画面此刻展开的是第一条：雪道上就能完成的平花，包括 Butter、180/360 和侧空翻 tamedog；另外两条是箱式道具与横杆，以及从直飞与抓板到跳台 360、偏轴转 cork。\vtag}
+\end{figure}
+\srcnote{00:11:36--00:11:50}
+
+\begin{warningbox}{这一体系的上限}
+讲者把跳台偏轴转 cork 之后的内容，标成专业选手范围，并说明那已经超出他能够教授的部分。本讲给出的是业余爱好者可以沿着走的地图，不是职业训练大纲。
+\end{warningbox}
+
+\subsection{大山野雪：技术之外，更重安全和规划}
+
+讲者最喜欢的模块是大山野雪。离开了机压的雪道，雪况、地形、风险和滑行方式都会完全不一样，所以这一模块不光讲滑行技术，还有很大一部分是安全和规划，一共十个课时。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_backcountry_intro.jpg}
+\caption{大山野雪是技能图的第 6/6 块。标题写明：离开机压雪道，安全地探索野雪。\vtag}
+\end{figure}
+\srcnote{00:11:56--00:12:08}
+
+首先是基础滑行：学会在粉雪里浮起来、保持速度，练习粉雪基础的换刃，不让板头扎进雪里。然后是反拧和顺转，都是在不同情况下会用到的不同转弯方式。
+
+接下来 3 个课时都关于安全，也是整个模块最重要的部分。一是野雪的安全，即出发前和滑行中需要遵守的规则。二是装备的使用：野雪需要带什么、用哪些装备应对意外，以及这些装备怎么用。画面列出了雪崩信标、雪铲、探杆和雪崩背包，并给出「信标搜索 $\rightarrow$ 探杆定位 $\rightarrow$ 雪铲挖掘」的顺序。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20_avalanche_gear.jpg}
+\caption{野雪「装备和使用」一课列出的四件装备：雪崩信标、雪铲、探杆、雪崩背包，以及信标搜索、探杆定位、雪铲挖掘的使用顺序。\vtag}
+\end{figure}
+\srcnote{00:12:31--00:12:37}
+
+三是雪崩的风险和预防：用来判断一片坡能不能滑。判断因素在画面上写成坡度、雪况、天气和地形；画面还用不同坡度的示意（约 $38^{\circ}$ 与 $27^{\circ}$）配合风险条，说明条件变化时风险也会变化。讲者强调：永远不可能百分百避免雪崩风险，但至少可以在能力范围内把危险降到最低。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_21_slope_risk.jpg}
+\caption{「这片坡能不能滑」要综合坡度、雪况、天气和地形来判断。画面用坡度示意和风险条说明：永远不可能百分百避免雪崩风险。\vtag}
+\end{figure}
+\srcnote{00:12:40--00:12:48}
+
+\begin{warningbox}{野雪安全不是附加彩蛋}
+讲者把安全三课称作这个模块最重要的部分，并承认雪崩风险无法被完全消除。技能图在这里给出的是降低风险的意识和方法入口，不是「学会了技术就可以放心冲」的保证。
+\end{warningbox}
+
+再往后是滑行地形：如何处理常见障碍物，例如石头、树坑和悬崖这些经常会遇到的东西；小树林这一课则讲怎样在树林之间安全快乐地穿行。最后 3 个课时，是真正有组织地规划行程，包括路线规划、登山滑雪，以及在所有技术和安全意识的基础上展开更多自由式野雪。讲者说自己非常喜欢这个课时；虽然拍摄时才拍到第 2 期，但会慢慢准备，把高质量内容带给大家。
+
+\subsection{本章小结}
+
+公园平花建立在弹跳、板头板尾平衡和旋转之上，再分成雪道平花、道具和跳台三条线，并在 cork 之后停在业余可教的边界。大山野雪则把安全和规划放在与滑行技术同等、甚至更优先的位置。两条应用主线都依赖前面的基本功，也依赖读者按自己的场地和风险判断来选择入口。
+
+\section{总结与延伸}
+
+本讲虽然没有太多直接的技巧教学，讲者希望它能给单板学习过程提供一个整体框架。他用建楼作比：有了骨架、地基和全部结构，再往里面添加内容会容易得多，学习和进步也会更快。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_22_building.jpg}
+\caption{把技能体系比作建一座大楼：基础技能是地基，流畅换刃是结构，小回转、刻滑、公园平花与大山野雪构成上层骨架。有了这些结构，再往里面添加内容，学习和进步都会更快。\vtag}
+\end{figure}
+\srcnote{00:13:28--00:13:38}
+
+讲者说，这套单板技能体系结合了自己过去 20 年的滑雪经验，以及通过考核正式成为 CASI 与 BASI 双料教练过程中，所吸收的一些体系化教学优点，是他认为最适合大家用来学习进阶的框架。读者可以保存这套系统，一步一步稳扎稳打地练习，也可以在学习过程中找出自己缺少的那一块，再更有针对性地练习那一课。无论怎么使用，他都认为这对单板滑行进阶会有很多帮助。技能图上的课时，当时已经更新了差不多七八成（约 70\%--80\%），后面的内容也会继续做完。
+
+视频结尾还有一句他的频道口号：「世界是个草台班子，不如你我那就试试。」片尾在阿尔卑斯山深秋的景色前收束：再过不到 1 个月，树叶会落尽，大雪将把整座山覆盖，所以趁封山之前看一眼这片秋景。这与教学内容无关，却把它的使用情境说得很清楚——这是给即将或正在雪季里进阶的人用的一张地图。
+
+本讲义据此整理出可以带走的几条决策：
+
+\begin{itemize}
+\item 先用技能图定位，再决定下一堂课练什么；不要只靠收藏更多教程来克服混乱。
+\item 地基是基础技能和流畅换刃。没有它们，后面的模块缺少稳定的速度控制、换刃节奏和地形适应。
+\item 若兴趣和雪场条件允许，技术主线优先走搓雪小回转，再走刻滑；这两条是基本功，也对其他模块帮助最大。
+\item 公园平花先抓住弹跳、板头板尾平衡和旋转这三项共同基础，再选择平花、道具或跳台；cork 以上被讲者划在专业范围之外。
+\item 大山野雪把安全与规划放在最重要的位置：规则、装备和雪崩判断，优先于更自由的地形与行程。
+\item 反脚要尽早跟上正脚；对照目录找短板，比按兴趣随机跳课更符合这张图的用法。
+\end{itemize}
+
+\end{document}

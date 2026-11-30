@@ -1,0 +1,64 @@
+{
+  "id": "kk-snowboard",
+  "title": "KK的单板技能体系",
+  "institution": "那就试试kk",
+  "term": "2026",
+  "description": "B 站「那就试试kk」单板教学系列的技能体系总览（第 0 课）：先看懂全局，再学技巧。根据哔哩哔哩 BV1sXyEzREEf 整理。",
+  "tags": [
+    "单板",
+    "滑雪",
+    "Bilibili"
+  ],
+  "featured": true,
+  "items": [
+    {
+      "file": "kk_snowboard_l00_zh.pdf",
+      "title": "第 0 课 · 先看懂全局，再学技巧",
+      "order": 0,
+      "expected_pages": 20,
+      "duration_minutes": 15,
+      "instructor": "那就试试kk",
+      "source_url": "https://www.bilibili.com/video/BV1sXyEzREEf/",
+      "source_label": "哔哩哔哩",
+      "meta": "那就试试kk · 15min · 20页",
+      "web_source": {
+        "tex": "source/kk_snowboard_l00/notes.tex",
+        "sha256": "1dcb0597651c7dca263c9a39ddf4fc2ed26aef62655fe5892d11c6045a4317fb",
+        "pdf_sha256": "28f5aa189c9d12ea512a75eb830d3f6e64b45b87b6c908c57e1287b276b93c94",
+        "expected": {
+          "chapters": 6,
+          "figures": 22,
+          "images": 22,
+          "callouts": 5,
+          "tables": 1,
+          "math": 5,
+          "time_tokens": 44
+        },
+        "resources": {
+          "figures/fig_01_skill_map_full.jpg": "a189a17f7331ce6bda48d4ee0205bc05959eefdffaee3c54cdea850d3e962762",
+          "figures/fig_02_skill_map_path.jpg": "0fd1208e72b8112206d8e33b6f2849f9ec039cb3a4b7b6246ed1631537d5f62d",
+          "figures/fig_03_learning_catalog.jpg": "c6aee6e0b8ecdcb6595c4375767e236026451aba84f1f3039c7fa3e0be9a76f3",
+          "figures/fig_04_equipment.jpg": "62d55cc2e5831e9a22d85f287cf6234d59a01f3179fba0d89608db8b64bbebef",
+          "figures/fig_05_smooth_edge_intro.jpg": "7aba1a34b753feaf528780818f6a5a775d8bc61361bc6277327efc1bc397c9fa",
+          "figures/fig_06_speed_four_factors.jpg": "0e1636d929511eaf25283e375f1519603d30af8954b12e39be10db7b09262a17",
+          "figures/fig_07_four_terrains.jpg": "db189b77332f426e782efd50c8bbaa0ea27b62a79eb4d57954e1b3ce1137817e",
+          "figures/fig_08_short_turn_intro.jpg": "edcce3ef94d2c079750c50166aafe3e5f60d5f672d6f65d8696ccd136fa3141d",
+          "figures/fig_09_short_vs_long.jpg": "555fea522b9ab8825e16aafb68beb37efb2923e35a0ead25465804bc24e84336",
+          "figures/fig_10_early_edge_JC.jpg": "6e5e00e04ceeac8d67f0cb8dca8b423ac861bd1ce006b2f09aeefd7fe9684099",
+          "figures/fig_11_yinshen_tuanshen.jpg": "d9eb4b90ec9958ec2ced3953afe53f481844ef71249454e3e79fc309552576ed",
+          "figures/fig_12_closed_stance.jpg": "427314e4354e66b6dffcba503f022c4ac1b4e1f9777c334d6e9cc68e030ff03b",
+          "figures/fig_13_flexion_rebound.jpg": "db5a4db20013c76a0ca9728c1065152f92f1e4652ea1a4c29cd3cdae9530df9b",
+          "figures/fig_14_short_turn_checklist.jpg": "3c07908669691a65a20c88cf3a944991cb3064afafeb415e76680c854d1c64dd",
+          "figures/fig_15_carve_map.jpg": "91b5deb9a2db234f96106666231f268df88cd8f8e13aeced4e880725d8a274b5",
+          "figures/fig_16_jump_balance.jpg": "15a1e3f68978108631b622235026b6776d52a4213bc3456df4bdf4574c457ec9",
+          "figures/fig_17_jump_spin_720.jpg": "f4ab7aea8a09a9c536c8ac8dbd8054ff0303ab3a23596d596c4abb9fb6707322",
+          "figures/fig_18_three_park_paths.jpg": "9f1c510fa3094a5f67f71812afc9fdb6337e48c0e4aea2bb771c7679b68b5b9b",
+          "figures/fig_19_backcountry_intro.jpg": "1bdf9e712c7bd37480f45696414d09537a9c5ee19104fe68d13e507b13270d17",
+          "figures/fig_20_avalanche_gear.jpg": "7ad7fb0debbbdee651c10b36ffb4df3d395b396b9fc7415d5d751c68e9e5d77f",
+          "figures/fig_21_slope_risk.jpg": "e87c5a2323fa18dc5c8869141a38f385296f03986e64529d00fbebfb6f24ca1a",
+          "figures/fig_22_building.jpg": "3bc4a02da8be31afcf64fef25575816ad1a497d2086e04d4a67178ef408344c1"
+        }
+      }
+    }
+  ]
+}
