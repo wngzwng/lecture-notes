@@ -1,0 +1,215 @@
+\documentclass[a4paper]{article}
+\IfFileExists{ctex.sty}{\usepackage[fontset=fandol]{ctex}}{\usepackage{fontspec}\XeTeXlinebreaklocale "zh"}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox,listings,hyperref,booktabs,array,subcaption,float,needspace,tikz}
+\newtcolorbox{knowledgebox}[1]{enhanced,colback=blue!5!white,colframe=blue!75!black,colbacktitle=blue!75!black,coltitle=white,fonttitle=\bfseries,title={#1},attach boxed title to top left={yshift=-2mm,xshift=2mm},boxrule=1pt,sharp corners}
+\newtcolorbox{importantbox}[1]{enhanced,colback=yellow!10!white,colframe=yellow!80!black,coltitle=black,fonttitle=\bfseries,title={#1},sharp corners}
+\newtcolorbox{warningbox}[1]{enhanced,colback=red!5!white,colframe=red!75!black,colbacktitle=red!75!black,coltitle=white,fonttitle=\bfseries,title={#1},sharp corners}
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+\newcommand{\notetitle}{两侧移动步法}
+\newcommand{\notesubtitle}{集美大学国家级精品课《羽毛球》第12.1讲}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（源课程：集美大学；本讲出镜主讲：陈莉琳）}
+\newcommand{\videopublishdate}{2026-09-29（Bilibili 上传）}
+\newcommand{\videoduration}{8分53秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1NHaH6nE1i?p=24}
+\newcommand{\videocoverpath}{cover.jpg}
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}\vspace{0.3cm}
+{\large \notesubtitle\par}\vspace{0.5cm}
+{\large \noteauthors\par}\vspace{0.3cm}
+{\large \notedate\par}\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth,colback=black!2!white,colframe=black!60,sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{两侧移动是从中心向左右边线移动的中场步法}
+
+上网步法之后，这一讲介绍中场的两侧移动步法。出镜主讲仍是陈莉琳。课件定义：指从中心位置向左、右两侧边线移动的步法。口播作：中场两侧移动步法是在球场的中心位置，向身体的右侧或者左侧移动。课件落在“向左、右两侧边线”，口播落在“向身体的右侧或者左侧”，两边并记。口播还补了一句课件没有写上的话：它有主动和被动的两种。这一句只在口播里出现，笔记记下有这两种，不把后面的接杀或腾空突击强行标注成哪一种。
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_01_def.jpg}
+\caption{课件定义两侧移动步法指从中心位置向左、右两侧边线移动的步法。口播作在球场中心位置向身体的右侧或者左侧移动。\vtag}
+\end{figure}
+\srcnote{00:00:26--00:00:46}
+
+\section{按来球方向分成4种：正手、反手接杀和正手、头顶突击}
+
+分类页标题仍是“视对方来球方向不同”。15秒取帧格在 1:00 只拍到前两支——正手接杀球、正手起跳腾空突击；完整的四支要到 1:16 才出齐，由该时刻补抽。四支依次是：正手接杀球，正手起跳腾空突击，反手接杀球，头顶起跳腾空突击。口播也是先提到正手的起跳腾空突击，再提到左侧一般用头顶突击，然后先讲接杀球。收束时把本讲收成两类：接杀球的步法，和起跳腾空突击的步法。分类页按方向拆成4种，收束按任务收成2大类，两边都保留。
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_02_class.jpg}
+\caption{完整分类页写视对方来球方向不同，共4种：正手接杀球、正手起跳腾空突击、反手接杀球、头顶起跳腾空突击。15秒格只拍到前两支，由 1:16 补抽。\vtag}
+\end{figure}
+\srcnote{00:00:58--00:01:20}
+
+\section{右侧一步蹬跨接杀：重心要低，注意脚尖朝向}
+
+先介绍接杀球。右侧第一种，课件标题作“蹬跨步接杀球步法（一步）”。口播也称一步的蹬跨接杀球。准备做好后，向右侧方向跨出接球。这时候要注意脚尖朝向，以及重心的位置：因为是接杀球，重心要低。接完球以后，身体还原，回到中场位置；跨出去再回动。和上一讲上网弓箭步相比，这里同样是持拍手一侧脚跨出去接球，但中场接杀要把重心降得更低，才能对得上对方杀下来的球。脚尖朝向要跟着来球侧面打开，否则跨出去以后髋转不过来，拍面也对不准。口播在右侧一步里把“脚尖朝向”和“重心要低”连在一起讲，不是两件无关的事：脚尖不打开，重心降不稳；重心不降，接杀就只能在高位挡一下，质量会差，也接不上前面接杀技术里讲过的放网、勾对角或挑后场。跨完立刻还原回中场，则是四个环节里的回动，避免人停在边线被下一拍拉开。
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_03_fh_one.jpg}
+\caption{课件标题作蹬跨步接杀球步法并标出一步。用于右侧距离较近的接杀。\vtag}
+\end{figure}
+\srcnote{00:01:20--00:02:02}
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_04_fh_one_demo.jpg}
+\caption{右侧一步蹬跨接杀演示。口播强调注意脚尖朝向，因为是接杀球重心要低；接完身体还原回到中场再回动。本图由 2:20 补抽。\vtag}
+\end{figure}
+\srcnote{00:02:02--00:02:36}
+
+\section{右侧两步：垫步加跨步再蹬跨}
+
+第二种，课件标题作“垫步加跨步接杀球步法”，标题本身没有标步数；口播明确说这是两步的、再加上跨步接杀球。准备姿势做好，启动后：右脚往右侧方向迈出一小步，紧接着并一步，然后蹬跨接杀，接完回到中心位置。口播按“一、二，接杀，回动”来数，后又说成“垫一步蹬转，回动”。并一步就是把后脚跟上，再蹬跨出去，用在一步蹬跨够不着的距离上。这是右侧的接杀球步法。口播先说“并一步，然后蹬跨接杀”，后又说“垫一步蹬转”，指的都是这一种两步：先垫或并，再蹬跨，不要听成两种不同的步法。
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_05_fh_pad.jpg}
+\caption{课件标题作垫步加跨步接杀球步法，未标步数；口播介绍为两步，右脚迈一小步再并一步，然后蹬跨接杀。\vtag}
+\end{figure}
+\srcnote{00:02:36--00:02:51}
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_06_fh_pad_demo.jpg}
+\caption{右侧垫步加跨步接杀演示：启动后右脚往右侧迈出一小步，紧接着并一步，然后蹬跨接杀，再回中心。本图由 3:08 补抽。\vtag}
+\end{figure}
+\srcnote{00:02:51--00:03:21}
+
+\section{左侧一步接杀有2种迈法，都成弓箭步、反手握拍}
+
+左侧的接杀球步法也是有两种。一步里面又分两种迈法：有左脚迈出去接杀，还有右脚迈出去接杀。若是左脚，就左脚往左侧迈出去，同样呈弓箭步，脚尖朝着侧面，持拍手反手握拍接杀，再回动。这是左脚迈出去的一步接杀。还有一种是右脚往这个方向迈出去的一步接杀球动作。左侧演示页标题仍写作“蹬跨步接杀球步法”，没有另标“反手”或步数。和上网那一讲的弓箭步对得上：脚尖朝外（这里说朝着侧面），持拍手一侧脚在前；不同的是左侧接杀要转成反手握拍，才能对着左边杀过来的球。
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_07_bh_one.jpg}
+\caption{左侧蹬跨步接杀球步法演示页。口播称左侧一步有2种迈法：左脚迈出去，或右脚迈出去。\vtag}
+\end{figure}
+\srcnote{00:03:21--00:03:38}
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_08_bh_leftfoot.jpg}
+\caption{左脚往左侧迈出的一步接杀：同样呈弓箭步，脚尖朝着侧面，持拍手反手握拍接杀，再回动。本图由 3:48 补抽。\vtag}
+\end{figure}
+\srcnote{00:03:38--00:03:59}
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_09_bh_rightfoot.jpg}
+\caption{右脚往左侧方向迈出的一步接杀球动作。口播称这也是一步的接杀。本图由 4:08 补抽。\vtag}
+\end{figure}
+\srcnote{00:03:59--00:04:16}
+
+\section{左侧两步：左脚先迈，右脚再跨成弓箭步}
+
+两步的也是在左场区。启动完以后，左脚往左侧迈出一步，紧随着右脚往左侧跨出去，成弓箭步接杀球，然后回动。口播按“一、二，回动”来数。演示页标题同样是“垫步加跨步接杀球步法”。和右侧两步相比，方向改到左边，最后一步仍要落成弓箭步，握拍则是反手。左脚先迈是为了把位置抢出来，右脚再跨，持拍手一侧脚才能到前面去接杀。
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_10_bh_two.jpg}
+\caption{左侧垫步加跨步接杀球步法演示页。口播作左场区的两步接杀。\vtag}
+\end{figure}
+\srcnote{00:04:16--00:04:25}
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_11_bh_two_demo.jpg}
+\caption{左侧两步接杀演示：启动后左脚往左侧迈出一步，紧随着右脚往左侧跨出去，成弓箭步接杀球，然后回动。本图由 4:25 补抽。\vtag}
+\end{figure}
+\srcnote{00:04:21--00:04:41}
+
+\section{起跳腾空突击：右侧称正手，左侧称头顶}
+
+接下来是起跳腾空突击步法。根据球的位置：在身体的右侧、往右场右侧方向移动，叫做正手起跳腾空突击步法；球在身体的左侧方向，叫做头顶起跳腾空突击步法。根据球的距离远近，同样有一步、两步起跳腾空突击。这和分类页上的“正手起跳腾空突击”“头顶起跳腾空突击”对得上。突击是带进攻性的中场击球，步法要先把人送到侧向的击球点，再起跳把击球点抬高。
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_12_jump_fh.jpg}
+\caption{正手起跳腾空突击。口播：球在身体右侧、往右场移动时用这一步法；按远近同样有一步、两步起跳腾空突击。\vtag}
+\end{figure}
+\srcnote{00:04:41--00:05:26}
+
+\section{正手一步突击即单脚起跳，可单脚或双脚落地}
+
+先介绍正手的一步。右脚往右侧方向迈出一步，紧接着重心往右边、往右侧倾斜，再蹬，然后回来。口播说明：其实这个一步起跳腾空突击步法，也就是通常所说的单脚起跳、单脚落地，或者单脚起跳、双脚落地的这个步法。准备后右脚迈出一步再蹬，可以单脚起跳、单脚落地，也可以单脚起跳、双脚落地，再回动。这是在右场区起跳腾空突击。落地的时候要注意：身体重心是落在右腿上，右脚支撑着身体的重心；为了回动，重心要迅速地往左边、也就是往左腿上移动，然后回动，才便于回动。重心如果还停在右腿上，人就会被“钉”在右侧，下一拍回中心会慢半拍。演示页标题作“正手起跳腾空突击 / 一步起跳突击”。
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_13_jump_fh_one.jpg}
+\caption{正手一步起跳突击演示页。右脚往右侧迈出一步，重心右倾再蹬；即通常所说的单脚起跳，可单脚落地或双脚落地。落地重心在右腿，回动时迅速移到左腿。\vtag}
+\end{figure}
+\srcnote{00:05:26--00:06:36}
+
+\section{头顶突击仍用正手握拍，尽量左脚起跳}
+
+头顶起跳腾空突击在左场区采取头顶的位置击球，握拍还是正手握拍。这时候除了脚要注意——要左脚发力，也就是左脚蹬地向侧面起跳——还要注意手上的动作：持拍手引拍的时候，把球拍放在身体的头的上方；拍框、掌心朝前，拍面平的朝前，便于突击点杀。一步的左侧起跳腾空突击，是左脚迈出去直接起跳；重心再向右腿方向移动，然后还原到中心位置。演示页标题作“头顶起跳腾空突击 / 一步起跳突击”。
+
+两步的最后起跳仍然靠左脚。口播解释原因：在左侧球的速度比较快，就在头顶位置，要把球迅速击到对方的网的前下方，也带有进攻性；所以左边为了扩大击球的范围，尽量采取左脚起跳。两步做法：左脚迈出一小步，右脚迅速地并一步以后，靠左脚起跳，再回动。口播按“一、二，蹬，回动”来数。演示页标题作“头顶起跳腾空突击 / 二步起跳突击”。拍在头上方、掌心朝前，是为了在腾空的最高点把球向下压到对方网前，而不是把球挑高；左脚起跳则是为了在左侧把击球范围撑开。
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_14_jump_oh.jpg}
+\caption{头顶起跳腾空突击。左场区仍用正手握拍；左脚蹬地向侧面起跳；引拍把球拍放在头的上方，拍框、掌心朝前，拍面平的朝前。\vtag}
+\end{figure}
+\srcnote{00:06:36--00:07:17}
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_15_jump_oh_one.jpg}
+\caption{头顶一步起跳突击：左脚迈出去直接起跳，再把重心向右腿方向移动，还原到中心位置。\vtag}
+\end{figure}
+\srcnote{00:07:17--00:07:44}
+
+\Needspace{28\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_16_jump_oh_two.jpg}
+\caption{头顶二步起跳突击：左脚迈出一小步，右脚迅速并一步，再靠左脚起跳回动。口播称左侧为扩大击球范围尽量采取左脚起跳，把球迅速击到对方网的前下方。\vtag}
+\end{figure}
+\srcnote{00:07:44--00:08:27}
+
+\section{先按任务选接杀或突击，再按场区和远近选步数}
+
+两侧移动步法可以先按任务来选：对付杀过来的球，用接杀步法；要主动下压、带进攻性，用起跳腾空突击。再按来球方向选场区：右侧接杀用正手蹬跨或垫步加跨步，左侧接杀转成反手握拍，一步可以左脚迈也可以右脚迈，两步则左脚先迈、右脚再跨，都要落成弓箭步、脚尖朝侧面。突击在右侧叫正手，在左侧叫头顶，但头顶仍用正手握拍；按远近走一步或两步。正手一步就是通常说的单脚起跳，落地可以单脚或双脚，重心先在右腿，回动时迅速移到左腿。头顶要左脚蹬地向侧面起跳，拍在头上方、掌心朝前，把球打到对方网前下方；两步时左脚垫一小步、右脚并一步，仍然靠左脚起跳。接杀时重心要低，突击时重心要送出去再收回中心。口播还提到主动和被动两种，课件没有写成对应条目，记下即可。今天这一讲介绍的就是中场两侧移动步法：接杀球的步法，和起跳腾空突击的步法。和前面几讲对看，两侧移动把已经学过的动作接到了中场的左右边线上。接杀技术那一讲把回击分成放网前、勾对角、挑后场和抽球，并要求击球点尽量在体前、不要偏到身后；本讲补的是怎么把人送到那个击球点：右侧一步蹬跨或两步垫跨，左侧一步两种迈法或两步左迈右跨，都要重心低、落成弓箭步。上网那一讲的弓箭步要领——右脚后跟先着地、脚尖朝外、左脚内侧支撑、左手后摆——在中场接杀上仍然用得上，只是左侧还要转成反手握拍。后退步法里起跳的3种（单脚起跳双脚落地、双脚起跳双脚落地、交换腿起跳）在这里也出现了对应：正手一步突击被明确说成通常所说的单脚起跳，落地可以单脚也可以双脚。突击和接杀的差别在任务：接杀是把杀过来的球处理好，重心低；突击是把球迅速压到对方网的前下方，带进攻性，所以要起跳、要把拍举到头上方。左场区无论接杀还是头顶突击，都比右场区更吃转体和发力脚的选择——接杀换反手握拍，突击则尽量左脚起跳以扩大范围。
+
+\end{document}

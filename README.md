@@ -7,13 +7,14 @@
 
 [**在线阅读 →**](https://wngzwng.github.io/lecture-notes/) · [English](README.en.md)
 
-当前目录收录个人笔记、GAMES001 图形学中的数学、MIT Missing Semester 2026、KK的单板技能体系与东北大学《滑冰教程》（当前共 5 门课程与专题、38 讲、953 页正课讲义）。
+当前目录收录个人笔记、GAMES001 图形学中的数学、MIT Missing Semester 2026、KK的单板技能体系、东北大学《滑冰教程》与集美大学《羽毛球精品课》（当前共 6 门课程与专题、71 讲、1,636 页正课讲义）。
 
 - 课程：个人笔记
 - 课程：GAMES001 图形学中的数学（16 讲，[哔哩哔哩 BV1MF4m1V7e3](https://www.bilibili.com/video/BV1MF4m1V7e3/)）
 - 课程：MIT Missing Semester 2026（9 讲，[YouTube 播放列表](https://www.youtube.com/playlist?list=PLyzOVJj3bHQunmnnTXrNbZnBaCA-ieK4L)）
 - 课程：KK的单板技能体系（1 讲，[哔哩哔哩 BV1sXyEzREEf](https://www.bilibili.com/video/BV1sXyEzREEf/)）
 - 课程：东北大学《滑冰教程》（10 讲，[哔哩哔哩 BV1yf4y1k7d4](https://www.bilibili.com/video/BV1yf4y1k7d4/)）
+- 课程：集美大学《羽毛球精品课》（33 讲，[哔哩哔哩 BV1NHaH6nE1i](https://www.bilibili.com/video/BV1NHaH6nE1i/)）
 - 讲义：[The Rubik's cube is secretly linear algebra](https://wngzwng.github.io/lecture-notes/reader.html?id=my-notes-the-rubik-s-cube-is-secretly-linear-algebra-167bbe2c)（[YouTube 来源](https://www.youtube.com/watch?v=kRrK4VJBf2s)）
 
 ## 本地预览

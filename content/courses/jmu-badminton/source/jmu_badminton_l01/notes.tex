@@ -1,0 +1,417 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+\newcommand{\notetitle}{羽毛球运动的发展历程}
+\newcommand{\notesubtitle}{集美大学国家级精品课《羽毛球》第1.1讲}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（源课程：集美大学；主讲团队：陈莉琳、朱荣坤）}
+\newcommand{\videopublishdate}{2026-09-29（Bilibili 上传）}
+\newcommand{\videoduration}{15分42秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1NHaH6nE1i?p=1}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{本讲要先建立的一条时间线}
+
+读完这一讲，读者应能回答一个具体问题：羽毛球是怎样从多种民间游戏，一步步变成有统一规则、国际组织和奥运会席位的现代运动的？本讲是集美大学国家级精品课《羽毛球》的开篇史，出镜为男性教师；课程署名陈莉琳、朱荣坤。笔记中凡属讲者口头判断或补充的材料，都会标明来源，以免把课件上的年份清单和讲者的解释混成同一层级的“定论”。
+
+讲者把线索分成四段。第一段处理起源：说法不少，但现代运动的形态是在英国被固定下来的。第二段看规则：从双方临时商量，到协会统一器材和场地，再到计分办法的几次改动。第三段看组织：1934年成立的国际羽毛球联合会（简称国际羽联）如何主办世界赛事，又如何与后来出现的世界羽毛球联合会（简称世界羽联）分开再合并。第四段看世界范围内的打法与格局：从欧美的“慢、稳”，到马来西亚和印度尼西亚的快攻，再到中国被称作“无冕之王”，以及70--80年代的亚洲时代和1992年进入奥运会。
+
+后面各节按这条读者路径展开，而不是按口播的寒暄顺序复述。
+
+\section{起源为什么会有好几种说法}
+
+讲者一开始就提醒：羽毛球运动的起源众说纷纭，直到今天也没有统一说法。许多国家都声称，这项运动来自本国的某类体育游戏。课件因此并列四种主要说法，而不是先指定一个“标准答案”。下面这张课件，是四种说法全部出现后的完整列表。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_01_origin_four_theories.jpg}
+\caption{课件列出起源的四种主要说法：中国古代的游戏、起源于日本、出现在印度、诞生在英国。此时讲者正在把第四种说法讲完，并收束到伯明顿庄园。\vtag}
+\end{figure}
+\srcnote{00:02:15--00:03:00}
+
+\begin{importantbox}{先记住边界}
+四种说法是并列的历史叙述，不是已经裁决过的单一谱系。讲者承认争议，同时给出一个较明确的收束：就“现代羽毛球运动”而言，可以说它起源于英国。把某一国民间游戏直接写成“羽毛球的唯一源头”，并不符合本讲的表述。
+\end{importantbox}
+
+\subsection{中国、日本、印度：三种相近的拍击游戏}
+
+关于中国，讲者介绍的是一种用木板拍击装饰球的游戏，玩法看起来很像今天的羽毛球。他特别提到，贵州的苗族人至今仍保留着用木板拍击毛毽的游戏。这是在说明“拍击、隔空来回”这类动作在中国并不陌生，而不是在主张现代规则和器材都从这里直线发展而来。
+
+关于日本，相传羽毛球最早出现在14--15世纪。当时的球拍是木制的，球则用樱桃核插上羽毛做成。因为球托是樱桃核，球太重，飞行速度过快，羽毛容易损坏，再加上造价高，这项活动只流行了一段时间便逐渐消失。这段叙述的重点是形制接近，但器材本身限制了它的持续发展。
+
+关于印度，时间放到大约18世纪。印度的普那出现了一种与早年日本羽毛球极为相似的游戏：球体用直径约6厘米的圆形硬纸板，中间插上羽毛；板是木制的；玩法是两人对面站立，手持木板来回拍击。后来的规则史还会再次出现“普那”这个地名，所以这里宜先记住它：既是一种早期游戏的发生地，也是第一部成文规则的草拟地。
+
+\subsection{英国如何把游戏变成“现代羽毛球”}
+
+第四种说法是“诞生在英国”。讲者给出的路径相当具体：19世纪60年代，一批退役的英国军官把印度普那那种近似后来羽毛球的游戏带回英国，并加以改进，逐渐成为现代羽毛球运动。1870年，英国出现了用羽毛和软木做成的球，以及穿弦的球拍——这已经接近今天能认出的器材组合。1873年，一位英国公爵在伯明顿庄园举行了一场这样的游戏。讲者强调，正因为如此，这座庄园的名称标志着现代羽毛球运动的开始；由此也可以说，现代羽毛球运动起源于英国。
+
+\begin{knowledgebox}{伯明顿庄园在本讲中的位置}
+讲者把庄园名称本身当作现代运动的起点标志，而不是只把它当成一次私人聚会。后面讲规则时，他又说：游戏刚兴起时没有人数、分数和场地限制，练习者只需互相对击；从伯明顿庄园开始，才有了一定的分数、场地和人数限制。因此，“诞生在英国”在本讲里同时包含器材改进、命名来源和竞赛约束的出现。
+\end{knowledgebox}
+
+\subsection{本章小结}
+
+起源部分要带着两个层次离开。民间拍击游戏在中国、日本、印度都有相近形态，本讲并不强迫读者选择其中一种作为唯一源头。真正被讲者用来定义“现代羽毛球运动”的，是十九世纪在英国完成的改进：软木加羽毛的球、穿弦球拍，以及以伯明顿庄园为标志的命名与规则化起步。接下来要问的是：这些刚刚出现的约束，后来怎样变成可以跨国共用的竞赛规则？
+
+\section{规则是怎样一步步改成今天的样子的}
+
+规则演变是本讲最密集的年份清单。为便于查阅，先把课件和讲者提到的节点汇总如下，再按阶段解释它们各自改变了什么。
+
+\begin{table}[H]
+\centering
+\begin{tabular}{llp{8.2cm}}
+\toprule
+年份 & 节点 & 本讲给出的含义 \\
+\midrule
+1873 & 普那规则 & 世界上第一部涉及比赛、用品、装备、场地等内容的规则，草拟于印度普那 \\
+1877 & 英国出版第一本规则 & 仍处萌芽：没有人员、分值和场地限制，多为双方协商后的简单游戏规则 \\
+1893 & 英国协会成立 & 14家俱乐部组成世界上第一个正规羽毛球协会，统一场地，并规定用羽与重量 \\
+1899 & 首届全英锦标赛 & 由该协会举办，此后每年一次，讲者称沿袭至今、影响深远 \\
+1901 & 场地改成长方形 & 此前为葫芦形，两头宽、中间窄，窄处挂网 \\
+1934--1992 & 统一完善阶段 & 1939年颁布第一本国际《羽毛球竞赛规则》 \\
+1992--1998 & 发展提高阶段 & 出现新的计分方式，并对“局间休息”作详细介绍 \\
+2001 & 试行7分制 & 未达到预期效果，讲者用“好景不长”来形容 \\
+2006年起 & 21分每球得分制 & 计分方式变化对运动员的技战术发挥有一定影响 \\
+\bottomrule
+\end{tabular}
+\caption{本讲涉及的羽毛球规则演变节点（据课件与讲者口述整理）}
+\end{table}
+
+\subsection{从临时商量到第一批成文规则}
+
+讲者先用一条对照，帮读者理解“成文”之前的状态：羽毛球游戏刚兴起时，没有人数、分数和场地的限制。伯明顿之后虽然有了一定约束，但早期活动场地仍是葫芦形——两头宽、中间窄，网挂在窄处——直到1901年，英国羽毛球协会修订规则时，才改成现今的长方形。
+
+\begin{warningbox}{不要用今天的球场去想象早期比赛}
+如果直接按现在的长方形场地去理解十九世纪的对击，就会漏掉本讲专门指出的一点：早期场地形状本身就不同，网的位置也在最窄处。1901年的改动，是规则史里一次很容易被年份表淹没、却直接改变比赛空间的变化。
+\end{warningbox}
+
+1873年，世界上第一部关于羽毛球比赛、用品、装备、场地等内容的规则草拟于印度的普那，被称为“普那规则”。讲者说，三年后英国又制定了更趋于完善和统一的规则，其中不少内容至今仍无太大变化。紧接着，课件给出1877年的节点：第一本羽毛球比赛规则在英国出版。即便已经印成书，它仍处于萌芽阶段——没有人员、分值和场地的限制，竞赛规则刚刚起步，只是一些经过比赛双方讨论协商后确定的简单游戏规则。下面这张课件把1873年与1877年两条并置，适合用来区分“已有文本”和“仍像临时约定”。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_02_poona_1877_rules.jpg}
+\caption{课件并置1873年草拟于印度普那的“普那规则”，以及1877年在英国出版、仍处萌芽阶段的第一本比赛规则。\vtag}
+\end{figure}
+\srcnote{00:04:00--00:04:30}
+
+\subsection{协会出现之后：场地、用球和全英锦标赛}
+
+1893年是规则从“小范围约定”转向“行业标准”的关键年。英国的14家羽毛球俱乐部一致倡议，组成了世界上第一个正规的羽毛球协会，进一步修订规则，并重新规定统一的场地标准。对用球，课件给出了可以对照的两组数字：当时确定羽毛球用14--16根羽毛粘在软木托上，重4.6--5.5克；现在规则规定用16根羽毛粘在软木托上，重4.74--5.50克。根数被收紧到16根，重量区间也略有调整，但“羽毛加软木托”的基本结构没有变。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_03_1893_association_shuttle.jpg}
+\caption{1893年英国14家俱乐部组成世界上第一个正规羽毛球协会，并规定早期用羽为14--16根、重4.6--5.5克；现行规则为16根、4.74--5.50克。\vtag}
+\end{figure}
+\srcnote{00:04:30--00:05:15}
+
+1899年，该协会举办了首届“全英羽毛球锦标赛”。课件上这一条只占一行，信息量不大，但它在本讲中的作用很清楚：从此有了一项可以逐年延续的公开竞赛。讲者补充，此后每年举办一次，沿袭至今，影响深远。后面谈到欧美选手的成绩时，全英锦标赛会再次作为参照赛出现。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_04_1899_all_england.jpg}
+\caption{课件标明1899年该协会举办首届“全英羽毛球锦标赛”。讲者补充此后每年举办、沿袭至今。\vtag}
+\end{figure}
+\srcnote{00:05:15--00:05:30}
+
+\subsection{国际规则、局间休息，以及计分办法的两次改动}
+
+1934年到1992年，课件把规则归入“统一完善阶段”。1939年，第一本国际《羽毛球竞赛规则》颁布。讲者指出，这一阶段的主要变化表现在计分方式方法、场地、球拍、球、运动服装等诸多方面。1992年到1998年则被单独标成“发展提高阶段”：出现了新的计分方式方法，并对“局间休息”做了详细介绍。也就是说，国际层面的统一并没有在1939年一次完成，计分和比赛间歇仍在继续被写细。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_05_rule_stages_1934_1998.jpg}
+\caption{课件将规则演变划分为1934--1992年的统一完善阶段（含1939年第一本国际《羽毛球竞赛规则》）和1992--1998年的发展提高阶段（新计分方式与局间休息规定）。\vtag}
+\end{figure}
+\srcnote{00:05:45--00:06:15}
+
+进入二十一世纪，本讲只突出计分这一条主线。2001年实行了7分制，但没有达到预期希望看到的效果，讲者的评语是“好景不长”。2006年以来，实行了21分每球得分制。课件和讲者都强调：计分方式的变化，对运动员的技战术发挥起到一定影响。本讲没有展开具体战术案例，但它已经把后面学习击球和战术时必须记住的前提说清楚了——比分结构和得分时机一变，回合策略也会变。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_06_scoring_7_and_21.jpg}
+\caption{2001年试行7分制“好景不长”；2006年起实行21分每球得分制，讲者指出计分变化会影响技战术发挥。\vtag}
+\end{figure}
+\srcnote{00:06:15--00:06:45}
+
+\begin{importantbox}{每球得分制在本讲中的意义}
+21分每球得分制不只是“把分数改成21”。它改变的是得分机会的分配：每一球都可能得分，而不再取决于是否拥有发球权。讲者把它与技战术发挥联系起来，却没有在本讲给出定量比较，因此笔记只保留这一判断，不外推到具体打法细节。
+\end{importantbox}
+
+\subsection{本章小结}
+
+规则史可以压缩成三次“升级”。第一次是把对击写成可以传阅的文本（普那规则和1877年的英国印本），尽管限制仍少。第二次是1893年协会化：统一场地，规定用羽和重量，并在1899年办起全英锦标赛；1901年场地改成长方形，属于同一阶段的空间标准化。第三次是国际规则的颁布与计分办法的调整，终点落在2006年以来的21分每球得分制。有了可以共用的规则，接下来才需要一个能够管辖跨国比赛的组织。
+
+\section{国际组织如何把比赛变成世界体系}
+
+\subsection{国际羽联的成立、宗旨和主办赛事}
+
+1934年，加拿大、丹麦、英国、法国、爱尔兰、荷兰、新西兰、苏格兰和威尔士等9国羽毛球协会共同发起，成立了国际羽毛球联合会，简称国际羽联。第一任主席是汤姆斯，总部设在伦敦；同年还通过了各会员共同遵守的羽毛球规则。九个发起者里既有后来长期作为欧美代表的英国、丹麦，也有法国、荷兰等欧陆协会，以及加拿大、新西兰等海外协会，说明它从一开始就按“协会联合”而不是按单一国家来设计。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_07_ibf_founded_1934.jpg}
+\caption{1934年国际羽联成立，第一任主席为汤姆斯，总部设在伦敦；发起协会来自加拿大、丹麦、英国、法国、爱尔兰、荷兰、新西兰、苏格兰和威尔士。\vtag}
+\end{figure}
+\srcnote{00:06:45--00:07:15}
+
+国际羽联的宗旨，课件概括为三句话：从国际方面管辖各国羽毛球运动；管辖国际羽毛球各种比赛并为比赛制定规程；加强会员协会之间的友谊，促进羽毛球运动的发展。讲者还补充了权力结构：最高权力机构是代表大会，每年5月至7月召开。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_08_ibf_purpose.jpg}
+\caption{课件所载国际羽联宗旨：管辖各国羽毛球运动与国际比赛并制定规程，加强会员协会友谊，促进运动发展。\vtag}
+\end{figure}
+\srcnote{00:07:15--00:07:45}
+
+课件随即列出国际羽联主办的四项核心比赛。汤姆斯杯是世界男子团体锦标赛，尤伯杯是世界女子团体锦标赛，世界羽毛球锦标赛是世界男女单项锦标赛，苏迪曼杯是世界混合团体锦标赛。对苏迪曼杯，课件特别加了一句：它代表一个国家羽毛球运动的整体实力水平。讲者在这份清单之外，又口头补充了全英羽毛球锦标赛和各项大奖赛。全英赛在前面规则史里已经出现，这里是把它重新放进“国际羽联主办或认可的重要赛事”这一视野中。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_09_ibf_major_events.jpg}
+\caption{课件列出国际羽联主办的四项核心赛事：汤姆斯杯、尤伯杯、世界羽毛球锦标赛和苏迪曼杯。讲者另口头补充全英锦标赛与各项大奖赛。\vtag}
+\end{figure}
+\srcnote{00:08:00--00:08:30}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\toprule
+赛事 & 性质 & 本讲给出的补充 \\
+\midrule
+汤姆斯杯 & 世界男子团体锦标赛 & 后文以它作为亚洲打破欧美垄断的主要参照 \\
+尤伯杯 & 世界女子团体锦标赛 & 讲者后文提到美国女子曾获第1--3届三连冠 \\
+世界羽毛球锦标赛 & 世界男女单项锦标赛 & 后来世界羽联也举办过世界锦标赛 \\
+苏迪曼杯 & 世界混合团体锦标赛 & 代表一个国家的整体实力水平 \\
+全英锦标赛、大奖赛 & 讲者口头补充 & 全英赛可上溯到1899年 \\
+\bottomrule
+\end{tabular}
+\caption{国际羽联相关赛事一览（据课件四项与讲者口头补充）}
+\end{table}
+
+\subsection{会籍争议、世界羽联，以及1981年的联合}
+
+组织史的后半段，讲的是国际羽联并非始终覆盖全部主要国家。1957年，台湾以中华民国羽毛球协会的名义入会，给中国羽毛球协会加入国际羽联造成了障碍。1978年2月，一些不满当时国际羽联状况的国家和地区代表，在亚非地区广大羽毛球界人士的倡议下，于中国香港成立了世界羽毛球联合会，简称世界羽联。讲者明确说，中国是发起国之一。
+
+世界羽联随后开展了“世界杯赛”，设男、女团体比赛，以及世界锦标赛等比赛活动。讲者举了两个年份：1978年在泰国举办第一届世界羽毛球锦标赛；1979年在中国杭州举办第一届世界杯赛和第二届世界羽毛球锦标赛。课件在这两处分别配了香港夜景和杭州风景照片，用来标出组织诞生地与早期重要主办城市。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_10_wbf_hong_kong.jpg}
+\caption{课件以中国香港夜景照片标出世界羽联的成立地，并说明世界羽联开展了世界杯赛（男、女团体）和世界锦标赛等活动。\vtag}
+\end{figure}
+\srcnote{00:09:00--00:09:23}
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_11_hangzhou_world_cup.jpg}
+\caption{课件标明中国杭州举办了第一届世界杯赛和第2届世界羽毛球锦标赛。讲者给出的年份是1979年。\vtag}
+\end{figure}
+\srcnote{00:09:30--00:09:45}
+
+转折发生在1981年5月26日：国际羽联和世界羽联在日本东京举行会议，宣布这两大国际羽毛球组织实行联合，联合之后使用国际羽毛球联合会的名称。讲者接着说，之后我国才开始参加国际比赛。这句话把前面的会籍障碍和后面的“无冕之王”接通了：不是中国运动员当时不具备竞技能力，而是在联合完成之前，正式的世界比赛通道并未打开。
+
+\begin{importantbox}{1981年联合改变了什么}
+联合不是另起一个新名字的组织，而是两套系统合并后沿用“国际羽联”的名称。对中华人民共和国的运动员和协会而言，它的直接后果是：此后才开始参加国际比赛。阅读后文“无冕之王”时，应回到这个组织条件，而不是把它理解成纯技术评价。
+\end{importantbox}
+
+奥运会是这条组织线索的终点。1988年第24届汉城奥运会上，羽毛球比赛作为一个表演项目首次登场；从1992年起，羽毛球被列为奥运会正式比赛项目。表演项目和正式项目的区分，在本讲里写得很清楚，不应混称为“1988年已经成为奥运会项目”。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_12_olympic_1988_1992.jpg}
+\caption{1988年第24届汉城奥运会上，羽毛球是表演项目；1992年被列为奥运会正式比赛项目。\vtag}
+\end{figure}
+\srcnote{00:09:56--00:10:23}
+
+\subsection{本章小结}
+
+国际组织这一段，要先记住1934年的基本事实：九国协会发起、汤姆斯任主席、总部在伦敦，并形成汤姆斯杯、尤伯杯、世锦赛、苏迪曼杯这组核心赛事。然后记住一次断裂和一次缝合：1957年的会籍问题促使世界羽联在1978年于香港成立，中国是发起国之一；1981年5月26日东京联合后沿用国际羽联名称，中国才开始参加国际比赛。1992年进入奥运会，是组织合法性延伸到最大综合运动会的结果。下一节将从打法和地区格局来看，这个体系里的优势是怎样转移的。
+
+\section{世界打法和格局经历了哪些阶段}
+
+讲者把世界羽毛球运动的发展概括为几个时期。课件用左右对照和箭头，把“谁占据优势”和“用什么打法占据优势”绑在一起。读者可以按六段来记：欧美的慢稳、马来西亚的以快制慢、印度尼西亚的快攻、中国的“无冕之王”、70--80年代的亚洲时代，以及1992年奥运会设项。
+
+\subsection{欧美的慢稳，以及马来西亚的以快制慢}
+
+二十世纪上半叶，羽毛球运动在欧美迅速发展，课件以英国、丹麦、美国为代表。讲者还补充了加拿大，并举例说明当时的竞赛优势：1947年全英羽毛球锦标赛上，丹麦获得五个单项中的四项冠军，第二年（1948年）又囊括五个单项的全部冠军；美国自1949年在全英锦标赛上首次夺得冠军后，女子又首创了第1--3届尤伯杯的三连冠。这一时期的技术风格，突出特点是慢和稳，打法多以慢拉、慢吊为主。
+
+四十年代末至五十年代初，亚洲开始改变这一局面。马来西亚率先打破欧美一统天下，打法被概括为“以快制慢、以攻为主”，并夺得第1--3届汤姆斯杯赛冠军。讲者说，国际羽坛由此开始出现亚欧选手竞争的局面。下面这张课件用箭头把这两种风格直接对接，是本讲里最清楚的一次“打法造成格局变化”的图示。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_13_europe_malaysia_periods.jpg}
+\caption{左框概括二十世纪上半叶欧美“慢、稳、慢拉慢吊”的技术风格；右框指出四十年代末至五十年代初马来西亚“以快制慢、以攻为主”，并夺得第1--3届汤姆斯杯。\vtag}
+\end{figure}
+\srcnote{00:11:15--00:11:58}
+
+\subsection{印度尼西亚的快攻，与中国的“无冕之王”}
+
+五十年代后期，印度尼西亚羽毛球运动异军突起。讲者给出的技术解释是：在广泛吸收欧亚羽毛球强国先进技术的基础上，加快击球速度，并注意控制对方的球路弱点，在稳、准的前提下发展快攻。竞赛结果上，印尼在第四届汤姆斯杯中击败马来西亚获得冠军，此后又连续获得第五、第六届汤姆斯杯冠军。口播在此后仍继续介绍印尼成绩，但这一小段识别不完整，笔记不以猜测补全具体届次或球员姓名，只保留已能与课件和前后文对齐的第4--6届成绩。
+
+六十年代中期，中国羽毛球运动开始走向世界，被誉为世界羽毛球运动的“无冕之王”。讲者立刻补上原因：由于中国当时没有加入国际羽毛球联合会，不能正式参加世界比赛，所以才会有这一称呼。课件在印尼与中国两个条目之间插入了一张高跳击球的历史照片，用来提示这个阶段已经具备很强的对抗性，尽管正式的世界冠军通道尚未打开。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_14_indonesia_china_uncrowned.jpg}
+\caption{课件由“50年代后期印度尼西亚异军突起”转向“60年代中期中国走向世界、被誉为无冕之王”，两框之间是一张高跳击球的历史照片。\vtag}
+\end{figure}
+\srcnote{00:12:50--00:13:50}
+
+\begin{importantbox}{“无冕之王”在本讲中的用法}
+这个称号在本讲里同时承认两件事：中国在六十年代中期已经具备走向世界的竞技水平；又因为尚未加入国际羽联，不能正式参加世界比赛。它不是对后来奥运成绩的提前命名，而是对“有实力、无正式赛道”这一段历史位置的概括。
+\end{importantbox}
+
+\subsection{亚洲时代，以及进入奥运会时的四个单项}
+
+七十年代到八十年代，世界羽坛成为亚洲时代。讲者把转折与1981年世界羽联和国际羽联的合并联系起来，认为合并推动了羽毛球运动的发展。格局上，男子以中国、印尼、韩国、马来西亚为龙头，女子以中国、印尼、韩国和日本为首，几乎包揽尤伯杯、苏迪曼杯、世界锦标赛等各种世界大型比赛中的各项桂冠。打法上，亚洲选手在原来快攻的基础上，全面提高了控制和多拍控制的技战术能力，世界羽毛球运动的技战术也进入了全面发展时期。
+
+1992年巴塞罗那第25届奥运会，羽毛球项目首次列入奥运会，设4个单项：男子单打、女子单打、男子双打、女子双打。这与前面“1992年成为正式项目”相衔接，同时把当时的项目范围说死了。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_15_world_dev_to_1992.jpg}
+\caption{在印尼崛起、中国“无冕之王”和70--80年代亚洲时代之后，课件补上1992年巴塞罗那第25届奥运会首次设男单、女单、男双、女双4个单项。\vtag}
+\end{figure}
+\srcnote{00:14:50--00:15:15}
+
+\begin{warningbox}{1992年奥运会尚未包含所有今天熟悉的项目}
+本讲写明的4个单项是男单、女单、男双、女双，没有提到混合双打。阅读时不要用后来的奥运会项目表去改写这一年的史实。
+\end{warningbox}
+
+讲者最后用一句话收束技术与战术的总趋势：正在向“快速、全面、进攻、多拍”的方向发展。口播里还提到风格也在向多元化发展，以及欧亚竞争的局面仍在延续；后一句识别不完整，笔记把它视为讲者的收尾判断，而不另造一条新的格局定律。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_16_tactical_trend.jpg}
+\caption{讲者将世界羽毛球运动技术与战术发展的总趋势概括为：向“快速、全面、进攻、多拍”方向发展。\vtag}
+\end{figure}
+\srcnote{00:15:15--00:15:33}
+
+\subsection{本章小结}
+
+世界发展这一段，读法是“风格决定优势，组织条件限制认可”。欧美先以慢稳和慢拉慢吊占据全英赛与早期尤伯杯；马来西亚用以快制慢拿下前三届汤姆斯杯；印尼在稳准前提下加快进攻，接连获得第4--6届汤姆斯杯；中国在六十年代中期被称作“无冕之王”，却要等到1981年组织联合之后才进入正式国际比赛。70--80年代进入亚洲时代，1992年奥运会设立4个单项，总趋势被概括为快速、全面、进攻、多拍。
+
+\section{总结与延伸}
+
+讲者在课末没有另做长篇发挥，而是把总趋势收在“快速、全面、进攻、多拍”八个字上，并结束这一讲。把前面四条线索放到一起，可以得到一个更紧的读法。
+
+起源争议要与现代起源分开：民间拍击游戏可以有多种源头，现代羽毛球运动在本讲中被明确落到英国，尤其是1873年伯明顿庄园所标志的那一次成形。规则则是把这种成形不断写死的过程，从普那规则和1877年的简单印本，到1893年协会对场地与用球的量化规定，再到1901年的长方形场地、1939年的国际规则，以及2001年、2006年两次计分试验中最终留下的21分每球得分制。
+
+组织史说明，规则统一并不自动等于所有国家都能参赛。国际羽联提供了汤姆斯杯、尤伯杯、世锦赛和苏迪曼杯这组世界赛事，但1957年以后的会籍问题引出了世界羽联，直到1981年5月26日东京联合，中国才开始参加国际比赛。也正是在这个条件下，“无冕之王”才不会被读成一句空泛的赞美。
+
+打法与格局的转移，是对上述规则和组织变化的回应。优势从欧美的慢稳，转到马来西亚和印尼的快攻，再转到亚洲多国并立；控制和多拍被讲者看成快攻之后的下一层能力。1992年进入奥运会时只设四个单项，提醒读者后来的项目表不能倒过来改写这一年。
+
+本讲是历史导论，几乎不演示击球动作。接下来若继续这一课程，自然的问题是：在21分每球得分制和“快速、全面、进攻、多拍”的趋势下，场地、器材和基本技术将如何被具体规定和练习。那些内容属于后续各讲，本讲只把时间坐标和限制条件准备好。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

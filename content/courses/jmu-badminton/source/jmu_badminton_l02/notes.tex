@@ -1,0 +1,241 @@
+\documentclass[a4paper]{article}
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+\newcommand{\notetitle}{羽毛球运动的特点与价值}
+\newcommand{\notesubtitle}{集美大学国家级精品课《羽毛球》第1.2讲}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（源课程：集美大学；主讲团队：陈莉琳、朱荣坤）}
+\newcommand{\videopublishdate}{2026-09-29（Bilibili 上传）}
+\newcommand{\videoduration}{9分27秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1NHaH6nE1i?p=2}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{本讲要分清的两件事}
+
+上一讲交代了羽毛球如何成为一项有规则、有国际组织和奥运会席位的现代运动。这一讲换一个问题：对一个准备参与或观赏它的人来说，这项运动究竟“像什么”，以及它能在哪些方面起作用。出镜仍是同一位男性教师；课程署名为陈莉琳、朱荣坤。
+
+讲者把内容明确分成两块。第一块是\textbf{特点}：全身运动、可调节运动量、简便性，以及灵敏性高、爆发力强。第二块是\textbf{价值}：先讲娱乐性，再讲锻炼性。锻炼性内部又分三层——增强体质、培养意志、陶冶心理。特点回答的是这项运动本身怎样运行；价值回答的是参与之后人会得到什么。二者有交叉，例如“全身运动”已经在谈心肺，但讲者仍把它放在特点里，把更完整的素质清单留到锻炼性中展开。阅读时按这个区分走，就不容易把课件上的四个小标题记成一份含混的“好处列表”。
+
+\section{特点：它为什么既能普及，又并不轻松}
+
+\subsection{先是全身运动，而且运动量可以调节}
+
+讲者把羽毛球称为轻巧型球类运动，并强调它具有全方位运动的特点。这里的“轻巧”指的是器材和球本身并不沉重，并不等于运动负荷一定很小。无论是进行有规则的比赛，还是作为一般性健身活动，人都要在场地上不停地做脚步移动、跳跃、挥拍和转体，还要合理运用各种击球技术和步法，把球在场上往返对击。课件认为，这样一来会增大上肢、下肢和腰部肌肉的力量，加快全身血液循环，增强心血管系统和呼吸系统的功能。长期坚持，可以使心跳强而有力，肺活量加大。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_01_whole_body_sport.jpg}
+\caption{课件将羽毛球概括为轻巧型、全方位的全身运动：脚步移动、跳跃、挥拍、转体与往返对击，并指出其对力量、循环、心肺及肺活量的作用。\vtag}
+\end{figure}
+\srcnote{00:00:38--00:01:31}
+
+如果只有“全身运动”这一条，读者仍可能以为它只适合青壮年。讲者紧接着给出第二条特点：运动量可以调节，而且不受年龄、性别限制。羽毛球的游戏性较强，运动量可大可小，具体强度可根据各人的年龄、体质、运动水平和场地环境来定。任何人都可以按自己的年龄和身体状况选择适量强度。它能够满足不同年龄、不同训练层次爱好者的需求；不同年龄、不同性别以及不同体质的人，都能在其中找到乐趣。讲者特别提到，青少年可以把这项运动当作促进生长发育、提高身体机能的有效手段。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_02_adjustable_intensity.jpg}
+\caption{课件说明羽毛球不受年龄、性别限制，运动量可大可小，并可根据年龄、体质、运动水平和场地环境选择强度；也点出青少年可借此促进生长发育、提高身体机能。\vtag}
+\end{figure}
+\srcnote{00:01:31--00:02:30}
+
+\begin{knowledgebox}{把这两条合在一起看}
+“全身”说的是动作会调用上下肢、腰部和心肺；“可调节”说的是同一项运动不必始终以比赛强度进行。因此，本讲并不是在宣称每个人都该按运动员的方式去打，而是在说明：负荷结构是全身的，剂量却可以由人选择。
+\end{knowledgebox}
+
+\subsection{简便，并不等于对身体要求低}
+
+第三条特点是简便性，课件把它拆成两句。其一是不受场地限制：对设备的基本要求比较简单，只需2把球拍、1个球；无论走到哪里，无论在室内还是室外、是否架网，只要有空地，就能进行羽毛球运动。其二是集体、个人皆宜：既可以单兵作战，例如2人对练；也可以集体会战，例如双打，或3人对3人对练，讲者说“乐趣多多”。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_03_simplicity.jpg}
+\caption{简便性的两层含义：只需2把球拍和1个球，室内外、是否架网均可；既可2人对练，也可双打或3人对3人的集体对练。\vtag}
+\end{figure}
+\srcnote{00:02:30--00:03:13}
+
+这条特点很容易被读成“随便打打就行”。讲者随后给出的第四条，恰好堵住这种误解：球路和落点变幻莫测，要求运动员具有在场上全方位灵敏出击的能力。上肢通过手臂肌肉产生爆发力，挥拍把球击出；下肢则在力的作用下快速移动，使人体在短时间内到达合适位置，再协调上肢完成击球。每一项技术、战术的运用，都离不开一组被课件连续列出的“快”：判断快、反应快、起动快、蹬跳快、击球动作快和回动快。既要在变化莫测的瞬间判断来球方向并迅速移动击球，又要根据对手的位置迅速决定回击对策。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_04_agility_and_power.jpg}
+\caption{课件在“灵敏性高、爆发力强”下说明上下肢如何配合，并列出判断快、反应快、起动快、蹬跳快、击球动作快和回动快这6个快，以及判断来球与选择回击对策的双重要求。\vtag}
+\end{figure}
+\srcnote{00:03:13--00:04:24}
+
+\begin{importantbox}{六个“快”是一条完整链条}
+这6个快不是六个互不相关的形容词。判断和反应解决的是“球要到哪里”；起动和蹬跳解决的是“人怎样到位”；击球动作快解决的是“到位后能否打出质量”；回动快则决定下一拍是否还来得及。缺了回动，前面的爆发只能维持一拍。本讲至此还没有教具体步法，但已经把步法课将要承担的任务提前说清了。
+\end{importantbox}
+
+\subsection{本章小结}
+
+特点部分可以记成两对关系。一对是“全身”与“可调节”：动作结构调用全身，剂量却因人、因场地而异，所以不同年龄和体质都能参与。另一对是“简便”与“灵敏爆发”：两拍一球、有空地就能打，可单可双甚至3人对3人；可一旦认真对击，球路落点的变化就会逼出那6个快。接下来的价值部分，会把这些身体要求进一步写成可观察的锻炼效果，以及娱乐和观赏上的收获。
+
+\section{价值：娱乐在先，锻炼分三层}
+
+\subsection{娱乐性：先是打着高兴，再是看起来有力与美}
+
+价值的第一项是娱乐性。课件展开的是自娱性：作为一种娱乐活动，参与者在对击过程中不停奔跑并变化身体，努力把球击到对方场地。每当打出一个好球或赢得一球，都能使自己兴奋，并达到一种成功的喜悦。同时，球的飞翔又有快慢、轻重、高低、远近、狠巧、飘转等变化，使这项运动本身充满丰富的乐趣。也就是说，乐趣既来自“打成了”的结果，也来自球在空中那些可以玩味的变化。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_05_recreation_self.jpg}
+\caption{课件在“娱乐性”下详述自娱性：对击中的奔跑与身体变化、打出好球或赢球时的成功喜悦，以及球在快慢、轻重、高低、远近、狠巧、飘转上的变化。\vtag}
+\end{figure}
+\srcnote{00:04:24--00:05:45}
+
+观赏性没有单独做成完整课件页，而是由讲者在自娱性之后口头补充。他说，羽毛球运动有很高的可观赏性，并连用几组形象来说明：上网技术像猛虎下山，跳起击球像蛟龙出水，扣杀有如身如满月；进攻时势如破竹，防守时固若金汤，这一切都在展示这项运动的力与美。这些比喻属于讲者的渲染，笔记保留原意，但不把它们写成已经测量过的观赏指标。
+
+\subsection{增强体质：把击球任务映射到身体素质}
+
+锻炼性的第一层是增强体质。课件认为，羽毛球可以全面增强人的体质。前场、后场的快速移动击球，中后场的大力扣杀，被动时的扑救，双打中的换位击球，都要求练习者具备较好的力量、速度、耐力、灵敏、柔韧以及快速反应能力。讲者还把常见任务和素质一一对应起来，如下表。
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lp{9cm}}
+\toprule
+场上任务 & 本讲对应的素质要求 \\
+\midrule
+扣杀 & 需要力量 \\
+双方对拉、为取得主动 & 需要较快的速度、耐力和速度耐力 \\
+扑救球 & 需要很好的灵敏和柔韧 \\
+双打换位与配合 & 需要协调的配合 \\
+防守 & 需要极快的反应与判断能力 \\
+\bottomrule
+\end{tabular}
+\caption{课件将不同击球与走位任务对应到力量、速度、耐力、灵敏、柔韧、配合与反应判断}
+\end{table}
+
+因此，经常从事这项活动，可以发展人体的灵活性和协调性，改善呼吸系统和心血管系统的功能，并提高有氧供能和无氧供能的能力。与开头“全身运动”那一段相比，这里的清单更完整：它不但重复了心肺，还把有氧与无氧并提，并把双打配合单独列为一种能力。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_06_fitness_qualities.jpg}
+\caption{“增强体质”一页把前场后场移动、中后场扣杀、扑救和双打换位，对应到力量、速度、耐力、灵敏、柔韧和反应，并归结到灵活性、协调性、呼吸与心血管以及有氧、无氧供能。\vtag}
+\end{figure}
+\srcnote{00:05:45--00:07:04}
+
+\subsection{培养意志：极点出现时还能否再坚持一下}
+
+第二层是培养意志。讲者认为，正因为这项运动具有竞争性、对抗性和大强度，意志品质才占有非常重要的地位。比赛中经常会遇到所谓“极点”：喘不上气、身体无力，感觉自己再也坚持不下去。这种现象往往不是只有一方出现。在势均力敌的情况下，双方常常会先后出现，甚至几乎同时出现，比如一个球已经打了很多回合。这时候就要看谁能再坚持一下——胜利往往存在于再坚持一下之中，靠的是顽强的意志品质和坚定的信念。
+
+讲者把这条要求延伸到日常练习：即使不在比赛中，这项活动也需要较强的意志，否则练习将无法很好完成，练习中本应产生的愉悦、趣味和锻炼价值也会荡然无存。也就是说，意志在本讲里不只是“赢下一分的精神口号”，它还是把娱乐价值和锻炼价值真正落实下去的条件。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_07_willpower_limit.jpg}
+\caption{课件用“极点”——喘不上气、身体无力、觉得坚持不下去——说明势均力敌时双方都可能同时接近极限，并指出胜利往往存在于再坚持一下之中；若练习缺乏意志，愉悦、趣味和锻炼价值会一并失去。\vtag}
+\end{figure}
+\srcnote{00:07:04--00:08:25}
+
+\begin{importantbox}{“极点”在本讲中的用法}
+本讲没有把“极点”写成运动生理学定义，而是用一组可识别的主观感受来描述高强度回合中的临界状态。它要读者记住的决策是：在双方都难受的时候，再多坚持一下，往往就是胜负的分界；若在练习里先放弃，乐趣和锻炼效果会一起消失。
+\end{importantbox}
+
+\subsection{陶冶心理：把战术选择练成稳定心态}
+
+第三层，课件标题作“陶冶心理”（个别过渡画面曾误作“陶治”）。羽毛球活动包含对对方战术意图的揣摩、对各种战机的把握，以及对自己运用什么战术的选择等智力因素，因此经常从事这项运动可以使人思维敏捷。同时，由于比赛紧张、竞争激烈，练习者的心理素质也能得到锻炼：在竞争与对抗中强化进取精神，做到临危不乱，既增长智慧，又陶冶心理。讲者把迁移说得很明确——不仅能在羽毛球活动中应付自如，而且能以良好的心态、正确的人生观去面对事业与生活。后一句是讲者的延伸判断，它表明本课把“心理”理解为既包括场上的冷静，也包括场下的处事态度，但并没有提供额外的调查或案例。
+
+\begin{figure}[H]
+\centering
+\Needspace{18\baselineskip}
+\includegraphics[width=0.96\textwidth]{figures/fig_08_mental_cultivation.jpg}
+\caption{“陶冶心理”一页指出：揣摩对方战术意图、把握战机、选择战术可以使人思维敏捷；紧张激烈的对抗则锻炼心理素质，强化进取并力求临危不乱，进而迁移到对事业与生活的心态。\vtag}
+\end{figure}
+\srcnote{00:08:25--00:09:18}
+
+\subsection{本章小结}
+
+价值部分宜记成“一层娱乐、三层锻炼”。娱乐先落在自娱：打成好球的喜悦，以及球本身快慢轻重高低远近狠巧飘转的变化；讲者再补上观赏性的力与美。锻炼则从体质清单走到意志，再走到心理。体质一页把扣杀、对拉、扑救、双打和防守分别映射到不同素质，并同时提到有氧与无氧。意志一页的关键场景是“极点”中再坚持一下。心理一页把战术思考和临场稳定视为可迁移的能力。若缺少意志，前面所说的乐趣和锻炼都可能落空——这是本讲自己给出的连接，而不是额外引申。
+
+\section{总结与延伸}
+
+讲者在课末没有另开新题，只是把这一节的介绍收住。把特点和价值合在一起，可以得到一个对后续技术课有用的预告。
+
+这项运动之所以容易走进日常生活，是因为它简便、可调节：2把球拍和1个球，有空地就能打，运动量可以按年龄和体质来选，2人对练或3人对3人都可以。它之所以仍然是一项正经的竞技运动，是因为对击一旦认真起来，人就必须在变幻的球路里完成6个快，并在力量、速度、耐力、灵敏、柔韧、配合和判断之间来回切换。娱乐价值说明人为什么愿意留下；锻炼价值说明留下之后身体、意志和心理分别被要求什么。
+
+对读者而言，最有用的不是把所有形容词背一遍，而是能做两种区分。第一，把“轻巧、简便、可调节”理解成参与门槛，把“灵敏、爆发、六个快”理解成认真打起来以后的身体要求。第二，把价值拆开看：自娱和观赏说明乐趣从何而来；体质、意志、心理说明锻炼落在何处，并且意志是另外两项能否兑现的条件。
+
+本讲几乎没有演示具体技术，也没有给出量化的运动处方。下一讲开始将进入场地、球网、球拍和用球等物质条件。读那些器材标准时，可以回过头来对照这里已经提出的要求：场地可简可规整，但一旦进入有规则的对击，空间、网和球就会把“全方位移动”和“变幻落点”变成必须处理的现实约束。
+
+\end{document}
