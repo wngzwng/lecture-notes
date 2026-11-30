@@ -1,0 +1,280 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+
+\newcommand{\notetitle}{压步}
+\newcommand{\notesubtitle}{东北大学《滑冰教程》第6讲}
+\newcommand{\noteauthors}{根据高明教授讲授整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（课程讲授：东北大学　高明教授）}
+\newcommand{\videopublishdate}{2021年1月23日}
+\newcommand{\videoduration}{9分21秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1yf4y1k7d4?p=6}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{本讲在学什么}
+
+上一讲把直线滑行拆成原地蹬冰、原地摆臂、单脚支撑，再合成「支撑——蹬冰——后引——收回变支撑」的交替滑行。本讲课一开始就点明新任务：我们这节课学习压步。压步是在已经会直线滑行之后，把支撑转到冰刀的外刃上，并让另一条腿在蹬冰之后跨过支撑腿，形成交叉；完整的压步还要在交叉之后改成内刃支撑，再把原来的支撑腿抽回，接下一个支撑。
+
+课仍然没有一上来就做完整压步，而是先给出第1到第5项。前四项分别是：单脚连续侧蹬滑行，原地交叉步，单脚外刃支撑，交叉步定型。第五项才恢复本讲的标题，把前面练过的外刃、侧蹬、交叉合成一套连续动作，并加上「变内刃支撑」和「顺势抽回做下一个支撑」。几乎每一项仍以滑冰的基本姿势起句。和上一讲相比，新出现的核心词是外刃、交叉步、内刃和抽回。本讲口令没有另外指定向左还是向右，也没有点明这是弯道专用技术；笔记按五项要领本身来写，不补写课上没有说出的方向或场地条件。
+
+读这5项时，可以先抓住一条逐渐加长的链条：先只练外刃上的连续侧蹬，再在原地加上「跨过支撑腿」，然后在滑行中单独维持外刃平衡，再把外刃支撑和交叉步接到一起定型，最后才在交叉之后改变刃支撑，并抽回接下一周期。缺了前面任何一环，最后的压步都容易只剩一个交叉的外形，而没有可检查的刃和重心。
+
+\section{单脚连续侧蹬滑行}
+
+第一项的画面标题是「1.单脚连续侧蹬滑行」。技术要领是：滑冰的基本姿势，重心在支撑腿的外刃，侧蹬腿做连续的蹬冰动作。
+
+上一讲的三点一线，管的是鼻子、膝盖、脚尖是否在一条竖线上；本项把检查点从「线」转到「刃」。重心要落在支撑腿的外刃上，意思是支撑刀不再平刃走直线，而是用外侧的刃承担重量。只有重心先到外刃上，后面的交叉和压步才有可依靠的支撑；若仍压在平刃或内刃上，侧蹬时人往往会向内侧倒下，或者蹬完就失去平衡。侧蹬腿做连续的蹬冰动作，则是在这个外刃支撑上，反复向侧面推冰，而不急于把腿跨过去。课把「连续」写进项目名称，就是让人先在同一条支撑腿上把蹬冰做熟，交叉留给下一项。
+
+示范里可以看到，人已经明显向支撑侧倾斜，画面标出「重心在支撑腿的外刃」；另一角度里，侧蹬腿正在离冰或收回，准备下一次连续蹬冰。这项练习看起来像上一讲原地蹬冰的加长版，真正新的要求却是支撑刃：同一套侧向蹬冰，重心改放到外刃之后，滑行路线会开始弯曲，身体也必须跟着外刃走，而不能再保持上一讲直线滑行里那种较正的直立。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_weight_on_outer_edge.jpg}
+\caption{单脚连续侧蹬滑行。画面标明「重心在支撑腿的外刃」，身体向支撑侧倾斜。\vtag}
+\end{figure}
+\srcnote{00:01:45--00:02:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_continuous_side_push.jpg}
+\caption{连续侧蹬的另一角度：支撑腿承担重量，侧蹬腿处于连续蹬冰的过程中。\vtag}
+\end{figure}
+\srcnote{00:02:00--00:02:15}
+
+\section{原地交叉步}
+
+第二项是原地交叉步。技术要领是：滑冰的基本姿势，侧蹬腿蹬冰后，大腿带动小腿，跨过支撑腿做交叉步。
+
+它解决的是压步里「跨」这一拍，却先放在原地做。侧蹬腿先蹬冰，这个动作第一项已经连续做过；蹬完之后，不是收回并步，而是由大腿带动小腿，从支撑腿前方跨过去，两脚形成交叉。口令再次使用上一讲已经出现过的「大腿带动小腿」：跨步不是小腿自己去勾、去撩，而是大腿先带领，小腿随到位，准确地越过支撑腿。特写画面正好落在两刀交叉的瞬间，并叠出「大腿带动小腿跨过支撑腿做交叉步」。
+
+把交叉先放在原地，是为了让人看清「跨过」本身，而不必同时处理外刃上的速度和平衡。第一项已经要求重心在外刃上连续蹬，本项在蹬冰之后加上跨步，但还不必滑出去很远。等这两件事分别做熟，第四项和第五项才会把它们放到有速度的滑行里。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_stationary_crossover.jpg}
+\caption{原地交叉步的刀上特写。一脚已跨过支撑腿，画面标注「大腿带动小腿跨过支撑腿做交叉步」。\vtag}
+\end{figure}
+\srcnote{00:03:30--00:03:32}
+
+\section{单脚外刃支撑}
+
+第三项是单脚外刃支撑。技术要领是：滑冰的基本姿势，向前滑行有一定速度后，支撑腿外刃着冰保持平衡。
+
+这一项不再连续侧蹬，也不做交叉，只做一件事：在有速度的滑行中，把重量交给支撑腿的外刃，并在这只刃上保持平衡。口令里的「向前滑行有一定速度后」和上一讲单脚支撑的「前滑起速后」是同一类条件——先要有滑动，再单脚用外刃撑住；没有速度就想站在外刃上，人很容易向外侧或内侧倒。画面写的是「支撑腿外刃着冰保持平衡」，示范里自由腿离冰，身体向支撑侧倾斜，刃吃在外侧。
+
+它在整条链条里的位置很清楚。第一项是「在外刃上连续蹬」，第二项是「蹬完会跨」，第三项则是「在外刃上能单独站住」。后面的交叉步定型和压步，支撑腿都要先外刃着冰；若这一项的平衡不稳，交叉时支撑就会在跨步的瞬间塌掉。因此，本项看起来动作很少，却是把外刃从「蹬的时候用一下」变成「滑的时候能撑住」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_outer_edge_balance.jpg}
+\caption{单脚外刃支撑。画面写明「支撑腿外刃着冰保持平衡」，自由腿离冰，身体向支撑侧倾斜。\vtag}
+\end{figure}
+\srcnote{00:05:00--00:05:15}
+
+\section{交叉步定型}
+
+第四项的画面标题是「4.交叉步定型」。技术要领是：滑冰的基本姿势，支撑腿外刃着冰，侧蹬腿蹬冰后，跨过支撑腿做交叉步动作。
+
+它第一次把第三项的外刃支撑和第二项的交叉步接到同一次滑行里。先由支撑腿外刃着冰，这是刚刚练过的平衡；再由侧蹬腿蹬冰，这是第一项的连续侧蹬；蹬完之后跨过支撑腿做交叉步，这是第二项的跨步。名称里的「定型」，说的就是把这三拍的顺序和形状固定下来，成为后面完整压步里可以反复使用的基本结构。和第五项相比，本项的口令到交叉步为止，还没有提到变内刃支撑，也没有提到抽回做下一个支撑。课把「定型」单独列为一项，是让人先把交叉本身做对，再去学交叉之后怎样换刃、怎样接下一周期。
+
+侧面示范里，人已经在滑行中完成或即将完成交叉，画面分句写出「支撑腿外刃着冰」「侧蹬腿蹬冰后，跨过支撑腿做交叉步」。看到这张图时，不妨按口令在心里数这三拍，而不是只注意两脚是否交叉。交叉是结果，外刃和侧蹬才是它能成立的前提。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_crossover_form.jpg}
+\caption{交叉步定型。画面分句写出：支撑腿外刃着冰；侧蹬腿蹬冰后，跨过支撑腿做交叉步。\vtag}
+\end{figure}
+\srcnote{00:06:15--00:06:30}
+
+\section{压步：变内刃支撑与抽回}
+
+第五项恢复了本讲的标题：「5.压步」。技术要领比前面各项更长，讲者说了两遍。完整的顺序是：前滑起速后，支撑腿外刃着冰，侧蹬腿蹬冰后，跨过支撑腿做交叉步，变内刃支撑；这时支撑腿外刃蹬冰后，顺势抽回做下一个支撑。
+
+前半段与交叉步定型几乎相同：先起速，再外刃着冰，再侧蹬、再交叉。压步真正多出来的，是交叉之后的两拍。第一拍是「变内刃支撑」。跨过去的那条腿落地之后，不再只是交叉在那里，而要改用内刃来承担新的支撑。刃一变，重心才能转到新的支撑腿上，原来的外刃支撑也才腾得出空来做下一步。特写画面正好落在两刀一前一后、即将或已经交叉的位置，并写明「交叉步变内刃支撑」。
+
+第二拍是「这时支撑腿外刃蹬冰后，顺势抽回做下一个支撑」。这里的「支撑腿」指的是交叉之前那条外刃支撑的腿。它在对方已经变成内刃支撑之后，用外刃再蹬一次冰，然后顺势抽回，去占据下一个支撑位置。抽回不是随便收回来并步，而是为下一个支撑做准备，压步才能一拍接一拍地做下去。画面在这一拍标出「支撑腿外刃蹬冰后顺势抽回」。
+
+\begin{practicebox}{压步比交叉步定型多出的两拍}
+交叉之后要变内刃支撑；原来的支撑腿再以外刃蹬冰，顺势抽回，做下一个支撑。没有这两拍，交叉就只是一个定型动作，还不是连续的压步。
+\end{practicebox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_crossover_to_inner.jpg}
+\caption{压步中交叉后变内刃支撑的刀上特写。画面写明：支撑腿外刃着冰；侧蹬腿蹬冰后跨过支撑腿做交叉步，变内刃支撑。\vtag}
+\end{figure}
+\srcnote{00:08:15--00:08:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_push_and_recover.jpg}
+\caption{压步的抽回。画面标注「支撑腿外刃蹬冰后顺势抽回」，为下一个支撑做准备。\vtag}
+\end{figure}
+\srcnote{00:08:30--00:08:45}
+
+\section{五项练习怎样连成一次压步}
+
+把第1到第5项再顺一遍，会得到一条从局部到完整周期的装配线。单脚连续侧蹬滑行，先让重心到支撑腿外刃上，并把侧蹬做成连续动作。原地交叉步在蹬冰之后加上「大腿带动小腿跨过支撑腿」，把交叉这一拍单独做清楚。单脚外刃支撑则在有速度的滑行中，只练外刃着冰保持平衡，为后面的支撑做准备。交叉步定型把外刃支撑、侧蹬和交叉接到同一次滑行里，把形状固定下来。压步沿用这一定型，再补上变内刃支撑，以及原支撑腿外刃蹬冰后顺势抽回、做下一个支撑。基本姿势始终是这条装配线的底座。
+
+这样拆开教，是因为压步里同时出现了刃的变化和腿的交叉。若一开始就做完整周期，初学者很难判断是外刃没有站住，还是跨步没有由大腿带动，或是交叉之后没有换成内刃，或是抽回没有接到下一个支撑。课把这些检查点分到不同练习里，最后再在第五项里按时间排好，完整压步里的每一拍就都有出处。
+
+和上一讲直线滑行对照，也能看清本讲新增了什么。直线滑行的周期是支撑、蹬冰、后引、收回变支撑，支撑时强调三点一线，蹬完后的游离腿停在后引位置。压步仍然要先有起速和支撑，但支撑改到外刃上；蹬完之后不是后引，而是跨过支撑腿；变支撑时还要先换成内刃，原来的支撑腿再外刃蹬冰并抽回。后引和交叉、平刃上的三点一线和外刃着冰，是两套不同的形状，不宜混用。把它们分开记，下一讲进入急转弯时，才知道该调用的是压步这套周期，而不是直线滑行的后引。
+
+\begin{table}[H]
+\centering
+\caption{本讲五项练习与各自要检查的要点（据口述与画面）}
+\begin{tabular}{@{}llp{7.4cm}@{}}
+\toprule
+序号 & 练习 & 要检查的要点 \\
+\midrule
+1 & 单脚连续侧蹬滑行 & 重心在支撑腿的外刃，侧蹬腿做连续蹬冰 \\
+2 & 原地交叉步 & 侧蹬后，大腿带动小腿跨过支撑腿做交叉步 \\
+3 & 单脚外刃支撑 & 有一定速度后，支撑腿外刃着冰保持平衡 \\
+4 & 交叉步定型 & 外刃着冰，侧蹬后跨过支撑腿做交叉步 \\
+5 & 压步 & 交叉后变内刃支撑；原支撑腿外刃蹬冰后顺势抽回，做下一个支撑 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{总结与延伸}
+
+讲者收束说，同学们，我们这节课就上到这里。五项练习的顺序本身就是一份检查清单：外刃还没有站稳，就不要急着交叉；交叉还没有由大腿带动跨过支撑腿，就不要急着在滑行里定型；定型还没有把外刃、侧蹬和交叉接稳，就不要急着变内刃和抽回。按这个顺序练，完整压步里的每一拍才都有来处。本讲的标题是压步，真正带走的是一套可以逐拍检查的顺序：重心先到支撑腿的外刃上，侧蹬腿连续蹬冰，再以大腿带动小腿跨过支撑腿；在滑行中先能单脚用外刃保持平衡，再把外刃、侧蹬和交叉定型；最后在交叉之后变内刃支撑，原支撑腿外刃蹬冰后顺势抽回，去接下一个支撑。压步不是只把两脚交叉一下，而是外刃与内刃的交替，加上蹬、跨、抽回所组成的连续周期。有了这一套周期，下一讲的急转弯才有可依靠的刃和步法。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

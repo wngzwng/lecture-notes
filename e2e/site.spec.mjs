@@ -21,15 +21,16 @@ test.beforeAll(async () => {
   await mkdir(REVIEW_DIR, {recursive: true});
 });
 
-test('catalog contains the personal notes, GAMES001, Missing Semester 2026 and KK snowboard courses', async ({request}) => {
+test('catalog contains the personal notes, GAMES001, Missing Semester 2026, KK snowboard and NEU skating courses', async ({request}) => {
   const data = await catalog(request);
-  expect(data.courses).toHaveLength(4);
-  expect(data.courses.map(course => course.id).sort()).toEqual(['games001', 'kk-snowboard', 'missing-semester-2026', 'my-notes']);
-  expect(data.items).toHaveLength(28);
+  expect(data.courses).toHaveLength(5);
+  expect(data.courses.map(course => course.id).sort()).toEqual(['games001', 'kk-snowboard', 'missing-semester-2026', 'my-notes', 'neu-skating']);
+  expect(data.items).toHaveLength(38);
   expect(data.items.filter(item => item.course_id === 'my-notes')).toHaveLength(2);
   expect(data.items.filter(item => item.course_id === 'games001')).toHaveLength(16);
   expect(data.items.filter(item => item.course_id === 'missing-semester-2026')).toHaveLength(9);
   expect(data.items.filter(item => item.course_id === 'kk-snowboard')).toHaveLength(1);
+  expect(data.items.filter(item => item.course_id === 'neu-skating')).toHaveLength(10);
   expect(data.items.some(item => /Rubik/i.test(item.title))).toBeTruthy();
   expect(data.papers).toHaveLength(0);
 });

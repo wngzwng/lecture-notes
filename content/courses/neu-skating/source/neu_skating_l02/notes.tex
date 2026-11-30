@@ -1,0 +1,346 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+\newcommand{\notetitle}{滑冰项目介绍}
+\newcommand{\notesubtitle}{东北大学《滑冰教程》第2讲}
+\newcommand{\noteauthors}{根据高明教授讲授整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（课程讲授：东北大学　高明教授）}
+\newcommand{\videopublishdate}{2021年1月23日}
+\newcommand{\videoduration}{12分13秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1yf4y1k7d4?p=2}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{本讲要解决什么问题}
+
+第一讲把滑冰放回了起源与中国坐标，本讲则把同一条运动拆开，具体介绍四个项目：速度滑冰、短跑道速度滑冰、花样滑冰和冰球。读者读完后应能说明：各项目在什么场地上进行、主要赛什么、关键规则是什么，以及花样滑冰内部的单人滑、双人滑与冰舞，冰球内部的攻防技术与多打少战术，各自差在何处。讲者开场即点明，这是「滑冰运动的各个项目」课，不再重复起源故事。
+
+\section{速度滑冰：400米场地与锦标赛距离}
+
+速度滑冰的场地周长是400米，分成直道、弯道和换道区。讲者补充了线的颜色：终点线为红色，预备起跑线为红色虚线，其他各线均为蓝色。这些颜色不是装饰，而是让起跑、换道和到达终点在同一块冰面上可以被立刻分辨。
+
+课件还给出了一组更细的场地尺寸，可与「周长400米」相互核对：跑道宽5米，内弯道半径25米，直道长223.96米，内弯道长80.11米，外弯道长95.82米。把两条弯道与直道相加，约等于一周400米。画面上方是一座室内400米速滑馆的全景，下方六块黄底标注把这些数字固定下来。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_400m_track_dims.jpg}
+\caption{速度滑冰场地尺寸：周长400米、跑道宽5米、内弯道半径25米、直道长223.96米、内弯道长80.11米、外弯道长95.82米。\vtag}
+\end{figure}
+\srcnote{00:01:15--00:01:30}
+
+世界锦标赛的竞赛项目按性别分开。男子为500米、1500米、5000米和10000米——讲者口述完整说出了「一万米」；课件标题因排版被右侧画面裁切，末项只露出「1000」的开头，本讲义以口述为准。女子为500米、1000米、1500米和3000米，课件写得清楚。两页都配有弯道滑跑的竞赛照片，用来对照「这些距离是在同一块400米场地上完成的」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_mens_wc_distances.jpg}
+\caption{课件标题为「世界锦标赛的竞赛项目」，男子为500、1500、5000和10000米。末项数字在画面中被裁切，讲者口述为「一万米」。\vtag}
+\end{figure}
+\srcnote{00:01:30--00:01:45}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_womens_wc_distances.jpg}
+\caption{世界锦标赛女子项目：500、1000、1500和3000米。画面为女子弯道滑跑。\vtag}
+\end{figure}
+\srcnote{00:01:45--00:02:00}
+
+起跑和途中规则被讲者单独说明。听到「各就各位」后，运动员须在起跑线与预备起跑线之间静止站好；听到「预备」后立刻做好起跑姿势并保持静止，枪响后才起跑。弯道滑跑时，冰刀不准切入雪线。两名以上运动员在同一组滑跑时，只有在不影响前面选手正常滑行的前提下才可以超越。到达终点的判据也很具体：冰刀触及终点线，才算到达终点。课件在这一段插入了标有「视频资料」的跑道实拍，可以看到运动员在400米场地上进入滑跑。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_start_demo.jpg}
+\caption{课件标注「视频资料」的速度滑冰滑跑画面，出现在讲者说明起跑口令、弯道不得切入雪线以及终点以冰刀触及终点线为准的段落。\vtag}
+\end{figure}
+\srcnote{00:02:15--00:02:30}
+
+\begin{importantbox}{速度滑冰首先要分清的三条线}
+预备起跑线是红色虚线，运动员在「各就各位」后必须站在它与起跑线之间并保持静止；终点线是红色实线，以冰刀触及为到达；弯道上的雪线则是不可切入的内侧边界。把这三条线记清楚，后面的口令和判罚才有落点。
+\end{importantbox}
+
+\subsection{本章小结}
+
+速度滑冰建立在周长400米的场地上，世界锦标赛男子滑500至10000米，女子滑500至3000米。规则的核心是起跑必须静止、弯道不得切线、终点以冰刀触线为准。下一节的短道，则把多人同时出发放到一块更小的冰球场地上。
+
+\section{短跑道速度滑冰：淘汰制与111.12米跑道}
+
+短跑道速度滑冰简称短道速滑。与长道「按道次计时」不同，它采用淘汰制，按预赛、次赛、半决赛、决赛逐轮进行。四至八名运动员在同一起跑线上出发。最新规则规定，预赛站位通过抽签决定，此后各轮按照上一轮成绩排位，成绩好的站内道。途中只要不违反规则，可以超越。课件在介绍这一赛制时，给出多人贴近滑行的画面，背景可见国际滑联等标志。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_short_track_pack.jpg}
+\caption{短道速滑多人同组滑行的画面。讲者在此说明淘汰制、四至八人同一起跑线出发，以及成绩好的站内道。\vtag}
+\end{figure}
+\srcnote{00:03:00--00:03:15}
+
+场地就在冰球场地上进行，面积为30米$\times$60米，跑道每圈长111.12米。场地两端的弧形弯道摆有黑色橡胶块作为标志物，运动员不得滑入标志线以内；直道区没有标志线，可以任意滑行。短道的「跑道」因此不是画死的四条分道，而是由弯道标志物和直道上的自由选择共同构成的一条竞赛走廊。
+
+竞赛项目男女略有不同。讲者提到，男子有四圈追逐等，以及全能中的500米、1000米、1500米、3000米和5000米接力。女子项目则在课件上列得更完整：四圈追逐、七圈追逐、九圈追逐（即4圈、7圈、9圈追逐），全能500米、1000米、1500米、超级3000米，以及3000米接力。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_short_track_womens_events.jpg}
+\caption{课件列出的女子短道竞赛项目：四圈、七圈、九圈追逐，以及全能500米、1000米、1500米、超级3000米和3000米接力。\vtag}
+\end{figure}
+\srcnote{00:04:30--00:04:45}
+
+\subsection{本章小结}
+
+短道可以记成三个对照：场地从400米椭圆变成冰球场上的111.12米跑道；出发从分道计时变成四至八人同一条起跑线；名次从「谁的成绩快」变成「谁能在淘汰轮次里先到」。弯道不得切入标志线、成绩好的站内道，是这条赛制里最具体的两条约束。下一节进入技巧与评分并行的花样滑冰。
+
+\section{花样滑冰：四种项目与三套旋转}
+
+花样滑冰被定义为技巧与艺术性相结合的冰上运动：在音乐伴奏下，在冰面上滑出各种图案，表演技巧和舞蹈动作，由裁判根据动作评分决定名次。国际滑联规定的比赛项目有男子单人滑、女子单人滑、双人滑和冰上舞蹈四项。课件在「国际滑冰联盟规定的比赛项目」一页上，清楚写出了男、女单人花样滑冰和双人滑，并配以单人滑的竞赛照片。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_isu_figure_events.jpg}
+\caption{课件标题为「国际滑冰联盟规定的比赛项目」，列出男子单人花样滑冰、女子单人花样滑冰和双人滑。讲者同时把冰上舞蹈列为第四项。\vtag}
+\end{figure}
+\srcnote{00:05:00--00:05:15}
+
+旋转被单独拿出来，作为三种基本姿态。课件标题是「花样滑冰三种基本旋转姿态」，并以照片对照：蹲踞式旋转（sit spin），身体下蹲、自由腿环绕；燕式旋转（camel spin），躯干与自由腿接近一条水平线；直立旋转（upright spin），身体直立并常常上举双臂或抓住冰刀。记住这三种姿态，后面听到「旋转」时才知道评的是哪一类身体形状。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_three_spins.jpg}
+\caption{三种基本旋转姿态：蹲踞式旋转（sit spin）、燕式旋转（camel spin）和直立旋转（upright spin）。\vtag}
+\end{figure}
+\srcnote{00:05:15--00:05:30}
+
+器材上，讲者只强调了一条尺寸：花样刀应与鞋的大小相适应，刀尾超出鞋跟约1.5厘米。这不是速度滑冰那种长刀逻辑，而是保证刀尾既够用、又不至于过长妨碍旋转与踏步。
+
+单人滑分男子、女子两项，技术动作包括跳跃、旋转、接续步等三大类。讲者特别指出：单人滑对跳跃的要求最高，因此单人滑通常代表选手能够达到的最高跳跃难度。双人滑则要求一男一女配合，既要表演同步的单人滑动作，也要完成双人滑特有的动作：抛跳、托举、双人旋转、螺旋线（death spiral）、捻转（twist）等。课件在「双人滑」一页给出了一张典型的配合画面，右侧是上述动作名单。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_pair_skating.jpg}
+\caption{双人滑课件：一男一女在冰上做大幅度配合。右侧文字列出抛跳、托举、双人旋转、螺旋线（death spiral）、捻转（twist）等特有动作。\vtag}
+\end{figure}
+\srcnote{00:06:15--00:06:30}
+
+\subsection{冰上舞蹈：与双人滑的分界}
+
+冰上舞蹈简称冰舞，同样是一男一女配合，但和双人滑的分界非常明确。课件写到：冰舞的技术动作不包括跳跃和旋转，托举亦不能过肩；两名选手须在近距离保持国际标准舞造型，同时紧扣音乐节拍，表演复杂多样的步法。也就是说，冰舞比的不是腾空高度，而是在限制跳跃、限制过肩托举之后，步伐与音乐、造型能否合在一起。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_ice_dance_difference.jpg}
+\caption{冰上舞蹈与双人滑的区别：技术动作不包括跳跃和旋转，托举不能过肩，并须在近距离保持国际标准舞造型、紧扣音乐节拍。\vtag}
+\end{figure}
+\srcnote{00:06:30--00:06:45}
+
+节目结构也不同。单人滑与双人滑必须完成两套节目：短节目中要完成一系列指定的必选动作，包括跳跃、旋转和步伐；自由滑（长节目）里，选手选择动作的自由度更大。冰上舞蹈通常包括三个阶段：至少一套规定舞（compulsory dances），一套每年指定采用一种国际标准舞节奏——课件举例华尔兹、狐步舞、探戈——的创编舞（original dance），以及一套选手自己选择的自由舞（free dance）。课件还补了一条后来的制度变化：2010年6月，国际滑联大会通过决议，在今后的冰上舞蹈比赛中取消规定舞，只保留创编舞和自由舞。讲者口述仍按「三个阶段」介绍传统结构，这条2010年决议是课件给出的补充边界。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_ice_dance_three_parts.jpg}
+\caption{冰上舞蹈的三个阶段：规定舞、创编舞和自由舞。课件并写明，2010年6月国际滑联决定此后取消规定舞，只保留创编舞和自由舞。\vtag}
+\end{figure}
+\srcnote{00:07:45--00:08:00}
+
+\subsection{本章小结}
+
+花样滑冰先要分清四个比赛项目，再分清三种旋转姿态。单人滑以跳跃难度见长，双人滑在同步动作之外加上抛跳、托举、螺旋线和捻转，冰舞则明确排除跳跃与旋转，并把托举限制在过肩以下。短节目与自由滑、规定舞与创编舞和自由舞，是两套不同的节目逻辑；2010年取消规定舞，是冰舞赛制后来的收束。下一节转向集体对抗的冰球。
+
+\section{冰球：六人制、分组与攻防}
+
+冰球（ice hockey）亦称「冰上曲棍球」。课件给出的定义是：它把多变的滑行技艺和敏捷娴熟的曲棍球技艺结合在一起，是对抗性较强的集体冰上运动项目之一，也是冬季奥运会正式比赛项目。画面是球门前的攻防：进攻队员低身抢点，守门员封住近角。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_ice_hockey_definition.jpg}
+\caption{课件定义冰球（ice hockey）为「冰上曲棍球」，并强调它是滑行与曲棍技艺结合的集体对抗项目，也是冬奥正式项目。\vtag}
+\end{figure}
+\srcnote{00:08:15--00:08:30}
+
+器材与阵容可以记得很短。运动员穿着冰鞋、手持冰杆滑行拼抢，球一般用硬橡胶制成。比赛时每队上场6人：前锋3人、后卫2人、守门员1人；用冰球杆将球击入对方球门，进球多者获胜。
+
+关于国际组织，课件与口述需要放在一起读。课件标题为「国际冰球联合会制定分组」，正文写明：国际冰球联合会根据比赛成绩，将所有会员国按水平高低划分为A、B、C三组，A组6个队，B组8个队，其余为C组。讲者同时还说，A组可直接参加奥运会冰球比赛和世界锦标赛，各组之间每年按成绩实行升降级。分组的队数以课件为准；A组与奥运会、世锦赛的衔接，以及升降级，则以讲者口述为补充。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_iihf_groups.jpg}
+\caption{国际冰球联合会将会员国划分为A、B、C三组：A组6个队，B组8个队，其余为C组。画面为争球。\vtag}
+\end{figure}
+\srcnote{00:09:00--00:09:15}
+
+比赛进行中可随时换人。运动员犯规，要受到离场2分钟、5分钟或10分钟以至更重的处罚。这套处罚时长直接决定后面要讲的「多打少」和「少打多」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_hockey_penalties.jpg}
+\caption{课件「比赛制度」：比赛进行中可随时换人，犯规离场2、5或10分钟以至更重处罚。\vtag}
+\end{figure}
+\srcnote{00:09:30--00:09:45}
+
+\subsection{滑跑、攻防与以多打少}
+
+冰球的基本技术被分成两块：一块是滑跑技术，一块是与足球运动相近的攻防技术。滑跑是必须熟练掌握的基础，包括起跑、正滑、倒滑、急转弯、压步转弯、急停等。讲者概括其特点为：急起、急停和频繁变换方向——这与速度滑冰在400米跑道上追求持续速度，形成清楚对照。
+
+攻防技术里，进攻有控制球、传球、过人、争球、射门；防守有阻截、抢球、合法冲撞和守门员动作。进攻中最重要的是射门，具体方法包括挑射、拉射、击射、补射、弹射。课件以「冰球攻防技术」为题，给出一张从球网后侧拍摄的门前拼抢：进攻队员和守门员在门区内纠缠，用来对应「射门是最重要的进攻技术」这一判断。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_hockey_attack_defense.jpg}
+\caption{课件标题为「冰球攻防技术」。画面是球门区内的拼抢，对应讲者强调的射门与门前攻防。\vtag}
+\end{figure}
+\srcnote{00:10:15--00:10:30}
+
+战术方面，讲者列出进攻、防守、以多打少和以少打多，并提到欧洲型与北美型两种风格。当场上因处罚形成六打五或六打四（6打5或6打4）的局面时，这是得分的最好时机；多打少是针对这一局面的特殊进攻战术，少打多则是因队员被罚出场而采取的特殊防守战术。处罚时长、上场人数和战术名称，在这里被收成同一件事。
+
+\subsection{本章小结}
+
+冰球是六人制的集体对抗项目：3名前锋、2名后卫、1名守门员，球为硬橡胶。国际冰联按水平分为A、B、C三组，A组6队、B组8队；讲者并指出A组可直接参加奥运会和世锦赛，组间实行升降级。规则上可随时换人，犯规离场2、5或10分钟。技术上先要会急起急停的滑跑，再掌握以射门为核心的攻防；战术上则要把处罚造成的人数差，用多打少或少打多转换成得分或守门的机会。
+
+\section{总结与延伸}
+
+讲者收束说，本次课具体介绍了滑冰运动的各个项目及其特点。把四个项目放回一张对照表里，本讲真正要带走的不是项目名单本身，而是「场地、出发方式、决定名次的办法」这三件事如何一起变化。
+
+\begin{table}[H]
+\centering
+\caption{本讲四个项目的场地与赛制对照}
+\begin{tabular}{@{}p{2.4cm}p{4.2cm}p{6.2cm}@{}}
+\toprule
+项目 & 场地与出发 & 如何决定胜负 \\
+\midrule
+速度滑冰 & 周长400米，分直道、弯道和换道区；按口令静止起跑 & 世界锦标赛按固定距离计时；冰刀触及终点线为到达 \\
+短道速滑 & 冰球场30米$\times$60米，每圈111.12米；4至8人同一起跑线 & 淘汰制；成绩好的站内道；弯道不得滑入标志线以内 \\
+花样滑冰 & 在冰球场地进行；短节目有必选动作，自由滑更自由 & 裁判按动作评分；分男单、女单、双人滑和冰舞 \\
+冰球 & 集体对抗，每队上场6人，可随时换人 & 将硬橡胶球击入对方球门，进球多者获胜 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+速度滑冰和短道都在比「谁先到」，但一个把运动员分在400米跑道的固定线路里计时，一个把他们放进111.12米的共同跑道里淘汰。花样滑冰把胜负交给评分，又在内部用「能不能跳、托举能不能过肩」把双人滑和冰舞切开。冰球则把胜负交给进球，并用2、5、10分钟的离场，把人数差变成多打少或少打少的战术问题。
+
+第一讲给出的是这些项目从何处来；本讲给出的是它们现在怎样比。下一讲将转到滑冰运动的益处和器材，说明为什么练、以及用什么鞋与刀去练。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

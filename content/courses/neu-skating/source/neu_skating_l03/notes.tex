@@ -1,0 +1,269 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+\newcommand{\notetitle}{滑冰运动的益处及器材}
+\newcommand{\notesubtitle}{东北大学《滑冰教程》第3讲}
+\newcommand{\noteauthors}{根据高明教授讲授整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（课程讲授：东北大学　高明教授）}
+\newcommand{\videopublishdate}{2021年1月23日}
+\newcommand{\videoduration}{9分55秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1yf4y1k7d4?p=3}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{本讲的两个问题}
+
+前两讲分别说明了滑冰从何而来、四个项目怎样比赛。本讲转到更贴近学习者的两件事：滑冰能带来哪些其他项目不太容易同时具备的益处，以及初学者怎样挑选和维护一双冰鞋。讲者把前者概括为三个方面，把后者按速滑刀、球刀、花样刀依次说明，并给出选鞋时必须检查的五点。
+
+\section{滑冰有哪些特殊的锻炼价值}
+
+讲者开宗明义：滑冰运动的性质，决定了它有其他项目所没有的特殊价值。这不是一句空话，后面三个方面分别落到平衡与力量、耐寒与心血管，以及能否把锻炼坚持成终身习惯。
+
+\subsection{提高身体素质：平衡、力量、柔韧}
+
+第一方面是提高身体素质水平。讲者首先谈到神经的协调与控制，尤其是平衡能力。经常参加滑冰运动，可使各年龄段的人平衡感得到锻炼和改善；对正处于大脑前庭和半规管发育阶段的孩子，这种锻炼尤其有益。也就是说，平衡在这里不只是「别摔倒」，而是前庭系统本身的一种训练。滑冰之所以特别能练到这一点，是因为冰面几乎没有可供「站住」的静摩擦力，身体必须持续用微小的重心调整来维持直立；这种调整正是前庭和半规管正在学习的内容。讲者把它写成对「各年龄段」都有效，同时又特别点出儿童，是为了说明同一机制可以服务不同的发育阶段，而不是只把滑冰当成成人的体能课。
+
+力量的来源被拆到三个项目里：滑行中的蹬冰，冰球的对抗与冲撞，花样滑冰的跳跃与旋转，都能提高力量和全身综合素质。柔韧与协调性则被单独列为第三条：参加滑冰，会显著提高并改善身体的柔韧和协调。把这三条合在一起看，平衡解决的是「在滑动中能否站住」，力量解决的是「蹬冰、冲撞和跳跃能否发出力」，柔韧与协调解决的是「身体各部位能否跟上这些快速变化」。课件把它们写成「第一方面」下的三个并列格，上方是室内冰场的全景，提醒读者这些素质是在真实滑行中被一起调用的，而不是三套互不相关的体能练习。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_fitness_three_points.jpg}
+\caption{课件把「提高身体素质水平」分成平衡能力、增强力量、柔韧与协调性三条，上方为室内冰场全景。\vtag}
+\end{figure}
+\srcnote{00:02:00--00:02:15}
+
+\subsection{耐寒、免疫与心血管}
+
+第二方面是增强耐寒和免疫力，并改善呼吸及循环系统。讲者给出了一个对比鲜明的判断：坚持滑冰锻炼的人，抗寒能力比一般人增强8到10倍。他随即解释机制：冬季在室外锻炼，不断受到冷空气刺激，血液中抵抗疾病的抗体增加，身体对疾病的抵抗能力随之增强。室外滑冰还能接受日光照射，促进身体对钙、磷的吸收，有助于骨骼生长发育，对正在长身体的青少年尤其重要。课件在这一段配了室外冰面滑行的画面。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_cold_immunity.jpg}
+\caption{课件标题为「增强耐寒和免疫能力」，画面为室外滑冰。讲者在此提出坚持锻炼者抗寒能力比一般人增强8到10倍。\vtag}
+\end{figure}
+\srcnote{00:02:15--00:02:30}
+
+在循环系统一侧，滑冰可以加快血液循环，增加大脑的氧气供应量，对消除长时间用脑后的疲劳、增强记忆和提高学习效率都有积极作用。讲者还给出一组心率数字：经常滑冰锻炼的人，安静时心率为40到60次，运动时可达180到200次。这些数字被用来说明心血管系统既能够在安静时更省力，也能够在运动中动员到很高的强度。
+
+\begin{knowledgebox}{讲者给出的两组生理数字}
+抗寒能力「比一般人增强8到10倍」，是本讲中最强的对比性表述，应视为讲者的课堂判断，而不是本讲义另作的医学结论。心率则更具体：经常锻炼者安静时40到60次，运动中可达180到200次。阅读时把二者都留在「本课所授」的范围内即可。
+\end{knowledgebox}
+
+\subsection{终身体育意识}
+
+第三方面是培养终身体育意识，过健康快乐的生活。要保持健康，就要系统地体育锻炼，并掌握滑冰技巧，从而提高健康水平。此外，滑冰对情绪的舒缓和精神压力的释放都有很好的效果。讲者因此把它看作现代人一项很好的、可以坚持终身的锻炼项目。课件用一张多人在室外冰上牵手滑行的照片来对应「情绪舒缓」和「精神压力的释放」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_lifelong_sport.jpg}
+\caption{课件标题为「培养终身体育意识」，下方两条为「情绪的舒缓」与「精神压力的释放」。\vtag}
+\end{figure}
+\srcnote{00:04:00--00:04:15}
+
+\subsection{本章小结}
+
+三方面益处可以记成一条从身体到习惯的链：先练平衡、力量和柔韧，再通过室外寒冷与循环系统负荷增强耐寒、免疫和心血管功能，最后把滑冰当成能够舒缓情绪、可以终身坚持的锻炼。下一节进入器材——没有合适的冰鞋，这些益处无从开始。
+
+\section{怎样挑选三类冰刀}
+
+对初学者来说，有一双冰鞋是开始这项运动的第一步。挑选之前，先要确定自己参与的是哪一项滑冰。三类刀的形状和用途并不通用。
+
+速度滑冰冰刀简称速滑刀，俗称冰剪。它的刀刃长而窄：刀尖要比鞋尖长8厘米，刀根要比鞋跟长5厘米；靴鞋采用上等牛皮缝制。讲者概括其主要特点是速度快，但不容易掌握。长、窄、前后都探出鞋体，正是它追求直线速度的代价。
+
+冰球刀俗称球刀。国际冰球比赛选用的冰刀须经国际冰联批准。国际上的冰球鞋，多选用尼龙纤维加塑料底，更轻、更舒适，坚硬耐湿，适合在室内经常使用。冰球刀本身刀体很短、弧度大，因而灵活、容易掌握，也更加有趣。与速滑刀相比，它放弃了「又长又窄」的速度外形，换来变向和掌握的容易程度。短而弧度大的刀体，使刀与冰的接触更接近一段较短的弧，转动半径变小，这正对应冰球「急起、急停、频繁变换方向」的需求——这些滑跑特点在第2讲已经出现，本讲则把它落实到刀的形状上。国际比赛必须使用经国际冰联批准的刀，说明球刀不仅是「更好玩」，还进入了统一的器材标准。
+
+花样滑冰冰刀最显著的特点，是前端有刀齿，主要用于跳跃。高水平选手通常会定制冰鞋和冰刀。冰上舞蹈用的刀，后部要比正常花样刀短1英寸，为的是适应双人近距离配合和精细步法。花样动作难度大、对稳定性要求高，因此刀刃较宽，中间有槽，刀体有弧度，鞋则要紧而高。课件在介绍这一类刀时，给出一双白色高腰花样冰鞋，前端刀齿清晰可见。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_figure_skates.jpg}
+\caption{课件标注「花样滑冰冰刀」。白色高腰冰鞋前端可见刀齿，讲者说明刀齿主要用于跳跃。\vtag}
+\end{figure}
+\srcnote{00:05:45--00:06:00}
+
+\begin{importantbox}{三类冰刀先看用途，再看外形}
+速滑刀长而窄，刀尖长出鞋尖8厘米、刀根长出鞋跟5厘米，求的是速度。球刀短、弧度大，求的是灵活。花样刀前端有齿、刀刃较宽且中间有槽，求的是跳跃与稳定；冰舞刀还要再把后部缩短约1英寸。初学者一般多选用球刀或花样刀，而不是一上来就使用不易掌握的速滑刀。
+\end{importantbox}
+
+\subsection{选鞋必须检查的五点}
+
+选定类型之后，还要注意五点。这五点不是可有可无的附加建议，而是把「这双鞋能不能安全地滑」落到可以动手检查的动作上。第一，刀体是否正直：把冰鞋倒置举起、刃朝上，用一只眼看刀体是否在一条直线上——刀体歪了，滑动轨迹会偏，也更容易在刃上失去控制。第二，冰刀是否光亮：好的冰刀应当很光亮，表面无锈痕；锈痕不仅影响美观，更直接破坏刃口。第三，号码是否合适：穿上后把脚后跟用力向后顶，脚尖不顶到冰鞋前面，即为正好。脚跟顶实，是为了让脚在靴内容许有一点余量，却不至于在滑行中前后窜动。第四，冰刀是否有刃：有刃才能在冰上自由、安全地滑行。没有刃的刀只能在冰上「搓」，既费力也不稳。课件在讲到第四点时，用一只有刃的模型冰鞋配上「注意／第四点」的标题，把「有没有刃」从一句口头提醒做成必须停留的检查项。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_check_fourth_edge.jpg}
+\caption{课件「注意／第四点」出现在讲者强调「冰刀是否有刃」之时。有刃才能自由、安全地滑行。\vtag}
+\end{figure}
+\srcnote{00:07:30--00:07:45}
+
+第五点是维护。速滑刀的磨刀工具主要包括磨刀架、大油石和小油石。磨刀架用来固定冰刀，使刀刃垂直于工作面。与磨菜刀不同，冰刀磨的是底面，目的是让两个侧面构成尽量完美的两个90度角。菜刀通常磨的是刃口的斜面，冰刀却要保持两个立面，只把底面磨平，这样左右两条刃才能同时清晰。磨完底面后，侧面难免留下毛刺，要用小油石去掉——毛刺不除，刃口并不真正「干净」，也容易在冰上刮出多余的阻力。冰球刀通过磨刀机完成，最后同样要用小油石去毛刺。花样滑冰则是先用冰球磨刀机开刃，日常维护靠手工完成。课件把这一段标为「注意／第五点／冰刀的维护」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_blade_maintenance.jpg}
+\caption{课件「注意／第五点／冰刀的维护」。讲者在此区分速滑刀的油石手磨、冰球刀的机器打磨，以及花样刀开刃后的手工维护。\vtag}
+\end{figure}
+\srcnote{00:07:45--00:08:00}
+
+场外行走时，要给冰刀套上硬质塑料保护套，以免被地面磨钝或沾上灰尘杂质。下冰后须马上擦干冰刀上的溶水，防止生锈。课件展示的保护套是一对带防滑底的硬质刀套。保护套和擦干这两步，和前面的「磨出90度角、去掉毛刺」一样，都属于把刃保住，而不是把刃磨得更花哨。场外的地面远比冰面粗糙，硬质刀套隔开的是磨损和灰尘；下冰后刀面上立刻出现的是溶水，若不擦干，刃口会在潮湿中生锈。维护因此被分成两段：在架子或机器上把刃磨出来，在场边把已经磨好的刃保护住。漏掉任何一段，前面四点选鞋检查都会在使用中很快失效。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_blade_guards.jpg}
+\caption{课件标注「冰刀保护套」。硬质塑料套用于冰场外行走，避免冰刀被地面磨钝或沾上杂质。\vtag}
+\end{figure}
+\srcnote{00:09:00--00:09:15}
+
+\subsection{本章小结}
+
+选刀的顺序是：先定项目，再认外形，最后做五点检查。速滑刀求长与速度，球刀求短与灵活，花样刀求齿、槽和稳定，冰舞刀还要缩短后部。检查则落在正、亮、号码、有刃和维护五件事上；维护的关键是磨底面形成90度角、去掉毛刺，以及场外戴套、下冰擦干。
+
+\section{总结与延伸}
+
+讲者收束说，本讲主要介绍了滑冰的益处与器材，并预告下一讲进入基础项目练习。把这两部分合在一起看，益处回答的是「为什么值得练」，器材回答的是「用什么去练」。没有后面那双选对、磨好、保护好的冰鞋，前面那些关于平衡、耐寒和终身锻炼的好处就落不到冰上。
+
+\begin{table}[H]
+\centering
+\caption{三类冰刀的主要差别（据本讲口述与课件）}
+\begin{tabular}{@{}llp{6.8cm}@{}}
+\toprule
+类型 & 俗称 & 讲者强调的外形与用途 \\
+\midrule
+速度滑冰冰刀 & 冰剪 & 刀刃长而窄，刀尖长出8厘米、刀根长出5厘米，牛皮靴，速度快但不容易掌握 \\
+冰球刀 & 球刀 & 刀体短、弧度大，国际比赛须经国际冰联批准；鞋多尼龙纤维加塑料底，灵活易掌握 \\
+花样滑冰冰刀 & --- & 前端有刀齿，刀刃较宽、中间有槽；冰舞刀后部再短约1英寸，以适应近距离步法 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+本讲给出的生理数字（抗寒8到10倍，安静心率40到60次、运动心率180到200次）应连同其课堂语境一起记住：它们用来说明滑冰作为锻炼手段的强度与适应，而不是用来自行套用到每一个人身上。下一讲将从选好的冰鞋出发，进入站立、行走和跌倒等基础练习。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

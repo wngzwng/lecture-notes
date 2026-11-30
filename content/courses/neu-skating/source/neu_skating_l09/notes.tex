@@ -1,0 +1,246 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+
+
+\newcommand{\notetitle}{倒滑和转身}
+\newcommand{\notesubtitle}{东北大学《滑冰教程》第9讲}
+\newcommand{\noteauthors}{根据高明教授讲授整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（课程讲授：东北大学　高明教授）}
+\newcommand{\videopublishdate}{2021年1月23日}
+\newcommand{\videoduration}{9分35秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1yf4y1k7d4?p=9}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{\vspace{0.3cm}{\large \notesubtitle\par}}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{本讲在学什么}
+
+上一讲解决的是起跑把人送进向前的滑行，以及急停把速度刹住。本讲课一开始就点明新任务：同学们好，我们这节课学习倒滑和转身。倒滑是向后滑行，转身则是从向前变成向后。课仍先分解、再合成，依次给出第1到第6项：倒八字行走，倒单蹬双滑，倒双蹬双滑，倒滑，单脚一步转身，双脚跳步转身。画面上第二项写作「2.倒单双滑」，第三项写作「3.倒双双滑」，口述则带出「蹬」字，分别是倒单蹬双滑和倒双蹬双滑，与第4讲向前的单蹬双滑、双蹬双滑相对。
+
+前四项属于倒滑一侧，核心是把已经熟悉的外八字换成内八字，并改成向后走、向后蹬、向后滑。后两项属于转身一侧：单脚一步转身用「脚跟相对、呈1字形」来换刃完成转身；双脚跳步转身则两脚平行，向上蹬冰，由上体带动下肢迅速转体，变成倒滑。几乎每一项仍以滑冰的基本姿势起句。课的推进方式仍是先示范、再把要领说两遍、然后练习。前四项把人送进向后的滑行，后两项再教怎样从向前转到向后，两套技术合在「倒滑和转身」这个标题下，但检查点并不相同，不宜混成一个动作。
+
+\section{倒八字行走}
+
+第一项是倒八字行走。技术要领只有一句：滑冰的基本姿势，两脚呈内八字交替向后行走。画面写作「两脚成内八字交替向后行走」。
+
+内八字与第4讲、第8讲里的外八字正好相反：脚尖相对向内，脚跟略开。向后行走时，用这样的站法交替向后退步，人就开始从向前的世界走进向后的世界。它还不要求蹬冰和滑行，只要求走对方向和刀的形状。若仍用外八字向后走，脚尖向外，后退时刀很容易互相绊住，方向也难以控制。特写里可以看到两脚尖向内、交替向后迈出。把这项练习放在最前面，是因为后面三项倒滑都从内八字出发：倒单蹬、倒双蹬和完整倒滑的要领，第一句几乎都是「呈内八字」。内八字走不稳，后面的向后蹬冰就没有可依靠的起点。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_backward_in_v.jpg}
+\caption{倒八字行走。两脚尖向内，画面标注「两脚成内八字交替向后行走」。\vtag}
+\end{figure}
+\srcnote{00:01:45--00:02:00}
+
+\section{倒单蹬双滑与倒双蹬双滑}
+
+第二项是倒单蹬双滑。技术要领是：滑冰的基本姿势，呈内八字，一脚做支撑腿，另一只向侧前方蹬冰，有一定速度后，保持两脚平行向后滑行。
+
+「向侧前方蹬冰」是倒滑里一个容易听错方向的口令。人已经面向后方准备倒滑，蹬冰的那只脚不是向身体正后方踢，而是向侧前方推冰，好把速度蹬出来；有了速度，再把两脚收回平行，向后滑行。这与第4讲单蹬双滑「侧向蹬冰，待有一定速度后两脚平行做双脚滑行」是同一结构，只是滑行方向改成向后，站法改成内八字。一脚支撑、一脚蹬，先把「单次蹬冰换来向后双滑」做清楚。课把「保持两脚平行向后滑行」说了两遍，是怕人蹬完仍停在内八字上：内八字属于蹬和走，平行双脚才属于向后滑。
+
+第三项是倒双蹬双滑。技术要领是：滑冰的基本姿势，双脚冰刀交替内八字，向侧前方蹬冰一次，有一定速度后，保持两脚平行向后滑行。也就是左右脚要各向侧前方蹬一次，而不是只蹬同一侧。多出来的这一次对侧蹬冰，使向后的速度更连贯，也更接近后面完整倒滑里左右交替的蹬法。两项的后半段完全相同：有了一定速度，就保持两脚平行向后滑行。画面在这一拍标出「一定速度后保持两脚平行向后滑行」，并引出一条线指到已经平行的两脚上。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_parallel_back_glide.jpg}
+\caption{倒蹬之后的向后双滑。画面写明：一定速度后保持两脚平行向后滑行。\vtag}
+\end{figure}
+\srcnote{00:04:15--00:04:30}
+
+\section{倒滑}
+
+第四项恢复了「倒滑」这个名称，是前三项的合成。技术要领是：滑冰的基本姿势，呈内八字，重心在支撑腿；蹬冰脚向侧前方蹬冰后收回到支撑腿旁，变支撑腿；支撑腿蹬冰后，两脚交替进行。
+
+可以把这套口令看成向后版本的直线滑行。第5讲向前的直线滑行是：一腿支撑，另一腿蹬冰后顺势后引，收回变支撑，两腿交替。本项同样是支撑、蹬冰、收回变支撑、交替，只是站成内八字，蹬的方向是侧前方，滑的方向是向后，并且明确要求重心在支撑腿上。画面先标出「成内八字，重心在支撑腿」，再在刀上特写里写「支撑腿蹬冰后两脚交替进行」。收回时要落到支撑腿旁边并「变支撑腿」，这一点和第5讲「回到支撑腿旁边变支撑腿」是同一折：若只是并上、没有把重量交过去，下一步的蹬冰就会在两脚同时吃力的状态下进行。
+
+把倒滑放在倒单蹬、倒双蹬之后，是为了先有「蹬一次再向后双滑」的体验，再把它做成连续交替。没有前面的内八字行走和平行向后滑，完整倒滑里的重心、收回和变支撑都容易乱。连续交替时还要守住两件事：重心始终在当时的支撑腿上，不要两脚平均承担；收回必须落到支撑腿旁边并立刻变支撑，不能停在半收回的位置上。口令里「支撑腿蹬冰后，两脚交替进行」，说的就是这个交接已经完成之后，原来的支撑腿才开始蹬下一次。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_back_weight_on_support.jpg}
+\caption{倒滑。画面标出「成内八字，重心在支撑腿」，并引出线指到支撑脚。\vtag}
+\end{figure}
+\srcnote{00:05:30--00:05:45}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_back_alternate.jpg}
+\caption{倒滑的交替蹬收。画面写明：支撑腿蹬冰后两脚交替进行。\vtag}
+\end{figure}
+\srcnote{00:05:45--00:06:00}
+
+\section{单脚一步转身}
+
+第五项进入转身。讲者说：下面我们学习转身，首先学习单脚一步转身。技术要领是：前滑获得一定速度后，支撑脚单脚前滑，蹬冰脚倒滑，两脚跟相对，此时两脚呈1字形后，支撑脚变内刃呈倒滑，完成转身。
+
+这项练习的起点仍是向前滑，而且要先有一定速度。然后两只脚开始做不同的事：支撑脚继续单脚前滑，蹬冰脚则改成倒滑。两脚跟相对，此时两脚呈一字形——也就是两只刀几乎在一条直线上、脚跟对着脚跟。有了这个1字形，支撑脚再变成内刃，呈倒滑，转身就完成了。特写画面标出「支撑脚单脚前滑」，并引出线指到仍在向前滑的那只支撑刀上；另一只脚已经抬起或转向另一方向。
+
+「变内刃呈倒滑」是完成转身的最后一拍。一字形把两只脚摆到可以换向的位置上，支撑脚改吃内刃之后，原来向前的支撑就变成了向后的倒滑。课把「完成转身」单独说出来，是让人知道：一字形不是结束，换刃才是结束。没有前滑的速度，一字形很难走稳；没有脚跟相对的一字形，换刃也没有可依靠的过渡。一步转身的「一步」，指的就是把前滑、倒滑、对脚跟和变内刃压缩在一个连续的转向里完成，而不是先停下来再另起一套倒滑姿势。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_one_foot_turn.jpg}
+\caption{单脚一步转身。画面标出「支撑脚单脚前滑」，另一脚已转向准备倒滑。\vtag}
+\end{figure}
+\srcnote{00:07:30--00:07:45}
+
+\section{双脚跳步转身}
+
+第六项是双脚跳步转身。技术要领是：前滑获得一定速度后，两脚平行，双膝弯曲向上蹬冰，上体带动下肢迅速转体，变成倒滑。
+
+和单脚一步转身不同，这里不再把两只脚拆成「一只前滑、一只倒滑」，而是两脚保持平行，先屈膝，再向上蹬冰，让人短暂离开原来的滑行状态，同时由上体带动下肢迅速转体，转完后变成倒滑。关键句是「上体带动下肢」。转体不是先硬拧脚、再让上身跟上，而是上身先带领，下肢随转，一次转成倒滑。双膝弯曲是向上蹬冰的准备，没有这个弯曲，向上就蹬不起来，转体也会失去时机。两项转身的共同点是都要先向前滑、获得一定速度；差别则在完成方式：一项靠1字形和变内刃，一项靠向上蹬冰和上体带动的迅速转体。
+
+\Needspace{0.55\textheight}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_06_jump_turn.jpg}
+\caption{双脚跳步转身。画面提示两脚平行、双膝弯曲向上蹬冰，随即上体带动转体变成倒滑。\vtag}
+\end{figure}
+\srcnote{00:09:00--00:09:05}
+
+\section{六项练习怎样分成倒滑与转身}
+
+把第1到第6项再顺一遍，会看到本讲同样是两套技术放在一节课里。倒滑这一套从内八字向后行走开始，经倒单蹬双滑、倒双蹬双滑，把「侧前方蹬冰、有速度后两脚平行向后滑」做熟，最后在完整倒滑里加上重心在支撑腿、收回变支撑和两脚交替。转身这一套则都从前滑获得速度开始：单脚一步转身用支撑脚前滑、蹬冰脚倒滑、脚跟相对呈1字形，再让支撑脚变内刃完成转身；双脚跳步转身用两脚平行、屈膝向上蹬冰，上体带动下肢迅速转体变成倒滑。基本姿势仍是这些练习的底座。
+
+和向前的直线滑行对照，倒滑并没有另起一套完全陌生的周期，而是把支撑、蹬冰、收回变支撑、交替改到内八字和向后的方向上。转身要解决的，则是怎样从已经会的前滑接到已经会的倒滑：一条路是一步换刃，一条路是跳步转体。把这两条路分开记，才不会在该走一字形的时候做成跳转，或在该上体带动的时候去对脚跟。
+
+还要注意蹬冰方向和前几讲的差别。向前滑行里，蹬冰多是侧向或侧后方；倒滑的口令却反复说「向侧前方蹬冰」。这不是笔误，而是因为人已经准备向后滑，侧前方才是能够把冰推开、换来向后速度的方向。练习时可以先在倒八字行走里确认自己面向哪一边，再在单蹬、双蹬里检查蹬冰脚是不是推向侧前方，而不是向正后方撩腿。方向一旦搞错，后面的平行向后滑和交替倒滑都会跟着偏。画面在倒单蹬、倒双蹬结束时都把「两脚平行向后滑行」重新打出来，就是让人在蹬完之后立刻检查脚是否已经收回平行，而不是继续维持内八字往后退。内八字负责蹬和走，平行双脚才负责向后滑，这两拍不要并成一拍。
+
+\begin{table}[H]
+\centering
+\caption{本讲六项练习与各自要检查的要点（据口述与画面）}
+\begin{tabular}{@{}llp{7.2cm}@{}}
+\toprule
+序号 & 练习 & 要检查的要点 \\
+\midrule
+1 & 倒八字行走 & 两脚呈内八字，交替向后行走 \\
+2 & 倒单蹬双滑 & 一脚支撑，另一脚向侧前方蹬冰，有速度后两脚平行向后滑 \\
+3 & 倒双蹬双滑 & 交替内八字向侧前方各蹬1次，有速度后两脚平行向后滑 \\
+4 & 倒滑 & 重心在支撑腿，蹬冰后收回变支撑，两脚交替 \\
+5 & 单脚一步转身 & 支撑脚前滑，蹬冰脚倒滑，脚跟相对呈1字形，支撑脚变内刃完成转身 \\
+6 & 双脚跳步转身 & 两脚平行，屈膝向上蹬冰，上体带动下肢迅速转体变成倒滑 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{总结与延伸}
+
+讲者收束说，同学们，我们这节课就上到这里，谢谢大家。六项练习的顺序也可以当作检查清单：内八字向后走还不稳，就不要急着单蹬、双蹬；平行向后滑还做不出来，就不要急着连续交替的倒滑；倒滑里的变支撑还交不干净，就不要急着做转身；1字形的换刃还没有走出来，就不要急着改用跳步转体。按这个顺序练，倒滑和转身里的每一拍才都有来处。本讲真正带走的是两套可以检查的尺度。倒滑一侧：先把内八字向后走稳，再分别用单蹬、双蹬换来两脚平行的向后滑，最后在完整倒滑里把重心放在支撑腿上，蹬冰后收回变支撑，两脚交替进行。转身一侧：都要先有前滑的速度；单脚一步转身靠脚跟相对的1字形和支撑脚变内刃；双脚跳步转身靠向上蹬冰和上体带动下肢的迅速转体。把内八字、侧前方蹬冰、平行向后滑、1字形和上体带动这几处连同「变支撑」「变成倒滑」一起记住，向后滑和从向前转到向后，才都有可检查的形状。下一讲是本课程的综合技术练习。
+
+%% --- 正文内容结束 --- %%
+\end{document}

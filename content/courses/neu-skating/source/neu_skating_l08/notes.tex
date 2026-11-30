@@ -1,0 +1,256 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+
+
+\newcommand{\notetitle}{起跑和急停}
+\newcommand{\notesubtitle}{东北大学《滑冰教程》第8讲}
+\newcommand{\noteauthors}{根据高明教授讲授整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（课程讲授：东北大学　高明教授）}
+\newcommand{\videopublishdate}{2021年1月23日}
+\newcommand{\videoduration}{8分07秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1yf4y1k7d4?p=8}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{\vspace{0.3cm}{\large \notesubtitle\par}}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{本讲在学什么}
+
+上一讲把急转弯从曲线滑、原地急转弯做到有速度的向左转。本讲题目是起跑和急停：一边要把人从静止更快地送进滑行，一边又要把已经滑起来的速度停住。开场问候之后，课依次给出第1到第6项：原地外八字踏冰，正面起跑，侧向起跑，原地转体90度，一步急停，急停。前三项属于起跑一侧，后两项属于急停一侧；中间的原地转体90度被放在起跑之后、急停之前，本段没有留下完整口述要领，后面将只按标题和示范来记。
+
+起跑三项有一条共同的链条。先在原地把外八字踏冰做得有爆发力；正面起跑则在此外加上重心前倾，踏冰急跑4到6步后再转为滑行；侧向起跑还要先侧对起跑方向、做完交叉步，再回到同样的外八字急跑和4到6步转滑行。急停两项则左右成对：一步急停按右侧来讲，右脚向右侧出刀后内刃急转90度，左脚外刃做横切面急停；急停一项按左侧来讲，前滑后左脚向左侧出刀、内刃急转90度，右脚同时用外刃做横切面急停。几乎每一项仍以滑冰的基本姿势起句。
+
+\section{原地外八字踏冰}
+
+第一项的画面标题是「1.原地外八字踏冰」，画面也写作「踩冰」，口述则作「跺冰」，指的是同一件事：两脚呈外八字，用力踏蹬冰面。技术要领是：滑冰的基本姿势，两脚呈外八字跺冰，练习要求有爆发力。
+
+外八字在第4讲行走接双滑里已经出现过，那时是为了走出路来、再并步双滑。这里的外八字踏冰不要求滑出去，而是在原地把两脚踩实、踏出力量。课特别写下「要求有爆发力」。没有爆发力，后面的急跑就只是慢慢走；有了爆发力，4到6步才可能真正把速度带起来。爆发力在这里不是一句空的鼓励，而是这项原地练习唯一被单独写出来的质量标准：踏下去要短、要狠，而不是把外八字站成一个摆好的姿势慢慢压。示范里两脚尖向外分开，身体保持基本姿势的半蹲，画面标出「两脚成外八字踩冰」。这项练习看起来简单，却是正面起跑和侧向起跑共同的第一步：起跑不是先想「跑起来」，而是先能在外八字上把冰踏响。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_v_stomp.jpg}
+\caption{原地外八字踏冰。画面标注「两脚成外八字踩冰」，两脚尖向外分开。\vtag}
+\end{figure}
+\srcnote{00:01:45--00:02:00}
+
+\section{正面起跑}
+
+第二项是正面起跑。技术要领是：滑冰的基本姿势，两脚呈外八字，重心前倾，跺冰急跑，4到6步后转为滑行。画面把后半句写成「踏冰疾跑4到6步后转为滑行」，与口述的「跺冰急跑，四到六步后转为滑行」是同一条口令。
+
+和第一项相比，这里多了两件事。一是重心前倾。起跑要向前获得速度，若重心仍留在后脚掌或直立在冰上，踏冰就踏不出向前的爆发。前倾把重量送到将要踏出的方向上，急跑才跑得起来。二是「4到6步后转为滑行」。急跑只维持很短的一段，目的是把速度踩出来；步数到了，就要转成已经学过的滑行，而不是一直用踏冰的方式往前跑。特写里可以看到人正在外八字上交替踏蹬，一脚离冰、一脚着冰，画面写明4到6步后转为滑行。
+
+把「转为滑行」写进要领，是为了和第一项的原地踏冰划清界限。原地踏冰可以反复踏、不必滑；正面起跑却必须在有限步数里把踏变成滑。4到6步是一个可以数的尺度：太少则速度还没有起来，太多则人会一直用跑的姿势，进不了滑行。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_front_start_run.jpg}
+\caption{正面起跑中的踏冰急跑。两脚呈外八字交替踏蹬，随后转为滑行。\vtag}
+\end{figure}
+\srcnote{00:03:00--00:03:15}
+
+\section{侧向起跑}
+
+第三项是侧向起跑。技术要领是：滑冰的基本姿势，侧对起跑方向，做交叉步后，两脚呈外八字，跺冰急跑，4到6步后转为滑行。
+
+它与正面起跑的差别，全在起跑之前的两拍。先要侧对起跑方向，也就是身体并不是正对要去的方向，而是侧对着；然后做交叉步。交叉步在第6讲压步里已经单独练过，这里被用在起跑的启动上：侧对方向、交叉一步（或完成交叉步）之后，再回到外八字，用和正面起跑相同的方法跺冰急跑，同样在4到6步后转为滑行。后半段不再另起一套跑法，课把「4到6步后转为滑行」又说了一遍，就是让人看清：侧向起跑多出来的是「侧对」和「交叉步」，急跑和转滑行仍与正面起跑相同。
+
+这样安排，是为了应付开始时并不正对前进方向的情况。正面起跑解决的是「已经对着方向，如何踏出速度」；侧向起跑解决的是「先侧对着，如何经过交叉步再踏出速度」。两条起跑共用第一项练过的外八字踏冰，也共用同一个4到6步的尺度。
+
+「侧对起跑方向」是这套口令里最容易做错方向的一句。若一开始就正对前方，交叉步就变成多余的装饰；若侧对之后忘记交叉，人又会侧着身子往前踏，力使不上。课把侧对和交叉步写在外八字急跑之前，顺序不能颠倒：先摆对身体的朝向，再交叉，再踏冰急跑，最后才数那4到6步、转为滑行。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_run_to_glide.jpg}
+\caption{起跑后半段的刀上特写。画面写明：两脚成外八字，踏冰疾跑4到6步后转为滑行。\vtag}
+\end{figure}
+\srcnote{00:04:00--00:04:15}
+
+\section{原地转体90度}
+
+第四项的画面标题是「4.原地转体90度」。讲者宣布请看示范之后，随即让同学开始练习。这一段没有留下像其他各项那样完整、可逐句核对的口述要领，因此笔记只采用标题和可见的示范，不补写未讲清的细节。示范里，人在原地完成身体的转向，转过的幅度与标题中的90度相符。课把这项练习放在起跑三项之后、急停两项之前；后面急停的口令里恰好也反复出现「急转90度」。读者可以把这一项看作前后之间的过渡练习，但具体怎样转、重心和刃如何配合，本讲没有再给出可引用的口令，这里不再推断。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_spot_turn_90.jpg}
+\caption{原地转体90度的示范画面。本段没有完整口述要领，仅依据标题与示范记录。\vtag}
+\end{figure}
+\srcnote{00:04:30--00:04:45}
+
+\section{一步急停}
+
+第五项的画面标题是「5.一步急停」，口述则按右侧急停来讲。技术要领是：滑冰的基本姿势，右侧急停：右脚向右侧出刀后，内刃急转90度做急停的动作；左脚外刃做横切面的急停动作。
+
+可以把它拆成两只脚各自的任务。右脚先向右侧出刀，也就是把右刀向右侧送出，然后用内刃急转90度，完成急停动作的主轴。左脚则用外刃做横切面的急停动作，即刀横过来切在冰上，帮助把向前的速度刹住。两脚不是做同一个动作：一侧是出刀加内刃急转90度，另一侧是外刃横切。画面在右脚这一侧标出「右脚向右侧出刀后，内刃急转90度做急停动作」。名称里的「一步」，和前面起跑里「4到6步」相对，强调的是用很短的步法把速度停住，而不是慢慢滑到没有速度。
+
+「横切面」说的是刀与原来前进方向的关系：刀不再顺着滑行线走，而是横过来切冰。外刃横切和内刃急转90度一起，才构成完整的急停；只转一只脚、另一只脚仍顺着滑，速度往往刹不干净。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_right_one_step_stop.jpg}
+\caption{一步急停（右侧）。画面写明：右脚向右侧出刀后，内刃急转90度做急停动作。\vtag}
+\end{figure}
+\srcnote{00:05:45--00:06:00}
+
+\section{急停}
+
+第六项的画面标题是「6.急停」，口述按左侧急停来讲。技术要领是：左侧急停，前滑，左脚向左侧出刀，内刃急转90度做急停动作；右脚同时用外刃做横切面的急停动作。
+
+和第五项相比，左右对调，并多了一个「前滑」。先要向前滑起来，再进入急停，这与前面多讲里「有一定速度后」是同一类条件：没有速度，就谈不上把速度刹住。左脚向左侧出刀，然后内刃急转90度，承担这一侧的急停；右脚同时用外刃做横切面的急停动作。「同时」把两只脚绑在同一拍上，不是先停一只再补另一只。特写画面标出「左脚向左侧出刀，内刃急转90度做急停动作」。把第五项和第六项合在一起看，急停的结构是对称的：出刀的那只脚用内刃急转90度，另一只脚用外刃横切；右侧先讲右脚出刀，左侧先讲左脚出刀。
+
+\begin{practicebox}{左右急停里两只脚的分工}
+出刀一侧：向该侧出刀后，内刃急转90度做急停。对侧脚：用外刃做横切面的急停动作。左侧急停还要求先前滑，并且两脚同时完成。
+\end{practicebox}
+
+\Needspace{0.55\textheight}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_06_left_stop.jpg}
+\caption{左侧急停的刀上特写。画面写明：左脚向左侧出刀，内刃急转90度做急停动作。\vtag}
+\end{figure}
+\srcnote{00:07:00--00:07:15}
+
+\section{六项练习怎样分成起跑与急停}
+
+把第1到第6项再顺一遍，会看到本讲其实是两套技术被放在同一节课里。起跑这一套从原地外八字踏冰开始，要求有爆发力；正面起跑加上重心前倾，并在4到6步后转为滑行；侧向起跑先侧对方向、做交叉步，再使用同一套急跑和转滑行。急停这一套以90度为核心：一步急停在右侧用右脚出刀、内刃急转90度，左脚外刃横切；急停一项在左侧用左脚出刀、内刃急转90度，右脚同时外刃横切，并且要先前滑。中间的原地转体90度被放在两套之间，标题清楚，口述要领不完整，只作为过渡记下。
+
+和上一讲急转弯里的「急转」相比，本讲的「内刃急转90度」用在停车，而不是用在继续滑过弯道。共同点是都出现了90度和刃的变化，目的却相反：一个是转过去继续走，一个是转过来把速度刹住。把这两处分开记，才不会在该停的时候还想着做弧形滑，或在该转的时候做成横切急停。
+
+起跑和急停被放在同一讲，还有一层对照上的用意。起跑要把爆发力在4到6步里变成滑行，急停则要把已经有的滑行在一步或同时的两脚动作里变成静止。一个是从静到动，一个是从动到静，用的却都是刃和步法上非常短促的变化。把两套尺度放在一起记，比分开成两节更容易看出它们的对称：踏冰的步数有上限，急停的步数也有上限；外八字负责把力踏出去，出刀和90度负责把力刹回来。
+
+\begin{table}[H]
+\centering
+\caption{本讲六项练习与各自要检查的要点（据口述与画面）}
+\begin{tabular}{@{}llp{7.2cm}@{}}
+\toprule
+序号 & 练习 & 要检查的要点 \\
+\midrule
+1 & 原地外八字踏冰 & 两脚呈外八字跺冰，要有爆发力 \\
+2 & 正面起跑 & 外八字，重心前倾，跺冰急跑，4到6步后转为滑行 \\
+3 & 侧向起跑 & 侧对方向，交叉步后，外八字急跑，4到6步后转为滑行 \\
+4 & 原地转体90度 & 标题与示范；本段无完整口述要领 \\
+5 & 一步急停 & 右侧：右脚出刀，内刃急转90度；左脚外刃横切 \\
+6 & 急停 & 左侧：前滑，左脚出刀，内刃急转90度；右脚同时外刃横切 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{总结与延伸}
+
+讲者收束说，我们这节课就上到这里，谢谢大家。六项练习的顺序也可以当作检查清单：外八字踏冰还没有爆发力，就不要急着正面起跑；4到6步还转不成滑行，就不要急着加上侧对和交叉步；90度的转体还没有在原地做出来，就不要急着在有速度的滑行里做出刀和横切。按这个顺序练，起跑和急停里的每一拍才都有来处。本讲真正带走的是两套可以检查的尺度。起跑一侧：外八字踏冰要有爆发力；正面起跑要重心前倾，并在4到6步后转为滑行；侧向起跑则先侧对方向、做交叉步，再使用同一套急跑。急停一侧：出刀的那只脚用内刃急转90度，另一只脚用外刃做横切面急停；右侧先出右脚，左侧先前滑再出左脚，并且两脚同时完成。把爆发力、4到6步和90度这几个数字连同左右分工一起记住，起跑才起得去，急停才停得住。下一讲将进入倒滑和转身。把爆发力、4到6步、90度和左右出刀这几处连同「转为滑行」「同时横切」一起记住，本讲的任务就算落到了可检查的尺度上。
+
+%% --- 正文内容结束 --- %%
+\end{document}

@@ -1,0 +1,377 @@
+{
+  "id": "neu-skating",
+  "title": "东北大学《滑冰教程》",
+  "institution": "东北大学",
+  "term": "2021",
+  "description": "东北大学公共体育滑冰课，由高明教授讲授。根据哔哩哔哩 BV1yf4y1k7d4 全 10 讲整理。",
+  "tags": [
+    "滑冰",
+    "体育",
+    "Bilibili"
+  ],
+  "featured": true,
+  "items": [
+    {
+      "file": "neu_skating_l01_zh.pdf",
+      "title": "第 1 课 · 滑冰运动的起源与发展",
+      "order": 1,
+      "expected_pages": 21,
+      "duration_minutes": 17,
+      "instructor": "高明",
+      "source_url": "https://www.bilibili.com/video/BV1yf4y1k7d4?p=1",
+      "source_label": "哔哩哔哩",
+      "meta": "高明 · 17min · 21页",
+      "web_source": {
+        "tex": "source/neu_skating_l01/notes.tex",
+        "sha256": "28d4da49ff65c6749768e7c552f420ff4ad6f36ad299cc1f4d63856f69c26bef",
+        "pdf_sha256": "a75eace5b0e024be81daa5f9d103fc7c956209dd83c0b0960b0fb452019b8b05",
+        "expected": {
+          "chapters": 7,
+          "figures": 20,
+          "images": 20,
+          "callouts": 2,
+          "tables": 1,
+          "math": 0,
+          "time_tokens": 40
+        },
+        "resources": {
+          "figures/fig_01_quan_tiezhi_bingdao.jpg": "e50427ed58f4a6ebbf80eecc3bd9f625a8a478efad27aecc22a8c4da1b7e69d8",
+          "figures/fig_02_key_years_timeline.jpg": "ff44bafb14f2f488ca60936ebbbdd31741ec0b2270e9a76ec5a3bf3904b632e7",
+          "figures/fig_03_dijing_suishi_jisheng.jpg": "1a069cf9bf09e07d73058d645ee3e86ab8e0c06a4817ef9287b57726bbc818cb",
+          "figures/fig_04_qingdai_bingxie.jpg": "735bd56a11da160e80b5d23b2423a4311f9c1bb34ab81170892775acb6aa337a",
+          "figures/fig_05_early_speed_skaters.jpg": "5b39e1cc1e3b4940120a9c9422150553711375598a1b25a22d245b25114d58ee",
+          "figures/fig_06_early_pair_on_ice.jpg": "89f5679d7db5c9fa7018a31bd7f22af697879d406f8fc673664957a42610f29d",
+          "figures/fig_07_mens_speed_skating.jpg": "81edc3899a8b04ff2e5efc6e26fa9ea6fd3ceee0b5caa2e373ad555521b155c6",
+          "figures/fig_08_sun_xianchi.jpg": "61cb883ace16e0d126b0908bd2c6d271ff40051728a3dacc78ad480db1321298",
+          "figures/fig_09_luo_zhihuan_1963.jpg": "a55d2c3990b8dcc288a495d8a5aa596f248fc53dc965d23c68b3a61ee0894074",
+          "figures/fig_10_zhao_weichang.jpg": "fa7b437e0d2f4c4f79a8bb88ce1dee74ae9ea1ffbf9008c427e6c22ba5192009",
+          "figures/fig_11_1980_lake_placid.jpg": "85cf9db4e4a3f5985fae9f82bd52fa6d7dd5c44ca2374331112c01c9cb49a339",
+          "figures/fig_12_ye_qiaobo.jpg": "f1100727b67e018ce0044e723c8be6082de9a521d4c58aedf3cfc2fbad9754ac",
+          "figures/fig_13_short_track_pack.jpg": "0aafa0decbdaf313aba2180f9767ac32596de3851f42f6b2ac4973f742f8e339",
+          "figures/fig_14_yang_yang_2002.jpg": "0cdd62f025d295f3b5b696dde79429cd19913caacb80926f27932feccf665cd5",
+          "figures/fig_15_yang_yang_ioc_2010.jpg": "d9047e8596dfbf99d6c6d9cc4068ad552dbbae903062da65c7288fad0e07a53c",
+          "figures/fig_16_chen_lu_1995.jpg": "06623ff2a0a1bb4cc33e44b93eb1e8cde3ce3f3449fad14993e47929846bcda4",
+          "figures/fig_17_chen_lu_1998_nagano.jpg": "7edf7ff69081e826d7b3dea9febfc10af2eb0fcd565f273a92356fe16ec8b66a",
+          "figures/fig_18_shen_zhao_portrait.jpg": "6e04da5dd9bdbe9af373dcd15adb971cb5ff1f491461287793c9d5e6397eb28a",
+          "figures/fig_19_2010_vancouver_gold.jpg": "c6cff519be80e6dd68a8fdb5dffcdfd2475ac4adf4a7cc6b4838786b13d80c94",
+          "figures/fig_20_wayne_gretzky.jpg": "3e9229016b69f3cf75a618b22ad17fcabcf961dd91d75216dfb089aa3db99cc3"
+        }
+      }
+    },
+    {
+      "file": "neu_skating_l02_zh.pdf",
+      "title": "第 2 课 · 滑冰项目介绍",
+      "order": 2,
+      "expected_pages": 16,
+      "duration_minutes": 12,
+      "instructor": "高明",
+      "source_url": "https://www.bilibili.com/video/BV1yf4y1k7d4?p=2",
+      "source_label": "哔哩哔哩",
+      "meta": "高明 · 12min · 16页",
+      "web_source": {
+        "tex": "source/neu_skating_l02/notes.tex",
+        "sha256": "b40f392c8a660211e7c394bbb9c31817200a5c2fc1247cbc7c80cfea4168ad8a",
+        "pdf_sha256": "7570fee01359d5fbc953de1327cffadd881f6df5d6e19e85f4e2e936699a9797",
+        "expected": {
+          "chapters": 6,
+          "figures": 15,
+          "images": 15,
+          "callouts": 1,
+          "tables": 1,
+          "math": 2,
+          "time_tokens": 30
+        },
+        "resources": {
+          "figures/fig_01_400m_track_dims.jpg": "cdd6107cbd0de22e8be0e0c5db26cb52f65abd3e3af5794edb78f7454632827c",
+          "figures/fig_02_mens_wc_distances.jpg": "0d3a4e363ebcc7d2d66071edf6cf4b3cd2f17e4122c7c14930cb4cd83c88e695",
+          "figures/fig_03_womens_wc_distances.jpg": "10f40825faaacfee386e7f8b48084d2e7f15c72334c77d3505861bb406ca9257",
+          "figures/fig_04_start_demo.jpg": "fa0c15be152d075e2004413f404b63ce1ef8bcdd28336aaf44c8fa0b1a19996a",
+          "figures/fig_05_short_track_pack.jpg": "20dffbf50cb48888c7f29541bd0d8338008c80de1f007461f175dd1703fae47e",
+          "figures/fig_06_short_track_womens_events.jpg": "5956cf13661f2e0368a1e17c2ecca5af935efe064ce8449c456288813d04d838",
+          "figures/fig_07_isu_figure_events.jpg": "36f10f557d2521d6e92d7abab6ed64a2bcef22db0d6c3376f22f216e8a16ebfc",
+          "figures/fig_08_three_spins.jpg": "b2cec9387ce243782aa818aa47fb8ef8f8a9ae06c7dc77ae55ab1986ea8c7ab1",
+          "figures/fig_09_pair_skating.jpg": "f7d2a0952b70647488a8e43b692b021de41412ea293c19398bd071487f2eae40",
+          "figures/fig_10_ice_dance_difference.jpg": "3343255a949d664afbd6aefdba68ad64ed2190fd8d8a344f4a94af95c55936ef",
+          "figures/fig_11_ice_dance_three_parts.jpg": "54dfb0b8f838739525b82218d4cce401a9b7ad45b2e10aeb2b5ba0a2e6375379",
+          "figures/fig_12_ice_hockey_definition.jpg": "f3f9d0f6321afc691b4cd688602f2be6efc5beb3d754d49bef3d6cc745135708",
+          "figures/fig_13_iihf_groups.jpg": "371ced501afc391afd32fb4965644b7bf3dbfccd1581820f70e3efe453dbcb1b",
+          "figures/fig_14_hockey_penalties.jpg": "a504b51d15b08a7859ffa57a5c47d39f5054bf2c8017c2034d59e5eac0d13cb3",
+          "figures/fig_15_hockey_attack_defense.jpg": "e8f5121ce3ea330b9f984124ed9a20ceb965ab35117ea1f428593dea0585ead8"
+        }
+      }
+    },
+    {
+      "file": "neu_skating_l03_zh.pdf",
+      "title": "第 3 课 · 滑冰运动的益处及器材",
+      "order": 3,
+      "expected_pages": 11,
+      "duration_minutes": 10,
+      "instructor": "高明",
+      "source_url": "https://www.bilibili.com/video/BV1yf4y1k7d4?p=3",
+      "source_label": "哔哩哔哩",
+      "meta": "高明 · 10min · 11页",
+      "web_source": {
+        "tex": "source/neu_skating_l03/notes.tex",
+        "sha256": "3eaf9fb39b68ead120f6b97fdc2d37eae55e88f668b3d8b38ca8bc3331a25abf",
+        "pdf_sha256": "9c1fc36cec6a445787f2985eaa1430e71ce6e4d11ea7053cd24fcb506d0e8ab7",
+        "expected": {
+          "chapters": 4,
+          "figures": 7,
+          "images": 7,
+          "callouts": 2,
+          "tables": 1,
+          "math": 0,
+          "time_tokens": 14
+        },
+        "resources": {
+          "figures/fig_01_fitness_three_points.jpg": "a79dd07942d05f12cc52e127ac8465a137e61f41afe532f95cc7969d02d8f76f",
+          "figures/fig_02_cold_immunity.jpg": "8ec78923b53fd48f065efecdff19a3e51b90e434ddf0e5b05bd39ae2f198fa5e",
+          "figures/fig_03_lifelong_sport.jpg": "82042a62c074b985ab2e2d56c40cb2a609f6e4eb3b0e9a8bc404781880686c2a",
+          "figures/fig_04_figure_skates.jpg": "6e199269d8ed44d013c9f64f4b6aa45cec559fdbafd5e7fdee0541c73b90b7c3",
+          "figures/fig_05_check_fourth_edge.jpg": "25977c20447db8b6b169fce88319ddff80f9336038ec0efb7417c80f2c39a898",
+          "figures/fig_06_blade_maintenance.jpg": "e359e4571c00861f36aeeb8ae34af0405206d646a37cf03862a9807ac98730ab",
+          "figures/fig_07_blade_guards.jpg": "926850899595ac428591caa84012a5acadb197a66d7e508c5bc5274f1686e544"
+        }
+      }
+    },
+    {
+      "file": "neu_skating_l04_zh.pdf",
+      "title": "第 4 课 · 滑冰基础项目练习",
+      "order": 4,
+      "expected_pages": 14,
+      "duration_minutes": 12,
+      "instructor": "高明",
+      "source_url": "https://www.bilibili.com/video/BV1yf4y1k7d4?p=4",
+      "source_label": "哔哩哔哩",
+      "meta": "高明 · 12min · 14页",
+      "web_source": {
+        "tex": "source/neu_skating_l04/notes.tex",
+        "sha256": "509968d5f05249c478f0ca63d598ddc675dcada1679e735e062ab580a85d3572",
+        "pdf_sha256": "50af7ff91b5c3c1e439bbea112c312285629926403ff45dca2ac2e6075ec2608",
+        "expected": {
+          "chapters": 9,
+          "figures": 11,
+          "images": 11,
+          "callouts": 1,
+          "tables": 0,
+          "math": 0,
+          "time_tokens": 22
+        },
+        "resources": {
+          "figures/fig_01_basic_stance_front_side.jpg": "86b0e12c9da4fd41a18fa39cf475e5644585149ad79092f9e6bfd3e22e752c8b",
+          "figures/fig_02_stance_wrong_vs_right.jpg": "a49ab81ddf183422a928a5165252c50f3b4c7b62d25c7009c1d3877ee2675333",
+          "figures/fig_03_squat_practice.jpg": "5c8cca08eba4c5b9af6da990be743652cb3a6dd9c18ccbf1933dfc9b0e39097f",
+          "figures/fig_04_weight_shift.jpg": "c0c4904f49589a10c718d87434bd96c5c062f7392983bbdb5985d8e8267135d7",
+          "figures/fig_05_march_in_place.jpg": "9de56791da4b09948b3cf379cdd72acb16030e0d87fa7e0d6bfec1c67001a53f",
+          "figures/fig_06_sideways_walk.jpg": "d1ee6d7f0c7e8656e5a404b00f46b60546ca4b80f6f1566bc38ceebb6355ba20",
+          "figures/fig_07_forward_walk_v.jpg": "8db08040489f7b3d49d5ca31b3ec3f37df379f46842c6c97325df639adeff501",
+          "figures/fig_08_single_push_glide.jpg": "1fdb8d3718348fbfc22787f40236792df1b6e88ce6ab667cb2de66f4be3563e2",
+          "figures/fig_09_double_push_glide.jpg": "7eadf5faee4a4c2e82c3b41d2bdd8dfaf8e279b52f0efad6390f78eb5fce2742",
+          "figures/fig_10_forward_arcs_start.jpg": "550484d0faeec3fa7091743334270f83a54f102c47776365715742faba1987b5",
+          "figures/fig_11_forward_arcs_max.jpg": "c419fe886bc4cb3ff1268661308ce9f2817965dd68acae433245e7fe3fed8a7d"
+        }
+      }
+    },
+    {
+      "file": "neu_skating_l05_zh.pdf",
+      "title": "第 5 课 · 直线滑行",
+      "order": 5,
+      "expected_pages": 9,
+      "duration_minutes": 7,
+      "instructor": "高明",
+      "source_url": "https://www.bilibili.com/video/BV1yf4y1k7d4?p=5",
+      "source_label": "哔哩哔哩",
+      "meta": "高明 · 7min · 9页",
+      "web_source": {
+        "tex": "source/neu_skating_l05/notes.tex",
+        "sha256": "9df9dc62559adcddd0aa3fc2e062344b43cc60319aa0c62ece1c2261e81c8c5c",
+        "pdf_sha256": "59b2a83d85528f470ec99c0924d73d79e3b02139b2023788f0306209fa05ede2",
+        "expected": {
+          "chapters": 7,
+          "figures": 6,
+          "images": 6,
+          "callouts": 1,
+          "tables": 1,
+          "math": 0,
+          "time_tokens": 12
+        },
+        "resources": {
+          "figures/fig_01_three_point_line.jpg": "c291278cbe42dddb5e8662ca77768bb16e33e5e080ee817da78b0bfba78eb6e5",
+          "figures/fig_02_arm_swing_90.jpg": "42b74bc060249c96bb892bf14dac2132812ad6bf15d5a19b622b552407cdfe00",
+          "figures/fig_03_arm_swing_15cm.jpg": "31915bacd7bf05532aa172727a8841efcfc024a2914c50710a6aafe25cbe1778",
+          "figures/fig_04_one_foot_support.jpg": "6d6941efedbf9ea9fe75e6dcd6815f90d9eb1a0e71bb5238ac57a01aa4b3eb2f",
+          "figures/fig_05_free_leg_trail.jpg": "d4fe0abbbfbc27aa0fb045d6b87bf9c28e52cc781de323e87aad93a068e76e5d",
+          "figures/fig_06_straight_line_skating.jpg": "10decf9392ec07517d4250aef62311b4e437622dc90e9a9ae5b5c01db40b7e93"
+        }
+      }
+    },
+    {
+      "file": "neu_skating_l06_zh.pdf",
+      "title": "第 6 课 · 压步",
+      "order": 6,
+      "expected_pages": 9,
+      "duration_minutes": 9,
+      "instructor": "高明",
+      "source_url": "https://www.bilibili.com/video/BV1yf4y1k7d4?p=6",
+      "source_label": "哔哩哔哩",
+      "meta": "高明 · 9min · 9页",
+      "web_source": {
+        "tex": "source/neu_skating_l06/notes.tex",
+        "sha256": "5051757e8679f0f51064af4ff5b23e5f763b2be48389a1b3cefc53c825400f8f",
+        "pdf_sha256": "ca659e81c2bc3a52e1bacf4e87336ee23e94caeb593008a0ef6c288133875f90",
+        "expected": {
+          "chapters": 8,
+          "figures": 7,
+          "images": 7,
+          "callouts": 1,
+          "tables": 1,
+          "math": 0,
+          "time_tokens": 14
+        },
+        "resources": {
+          "figures/fig_01_weight_on_outer_edge.jpg": "090a0268544a292d0395fbec79b241f75ea72d7489e8f02c9d3dcd725115eae5",
+          "figures/fig_02_continuous_side_push.jpg": "409347dd829743d79eb39a301655ab0cc1e8479f0f2975abd1befb267fa9792c",
+          "figures/fig_03_stationary_crossover.jpg": "59f1d31ad4f88ab9e1728dbf79819816710f84d803f040150c2ede11211ead85",
+          "figures/fig_04_outer_edge_balance.jpg": "6c5afe9485c09432a9be6450caccbf400be9699440ec5e11e87a052f39a3c248",
+          "figures/fig_05_crossover_form.jpg": "38f8ecb91b0ebcc41d26bb3e32a38616d6a91f8f49897f0ad8be08f92baa101d",
+          "figures/fig_06_crossover_to_inner.jpg": "3cafca9295b969f126034e693d0920f4c816e9618d37fbc9694810821eb7a5bb",
+          "figures/fig_07_push_and_recover.jpg": "617c9865bc2f57917081f33fe29f3414e2f6a472099923fbb7c1f8b5158b9b4a"
+        }
+      }
+    },
+    {
+      "file": "neu_skating_l07_zh.pdf",
+      "title": "第 7 课 · 急转弯",
+      "order": 7,
+      "expected_pages": 9,
+      "duration_minutes": 7,
+      "instructor": "高明",
+      "source_url": "https://www.bilibili.com/video/BV1yf4y1k7d4?p=7",
+      "source_label": "哔哩哔哩",
+      "meta": "高明 · 7min · 9页",
+      "web_source": {
+        "tex": "source/neu_skating_l07/notes.tex",
+        "sha256": "aeda6b60a80f30cd306b99e05e8d76efea14abde7326bf5a31314cc432fcee62",
+        "pdf_sha256": "ebaf62c81081d8649c405f8395ab7faea04333cbe6eb2f3f46b2346508c5d751",
+        "expected": {
+          "chapters": 6,
+          "figures": 6,
+          "images": 6,
+          "callouts": 1,
+          "tables": 1,
+          "math": 0,
+          "time_tokens": 12
+        },
+        "resources": {
+          "figures/fig_01_curve_edges.jpg": "27a8c6da6b281b9b2d95a4ea093029e2aa324d6d8b21a948066683c0f4f3437e",
+          "figures/fig_02_curve_half_arc.jpg": "26a545ba19796f697b1e5f10ee6530582f814204eb8800bc2546124dba19c76b",
+          "figures/fig_03_spot_left_turn.jpg": "22db400f203b2fa90699862fc8e73c7fde52a9644f7667a9caf87703a6f0d303",
+          "figures/fig_04_spot_turn_cues.jpg": "fd5ab4c4058ed2fae200f70ad48274d8e941ada5f67d139b62c608dde7d7b473",
+          "figures/fig_05_speed_left_turn.jpg": "4ab8b6d079840851ff6ee5f335244b6689e5e977d5bce140fec95ac781809437",
+          "figures/fig_06_right_foot_arc.jpg": "215587197610dbf3954868186f75af179e27a3776dd7745fe92d8226e4e08c92"
+        }
+      }
+    },
+    {
+      "file": "neu_skating_l08_zh.pdf",
+      "title": "第 8 课 · 起跑和急停",
+      "order": 8,
+      "expected_pages": 9,
+      "duration_minutes": 8,
+      "instructor": "高明",
+      "source_url": "https://www.bilibili.com/video/BV1yf4y1k7d4?p=8",
+      "source_label": "哔哩哔哩",
+      "meta": "高明 · 8min · 9页",
+      "web_source": {
+        "tex": "source/neu_skating_l08/notes.tex",
+        "sha256": "27f40cdc959d86d48d4c4fc06078be74d12376f61a4825b9280d8ae38a92f8af",
+        "pdf_sha256": "07a198e39e18a1dd62a21f85e6f8c6738b4b854d6c8fd16220d1a525b366fa07",
+        "expected": {
+          "chapters": 9,
+          "figures": 6,
+          "images": 6,
+          "callouts": 1,
+          "tables": 1,
+          "math": 0,
+          "time_tokens": 12
+        },
+        "resources": {
+          "figures/fig_01_v_stomp.jpg": "f6e4824d3fbc2e7ccdb47fabbdf4e80d710b09c362abd7e1b2481360ab8a447e",
+          "figures/fig_02_front_start_run.jpg": "241a3befa0962600cf9db5f9544d69cbda9b1781c97edec7db0b30fd9e64ee18",
+          "figures/fig_03_run_to_glide.jpg": "c8c5cb0d972b24d703c4260df9477f3a4ea325109a5ef9634bce0e48c19530c0",
+          "figures/fig_04_spot_turn_90.jpg": "9a3636da0e7c2a0b20c652333988d899257c5c8e5da6a9db8241b0892682326c",
+          "figures/fig_05_right_one_step_stop.jpg": "44640d6ffe04d52870ad0f3134fd694c4f5b79ae076b2c3b33d57312537cb1b9",
+          "figures/fig_06_left_stop.jpg": "982f9b7561763691fbe054bcc0d1cdc588d23ab17e5a94311dec758e5a117e0e"
+        }
+      }
+    },
+    {
+      "file": "neu_skating_l09_zh.pdf",
+      "title": "第 9 课 · 倒滑和转身",
+      "order": 9,
+      "expected_pages": 9,
+      "duration_minutes": 10,
+      "instructor": "高明",
+      "source_url": "https://www.bilibili.com/video/BV1yf4y1k7d4?p=9",
+      "source_label": "哔哩哔哩",
+      "meta": "高明 · 10min · 9页",
+      "web_source": {
+        "tex": "source/neu_skating_l09/notes.tex",
+        "sha256": "ccf7afc9f405df01a047c49278505cb715a4b75d3122faceafcbc62a6931bda1",
+        "pdf_sha256": "b71a3c1344f59c34109887a1e8a6821b1934223c78bbf99fa05faeaae8adcf9b",
+        "expected": {
+          "chapters": 8,
+          "figures": 6,
+          "images": 6,
+          "callouts": 0,
+          "tables": 1,
+          "math": 0,
+          "time_tokens": 12
+        },
+        "resources": {
+          "figures/fig_01_backward_in_v.jpg": "3c9674f43c435f7faef0a0207daa761cb9f3584cf8c00ac47000a371ce88ee01",
+          "figures/fig_02_parallel_back_glide.jpg": "0a2a6a8238f72e188d086201d67f4bce7b54e97ee5f18c05da915019229f033d",
+          "figures/fig_03_back_weight_on_support.jpg": "be1dbbc2c650a509b9df715d4ef514ae84f106803bcbfd3b58c8252614c6b296",
+          "figures/fig_04_back_alternate.jpg": "4c236340b798d27c1c4e405d4745285f45b325acb0ebad6d5746defe7837ad50",
+          "figures/fig_05_one_foot_turn.jpg": "8d39966e75b079371c1db6a38b6094ad0464a3f2a369e361586fceccf1bffd08",
+          "figures/fig_06_jump_turn.jpg": "ee0b380865bdc819a5b5d7a2fdfbbf38efb1569ac0978c2bb8b55205c2f9657f"
+        }
+      }
+    },
+    {
+      "file": "neu_skating_l10_zh.pdf",
+      "title": "第 10 课 · 综合技术练习",
+      "order": 10,
+      "expected_pages": 10,
+      "duration_minutes": 8,
+      "instructor": "高明",
+      "source_url": "https://www.bilibili.com/video/BV1yf4y1k7d4?p=10",
+      "source_label": "哔哩哔哩",
+      "meta": "高明 · 8min · 10页",
+      "web_source": {
+        "tex": "source/neu_skating_l10/notes.tex",
+        "sha256": "87de8fe87a71b5e4d1eece64ff11f13dc34f58093b342dccc5038d68e6d97232",
+        "pdf_sha256": "d4cab1704630645b4901273408e9765d5cf6133f1f8acbc831a14a03aee0013e",
+        "expected": {
+          "chapters": 7,
+          "figures": 8,
+          "images": 8,
+          "callouts": 0,
+          "tables": 1,
+          "math": 0,
+          "time_tokens": 16
+        },
+        "resources": {
+          "figures/fig_01_combo_title.jpg": "30e030ebaa44d24545b62b2227cc49c41c43183d0747e1e8e6b62363231701dc",
+          "figures/fig_02_start_outward_v.jpg": "41db4149a92b670b79cbba60e706dce6886c089a80610362a3424d5016620944",
+          "figures/fig_03_stroke_close.jpg": "0c16a2638403822995272b89614faccd8e28ad042df42d881e9fd03208005efa",
+          "figures/fig_04_student_practice_title.jpg": "bcfe0f3952ecd64d42f87a95a23f45bf22f254a9126363a827381dbfe5aff789",
+          "figures/fig_05_exam_title.jpg": "5b50a968cf287b3fa97f2ca9dd09fb26285e7fd70a91a96f5db416e1c679a6cf",
+          "figures/fig_06_exam_course.jpg": "a96eb1bd5fce6e7c9a542108bc35aa61112f1cac5f937239b51f8f8c8e38cff6",
+          "figures/fig_07_student_exam_pip.jpg": "ae6e89cd3403a79c600a001714e6bba9b25e3b1508f5908df58c0dc64f18c91f",
+          "figures/fig_08_feedback.jpg": "52d0ef3eeef0f125c3f3ee09e3764d08a5ae7188618a09818fc9ee5915daaef6"
+        }
+      }
+    }
+  ]
+}

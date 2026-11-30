@@ -1,0 +1,255 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+
+\newcommand{\notetitle}{综合技术练习}
+\newcommand{\notesubtitle}{东北大学《滑冰教程》第10讲}
+\newcommand{\noteauthors}{根据高明教授讲授整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（课程讲授：东北大学　高明教授）}
+\newcommand{\videopublishdate}{2021年1月23日}
+\newcommand{\videoduration}{7分55秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1yf4y1k7d4?p=10}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{\vspace{0.3cm}{\large \notesubtitle\par}}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+
+\section{本讲在学什么}
+
+讲者开场说：同学们，我们这节课是综合练习，就是把我们以前所学过的起跑、直线滑行、压步、急转弯、倒滑、转身、急停结合在一起进行滑行。请同学们看一下我的示范。画面标题也写作「综合练习」。课程总标题则是「综合技术练习」。两处用词略有出入，指的是同一件事：不再单练某一项，而要把第5讲到第9讲里已经分开学过的技术，连成一次完整的滑行。
+
+这7项并不是本讲新教的口令，而是前面各讲已经给出过要领的技术。起跑和急停出自第8讲，直线滑行出自第5讲，压步出自第6讲，急转弯出自第7讲，倒滑和转身出自第9讲。本讲要检查的，是它们能不能按这个顺序被串起来，而不是再把每一项的分解要领重说一遍。示范过程中，讲者几乎不再口头报出「现在是压步」或「现在是急停」，口播主要集中在开场说明、考试布置和课后两点反馈。因此，下面的记录以开场列出的7项为纲，以画面上的标题、示范、学生练习和考试路线为据，不把看不清的瞬间硬认成某一项技术。若在慢动作或考试里某一拍既像压步又像急转，就只写当时看得见的方向、重心和与锥桶的关系，把名称留在开场那张清单里，让读者自己对照，而不另造一套本讲没有说过的口令。
+
+课的推进分成四个能从标题上直接读出来的环节。先是「综合练习」：讲者自己做一遍完整示范。接着是「综合练习　慢动作」：把刚才的组合再以慢动作回放，脚部和下肢的特写更多。然后是「综合练习　学生练习」：两位同学按同样的组合滑一遍。最后进入「考试」：场地改用两排橙色锥桶标出路线，讲者先示范，同学再考，讲者当场指出两点注意事项，并让同学再做一遍。前三个环节解决的是「把7项连起来」，考试环节则多了一层可检查的路线和节奏要求。
+
+\section{综合练习：讲者示范}
+
+片头打出「综合练习」之后，讲者请同学看他的示范。这一遍是完整速度下的组合滑行，机位大多较远，人在场地一侧沿边线滑出。开场已经说明，这一遍要把起跑、直线滑行、压步、急转弯、倒滑、转身和急停结合在一起。因为此段几乎没有对应的口播，笔记只确认它是组合示范，而不逐帧给每一个姿势重新命名。看这一遍的目的，是先建立整条组合的长度和走向：从静止出发，经过一段向前的滑行和转弯，再接到向后的滑行与转身，最后把速度停住。把这一遍和后面的慢动作对照着看会更清楚：正常速度负责建立整条组合的印象，慢动作负责把起跑的站法和蹬滑的下肢看清楚。两遍看的是同一组技术，只是详略不同。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_combo_title.jpg}
+\caption{本讲进入综合练习。画面标题为「综合练习」。\vtag}
+\end{figure}
+\srcnote{00:01:30--00:01:35}
+
+\section{慢动作回放}
+
+示范之后，画面再次打出「综合练习」，并在下方标明「慢动作」。这是把刚才的组合放慢重看。慢动作里，镜头几次落到冰刀和腿上，便于核对开场点名的那些技术，是否真的出现在组合里。
+
+靠近开始的一处特写里，两脚尖向外、脚跟相对更近，正是第8讲起跑里外八字踏冰、正面起跑时的站法。综合练习既然把起跑放在7项的第一位，慢动作从这样的脚位开始，是合乎顺序的。随后的下肢特写里，人已经进入滑行：两脚前后错开，膝盖弯曲，重心较低，支撑与蹬冰在交替进行。它可以对应直线滑行里的蹬收，也可以是转入压步之前的滑行姿态。因为慢动作这一段仍然没有逐项口播，这里只据画面写下「已经离开起跑的外八字、进入重心较低的蹬滑冰」，而不把它单独标定成「这一帧只属于直线」或「只属于压步」。把起跑的外八字和随后的蹬滑冰分开看，已经足够提醒：组合不是从滑行中途开始，而是先有起跑的站法，再进入滑行。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_start_outward_v.jpg}
+\caption{综合练习的慢动作回放。靠近开始的脚部特写里，两脚呈外八字，对应组合里的起跑。\vtag}
+\end{figure}
+\srcnote{00:02:37--00:02:40}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_stroke_close.jpg}
+\caption{慢动作中的下肢特写。两脚前后错开，重心较低，人已进入蹬滑。\vtag}
+\end{figure}
+\srcnote{00:03:05--00:03:10}
+
+慢动作的后半段，人沿着场地一侧滑行、转向，并在接近结束时再次面向镜头、屈膝减速。这些画面与开场列出的急转弯、倒滑、转身、急停是同一组技术的位置，但远景里方向变化较快，笔记不把其中某一秒单独指认为「这就是倒滑」或「这就是急停」。读者可以把开场的7项当作检查清单，对着慢动作自行核对：有没有起跑，有没有向前的蹬滑和压步，有没有转弯，有没有向后的滑行和转身，最后速度是不是被停住。清单一项对不上，就说明组合还没有串完，而不是本讲又给出了新的分解口令。
+
+\section{学生练习}
+
+慢动作结束，画面第三次打出「综合练习」，下方改为「学生练习」。两位同学出场，沿与讲者示范相近的方向滑行。这一段同样没有新的口头要领，它的作用是让刚看完示范和慢动作的人立刻自己做一遍。和后面的考试相比，此时场上还没有摆出那两排锥桶，练习的重点仍是把7项连起来，而不是沿线走一条被标志物规定好的考试路线。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_student_practice_title.jpg}
+\caption{综合练习转入学生练习。画面标题为「综合练习　学生练习」。\vtag}
+\end{figure}
+\srcnote{00:03:55--00:04:00}
+
+把前三个环节合在一起看，本讲的「综合练习」并不是只示范一次就算完成。先由讲者用正常速度给出整条组合，再用慢动作把起跑脚位和蹬滑的下肢看清楚，然后立刻交给学生去做。这样安排，是因为综合练习的难点不在某一项的新口令，而在于记忆和衔接：前几讲分开练熟的动作，到了这一讲必须连续出现，中间不能丢掉其中一项，也不能把倒滑做成前滑，或把急停做成普通减速。学生练习这一遍，正是在考试之前先暴露衔接上的问题。
+
+\section{考试}
+
+学生练习之后，讲者说：同学们，经过我们滑冰基本技术的学习，大家都已基本掌握。下面我们进行考试。请看我的示范。画面同步打出「考试」。这句话把考试的前提说清楚了：它不是另起一套新技术，而是在基本技术大致掌握之后，用一次完整滑行来检验。考试和前面的综合练习考查的是同一组技术，但场地上出现了新的标志。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_exam_title.jpg}
+\caption{基本技术学习之后进入考试。画面标题为「考试」。\vtag}
+\end{figure}
+\srcnote{00:04:50--00:04:55}
+
+考试场地用两排橙色锥桶标出一条通道。讲者先站到起点上，让整条路线出现在镜头里，然后沿两排锥桶之间向前滑出。锥桶并不是让人绕着它们做另外一套花样，而是把考试要走的路线标出来。后文讲者会提到「进入直道以后」，说明这条被锥桶标出的路里包含直道；至于弯道如何布置、锥桶一共多少只，课没有口述，笔记也不另作清点。看讲者的示范，首先要看清起点在哪里、两排锥桶怎样夹出通道，再看人是在通道里滑，而不是贴着某一只锥桶绕过去。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_exam_course.jpg}
+\caption{考试路线。两排橙色锥桶标出通道，讲者站在起点上准备示范。\vtag}
+\end{figure}
+\srcnote{00:05:20--00:05:25}
+
+示范之后，轮到同学按这条路线考。画面除了全景，还在一角叠上画中画，专门给出冰刀和近旁锥桶的距离。这个特写不是装饰：稍后讲者反馈的第一点，正是有人离标志物太近。画中画让人在看完整条路线的同时，也能检查脚与锥桶之间是否还留得出动作来的空间。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_student_exam_pip.jpg}
+\caption{同学沿锥桶路线考试。画面右下角的画中画给出冰刀与近旁锥桶的距离。\vtag}
+\end{figure}
+\srcnote{00:06:22--00:06:25}
+
+\section{两点注意事项}
+
+同学做完一遍后，讲者把两位同学叫到面前，说：刚才同学们做了一遍，总的来讲不错，但是有两点值得大家注意。第一，中山同学离堆太近，这样不便于发挥。杨轩同学在进入直道以后，要加快频率，这样才能提高成绩。说完之后，他接着说：好，我们再做一遍。
+
+这两点是本讲唯一一段对着具体练习给出的口头纠正，需要逐句记下。第一点针对的是与标志物的距离。讲者的用词是「离堆太近」。考试场地上用来标路线的，是两排橙色锥桶；滑得太贴这些标志物，身体和冰刀都没有余地，动作就施展不开，所以「不便于发挥」。画中画反复对准刀与锥桶的间隙，也是在为这一点提供对照。课没有给出应当离开多远的数字，记下的尺度是「不要太近，近到不便于发挥就不对」。这一点之所以要单独提出来，是因为考试路线被锥桶夹成一条通道后，人很容易为了「走线」而愈滑愈贴。贴得太近，侧向蹬冰、压步跨腿或急停出刀都会失去空间，组合里后面几项也就做不完整。所以第一点看起来是在说距离，其实是在保护那7项还能不能发挥出来。
+
+第二点针对的是直道上的节奏。讲者点到杨轩同学：在进入直道以后，要加快频率，这样才能提高成绩。也就是说，进了直道还保持原来的步频不够，要把蹬冰和收腿的节奏加快。这一句和前几讲里「有了速度再做下一拍」并不重复：前面多是把速度蹬出来，这里要求在直道上主动加快频率，并且把「提高成绩」和频率连在一起。课没有规定频率要加到多少，记下的是时机和方向：时机是进入直道以后，方向是加快，而不是放慢。把这两点放在一起，考试就有了两个不同方向的检查：一个看人与标志物的距离，一个看直道上的步频。距离太近会妨碍发挥，频率不加则不容易提高成绩。讲者先肯定「总的来讲不错」，再分别点出这两点，说明考试过关与否不只看有没有滑完全程，还看这两处有没有做到。
+
+\Needspace{0.55\textheight}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_08_feedback.jpg}
+\caption{考试后的反馈。讲者向两位同学指出两点注意事项，随后让他们再做一遍。\vtag}
+\end{figure}
+\srcnote{00:06:37--00:06:40}
+
+两点说完，同学再沿锥桶路线做一遍。这一遍仍然没有新的口令，它的作用是立刻把刚才的两点用到考试路线上：既不要离堆太近，进入直道以后又要加快频率。课把「再做一遍」放在反馈之后，而不是放在考试示范之后，说明考试不只是滑完即止，还要带着纠正再走一次。
+
+\begin{table}[H]
+\centering
+\caption{本讲四个环节与各自要检查的要点（据口述与画面）}
+\begin{tabular}{@{}llp{7.4cm}@{}}
+\toprule
+序号 & 环节 & 要检查的要点 \\
+\midrule
+1 & 综合练习（示范） & 把起跑、直线滑行、压步、急转弯、倒滑、转身、急停这7项连成一次滑行 \\
+2 & 慢动作 & 看清起跑的外八字，以及随后重心较低的蹬滑冰 \\
+3 & 学生练习 & 在尚未摆出锥桶路线时，先把7项组合自己做一遍 \\
+4 & 考试 & 沿两排锥桶标出的路线滑行；不要离堆太近；进入直道以后要加快频率 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{总结与延伸}
+
+讲者收束说：同学们，我们这节课就上到这里，谢谢大家。作为全课程的最后一讲，本讲真正带走的不是又一套新的分解口令，而是一次把已学前技术连起来的检查办法。综合练习一侧：先记住开场列出的7项——起跑、直线滑行、压步、急转弯、倒滑、转身、急停——再按示范、慢动作、学生练习的顺序，确认它们能够出现在同一次滑行里。考试一侧：路线由两排橙色锥桶标出；总的来讲可以不错，但仍有2点必须注意：不要离堆太近，以免不便于发挥；进入直道以后要加快频率，这样才能提高成绩。把这7项的衔接和这2点纠正一起记住，综合技术练习才既有内容，也有可以当场检查的尺度。从第5讲练到第9讲的技术，到此收束为一套能够连着做、并且能够在路线上被检查的滑行。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

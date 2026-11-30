@@ -1,0 +1,309 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+\newcommand{\notetitle}{滑冰基础项目练习}
+\newcommand{\notesubtitle}{东北大学《滑冰教程》第4讲}
+\newcommand{\noteauthors}{根据高明教授讲授整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（课程讲授：东北大学　高明教授）}
+\newcommand{\videopublishdate}{2021年1月23日}
+\newcommand{\videoduration}{12分25秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1yf4y1k7d4?p=4}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{本讲在学什么}
+
+上一讲解决的是「用什么上冰」：按项目认出速滑刀、球刀和花样刀，并完成五点检查与维护。本讲把人真正放到冰面上，讲授冰上的基础项目练习。讲者一上课就点明范围：这节课主要讲的，就是这些基础练习。
+
+课的推进方式很整齐。每一项都先打出序号和名称，再由讲者做一遍示范，然后口述要领，往往把同一段要领再说一遍，最后才让同学开始练习。画面上依次出现第1到第9项，顺序是：滑冰的基本姿势，原地蹲起，原地重心移动，原地踏步，侧向移动，向前行走接双滑，单蹬双滑，双蹬双滑，双脚向前画弧。把这9项看成一条线，会发现前四项几乎都不要求滑出去，第五项只是横向平移，从第六项起才把「走」和「滑」接起来，最后才用内刃走出弧线。贯穿始终的一句口令，是几乎每一项开头都要回到的「滑冰的基本姿势」。
+
+因此，读本讲不必把九个动作当成互不相关的清单。真正要记住的是：先把站立姿势站稳，再在原地上把膝盖、重心和抬脚做熟，然后才侧移、外八字行走、蹬冰和画弧。姿势一旦站错，后面所有练习都会把错误放大。
+
+\section{滑冰的基本姿势}
+
+\subsection{六条要领}
+
+第一项的名称，画面写作「1.滑冰的基本姿势」。讲者也把它叫做基本站立姿势，并反复强调这是最基础的项目，一定要练熟。动作要领一共六条，示范时从正面和侧面同时给出，并在画面上标出后两条的位置：
+
+\begin{practicebox}{基本姿势要领}
+两脚开立与肩同宽；屈膝半蹲；含胸收腹；两臂自然下垂；两眼目视前方；重心在前脚掌上。
+\end{practicebox}
+
+这六条不是平均堆在一起的形容词。两脚开立与肩同宽，是给身体一个既不太窄、又不太散的支撑面：太窄则左右难稳，太宽则后面难把重量干净地送到一只脚上。屈膝半蹲和含胸收腹，是把髋、膝、躯干收成可以随时起动的工作姿势，而不是直挺挺地「站好」。两臂自然下垂，是先不要靠乱摆手臂来维持平衡，让身体自己在冰上找正。两眼目视前方，是让头和肩的方向与将要滑出的方向一致，不低头盯着刀尖。重心落在前脚掌上，则是这六条里最容易被忽略、也最容易在冰上立刻见效的一条：冰面几乎没有可供后坐的摩擦力，重心若掉到脚跟，人很容易向后仰倒。侧面示范用圆圈标出刀的前部，正是为了把「前脚掌」落到看得见的位置上。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_basic_stance_front_side.jpg}
+\caption{基本姿势的正面与侧面对照。画面标出「两眼目视前方」和「重心在前脚掌上」，侧面圆圈落在冰刀前部。\vtag}
+\end{figure}
+\srcnote{00:02:00--00:02:15}
+
+\subsection{正误对照：站直是错的}
+
+在把要领说完之后，课用左右对照把最常见的错误直接画出来。左边一名学员直立站在冰上，膝几乎不屈，躯干也较直，画面打上红色的叉；右边同一人屈膝半蹲、上身略含，画面打上绿色的勾。也就是说，在陆地上看起来「站得笔直、很标准」的姿势，恰恰是冰上的错误姿势。正确的基本站立，看起来反而是蹲下去、准备好随时移动的。
+
+讲者把这件事说得很重：基本站立姿势这个动作非常重要，希望大家认真练好、做好，巩固牢靠。它之所以重要，不只是因为这是第一节练习，而是因为后面八项几乎都从它出发。蹲起是在这个姿势上做膝关节的上下运动，重心移动是在它上面向左右送重量，踏步、侧移、行走和蹬冰也都先回到这个姿势再起步。如果一开始就站直，后面的练习只会把「直膝、重心偏后」带到滑行里去。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_stance_wrong_vs_right.jpg}
+\caption{基本站立的正误对照：左侧直立站立标为错误，右侧屈膝半蹲标为正确。\vtag}
+\end{figure}
+\srcnote{00:02:30--00:02:45}
+
+\section{原地三项：蹲起、重心移动、踏步}
+
+基本姿势站稳之后，课并没有立刻让人往前滑，而是连续安排了三项原地练习。它们的共同之处是：人还不必获得向前的速度，先把膝盖、左右重量和抬脚这三件小事做稳。对初学者来说，这比急着「滑出去」更安全，也更接近后面真正滑行时所要用到的局部能力。
+
+\subsection{原地蹲起}
+
+第二项的题目是「2.原地蹲起」。动作要求只有一句，但说得很明确：在滑冰基本姿势的基础之上，两膝关节做上下的蹲起动作。也就是说，蹲起不是另起一套姿势，而是把已经蹲好的基本站立做成可控制的屈伸。向上不要突然站直成图中那个打叉的直立，向下也不要蹲死到无法再移动。反复做的，其实是把「半蹲」练成一种能上能下的工作幅度，让膝盖习惯在冰上承担重量。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_squat_practice.jpg}
+\caption{讲者在基本姿势上做原地蹲起，两膝保持弯曲，完成上下屈伸。\vtag}
+\end{figure}
+\srcnote{00:03:15--00:03:30}
+
+\subsection{原地重心移动}
+
+第三项是原地重心移动。它比基本站立多了一个宽度上的变化：两脚开立比肩略宽，然后做重心移动。比肩略宽，是为了给左右移动留出空间，好把重量比较完整地从一侧送到另一侧；如果仍只与肩同宽，重心往往送不干净，两脚会同时吃力。讲者随后给出本项真正的质量标准：重心要平稳，不要有起伏。画面里可以看到，重量送到一侧时，对侧冰刀变轻，上身并没有跟着一起一伏。
+
+这条要求看起来朴素，却直接对着后面的蹬冰。无论是侧向移动、单蹬还是双蹬，能够把重量安静地交给滑行脚，刀才能在冰上走稳；如果身体随着倒脚上下颠，冰刀就会一会儿啃冰、一会儿发飘。因此，重心移动练的不是「晃过去」，而是「平移过去」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_weight_shift.jpg}
+\caption{原地重心移动。画面提示：两脚开立比肩略宽，做重心移动；重心要平稳，不要有起伏。\vtag}
+\end{figure}
+\srcnote{00:04:30--00:04:45}
+
+\subsection{原地踏步}
+
+第四项的画面标题是「4.原地踏步」。示范过程中，画面只叠加了一句「做踏步练习」。可以看到，讲者仍保持屈膝的基本姿势，交替把一只冰刀抬离冰面，在原地做踏步。冰刀比普通鞋底更长，抬脚本身就要重新找平衡；这项练习的作用，是让初学者先习惯把一只刀离开冰面，而不必同时处理「往哪儿走」。本段示范时场内噪声较大，口述要领几乎被盖住，笔记因此只采用画面标题和可见的踏步动作，不补写未听清的细节。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_march_in_place.jpg}
+\caption{原地踏步示范。讲者保持基本姿势交替抬刀，画面标注「做踏步练习」。\vtag}
+\end{figure}
+\srcnote{00:05:30--00:05:45}
+
+把这三项连起来看：蹲起解决的是膝盖能否在半蹲里上下工作，重心移动解决的是重量能否水平送到一侧，踏步解决的是一只刀离开冰面后人还能否站住。有了这三件，后面才谈得上侧向走出和向前滑出。
+
+\section{侧向移动}
+
+第五项的画面标题是「5.侧向移动」，口述要领则说：滑冰的基本姿势，两脚平移做横向行走。名称和口令并不矛盾：侧向移动说的是方向，横向行走说的是做法。它仍然建立在基本姿势上，两脚大致保持平行，向一侧平移，既不要求外八字，也不要求向侧后方蹬冰。
+
+这一项的位置值得注意。它处在「原地」和「向前走滑」之间：人已经会在原地抬脚、移动重心，现在第一次让两只脚真正走起来，但走的是横的，不是往场地深处滑。对初学者，横向平移比向外八字前行更容易看清两脚是否始终平行、身体有没有重新站直。画面里的侧面示范，正是为了让人看清两脚贴着冰面平移，而不是做成向前迈步。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_sideways_walk.jpg}
+\caption{侧向移动的侧面示范。画面标注：「两脚平移做横向行走」。\vtag}
+\end{figure}
+\srcnote{00:06:45--00:07:00}
+
+\section{向前行走接双滑}
+
+从第六项开始，课第一次把「走」和「滑」接在同一套动作里。题目是「6.向前行走接双滑」。要领是：滑冰的基本姿势，两脚呈外八字向前行走；待有一定速度后，两脚平行做双滑的动作。
+
+外八字向前行走，是让两脚尖略向外分开，交替向侧前方迈出。这样迈步时，刀刃会向侧后方推上一点速度，人就开始从「走」进入「有速度」。但课没有让人一直这样走下去。关键在后半句：等到有了一定速度，就把两脚收回平行，做双脚滑行。若始终保持外八字往前走，那还只是行走；把脚收回平行之后，才第一次体会双脚在冰上滑出去的感觉。所以这项练习的名字是「行走接双滑」，重点在那个「接」字：行走是获得速度的手段，双滑才是要接到的结果。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_forward_walk_v.jpg}
+\caption{向前行走接双滑的前半段：两脚呈外八字向前行走，随后再并步做双滑。\vtag}
+\end{figure}
+\srcnote{00:07:45--00:08:00}
+
+\section{单蹬双滑与双蹬双滑}
+
+行走可以「走出」一点速度，但真正的滑行速度来自蹬冰。课把蹬冰分成两项，先单脚，再双脚，结构却几乎相同：先在基本姿势上向外蹬，待有一定速度后，再两脚平行做双脚滑行。
+
+\subsection{单蹬双滑}
+
+第七项是单蹬双滑。要领是：滑冰的基本姿势，单脚外八字侧向蹬冰；待有一定速度后，两脚平行做双脚滑行。和前一项相比，获得速度的方式变了：不再靠外八字行走交替迈步，而是一只脚呈外八字向侧面蹬冰，另一只脚承担滑行。蹬完、有了速度，再把两脚并平行，做双脚滑行。特写画面把三句话叠在刀上，顺序就是「蹬——有速度——平行双滑」，提醒读者不要只顾着蹬、忘了把脚收回来滑。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_single_push_glide.jpg}
+\caption{单蹬双滑的刀上特写。画面分三句写出：单脚外八字侧向蹬冰；待有一定速度后；两脚平行做双脚滑行。\vtag}
+\end{figure}
+\srcnote{00:09:00--00:09:15}
+
+\subsection{双蹬双滑}
+
+第八项是双蹬双滑。要领是：滑冰的基本姿势，双脚外八字交替向侧各蹬冰一次；待有一定速度后，两脚平行做双脚滑行。也就是说，左、右脚要各向侧面蹬一次，而不是只蹬同一侧。多出来的这一次对侧蹬冰，使速度更连贯，也更接近以后左右交替蹬冰的直线滑行。和单蹬一样，课仍然要求「待有一定速度后再平行双滑」：蹬是为了把速度蹬出来，不是为了把两脚一直保持在外八字上。
+
+「各蹬冰一次」里的「一次」很具体。它把这项练习限制成一个完整的小周期：两侧各蹬、并步双滑，而不是无休止地连续蹬下去。初学者先在这样一个完整周期里，把「蹬完再滑」做清楚，比急着增加蹬次更重要。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_double_push_glide.jpg}
+\caption{双蹬双滑的刀上特写。画面写明：双脚外八字交替向侧各蹬冰一次，待有一定速度后，两脚平行做双脚滑行。\vtag}
+\end{figure}
+\srcnote{00:10:15--00:10:30}
+
+把第六、七、八项放在一起，会看到一条很清楚的递进。向前行走接双滑，是用走来换速度；单蹬双滑，是用一只脚的侧向蹬冰来换速度；双蹬双滑，是左右各蹬一次再换速度。三项的后半段却是同一个动作：两脚平行做双脚滑行。课反复把这句话说两遍，就是怕人把「外八字」当成滑行姿势本身。外八字属于蹬和走，平行双滑才属于滑。
+
+\section{双脚向前画弧}
+
+第九项也是本讲最后一项，画面标题是「9.双脚向前画弧」。要领比前面各项稍长，讲者说了两遍，用词略有出入，意思却是同一套动作。第一遍说：滑冰的基本姿势，两脚成外八字，重心放在冰刀的后部，双脚内刃蹬冰向前滑出弧形状；当滑至最大弧时，两脚尖内收，做下一个动作。第二遍把「后部」说成「刀的后半部」，把「弧形状」说成「葫芦形状」，把「最大弧」处的衔接说成「接做下一个动作」。也就是说，弧和葫芦指的是同一条轨迹：两脚先向外走宽，再在最宽处收脚尖，连接下一个同样的周期，线形像一个接一个的葫芦。
+
+这项练习和双蹬双滑的差别，正好落在「蹬完以后做什么」。双蹬双滑是交替各蹬一次，然后两脚收回平行，走直线滑行；画弧则是两脚用内刃持续向外走弧，并不并步收成直线，直到滑至最大弧时才内收脚尖，开始下一轮。重心放在冰刀的后部或后半部，是这条弧能够走圆的关键：如果重心压在刀尖上，刀尖容易先「啃」进冰里，弧就会被打断。起始画面标出「两脚成外八字」，特写画面则正好落在最大弧处，并写明「两脚尖内收做下一个动作」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_forward_arcs_start.jpg}
+\caption{双脚向前画弧的起始：两脚成外八字，准备用内刃向前滑出弧形。\vtag}
+\end{figure}
+\srcnote{00:11:30--00:11:45}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_forward_arcs_max.jpg}
+\caption{滑至最大弧时的刀上特写。画面提示：当滑至最大弧时，两脚尖内收做下一个动作。\vtag}
+\end{figure}
+\srcnote{00:11:45--00:12:00}
+
+\section{九项练习怎样连成一条线}
+
+把第1到第9项按课上的顺序再看一遍，会得到一条从静到动的阶梯。基本姿势给出可以在冰上工作的站立；原地蹲起把这个半蹲练成可控制的屈伸；原地重心移动要求重量水平送到一侧、不要起伏；原地踏步让一只刀离开冰面后人还能站住；侧向移动第一次用平移把人走起来，但仍是横向、两脚平行；向前行走接双滑用外八字走出速度，再并步体会双滑；单蹬双滑和双蹬双滑改用侧向蹬冰来换速度，左右各蹬一次之后仍然并步双滑；最后的向前画弧则改用双脚内刃走出弧形或葫芦形，并在最大弧处内收脚尖，接上下一个动作。
+
+这条线上有两个始终不变的约束。第一，几乎每一项的要领都以「滑冰的基本姿势」起句。课不是在每个新动作里另起炉灶，而是不断把人送回那个屈膝、含胸、重心在前脚掌上的站立。第二，一旦涉及滑行，课都把「获得速度」和「怎样滑」分开说：行走或蹬冰是为了有一定速度，随后才是两脚平行的双滑；画弧则是在有了外八字和内刃之后，才谈最大弧处的内收。分得清楚，初学者才不会把走、蹬和滑混成一个动作。
+
+\section{总结与延伸}
+
+讲者收束说，同学们，我们这节课就上到这里。本讲没有引入新的器材，也没有进入正式的直线滑行或转弯，而是把上冰后最基础的9项练习按从原地到滑出的顺序做了一遍。对读者而言，值得带走的不是一份动作名词表，而是两件可以在冰上直接检查的事：基本站立是否已经做成屈膝半蹲、重心在前脚掌上，而不是陆地上那种笔直的「站好」；以及，在行走、单蹬、双蹬之后，是否真的等到有了速度，才把两脚收回平行去做双滑。画弧一项则多记住两处：重心在刀的后部，最大弧时脚尖内收。把这两件连同那条从静到动的顺序一起练熟，后面的直线滑行才有可依靠的底座。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

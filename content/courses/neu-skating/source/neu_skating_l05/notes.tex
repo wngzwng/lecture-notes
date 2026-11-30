@@ -1,0 +1,268 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+\newcommand{\notetitle}{直线滑行}
+\newcommand{\notesubtitle}{东北大学《滑冰教程》第5讲}
+\newcommand{\noteauthors}{根据高明教授讲授整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（课程讲授：东北大学　高明教授）}
+\newcommand{\videopublishdate}{2021年1月23日}
+\newcommand{\videoduration}{6分58秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1yf4y1k7d4?p=5}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{本讲在学什么}
+
+上一讲把人送到冰上，练的是站立、蹲起、重心移动、踏步、侧向移动，以及行走接双滑、单蹬双滑、双蹬双滑和向前画弧。那些练习已经让初学者第一次把「走」和「滑」接起来，但还没有进入完整的直线滑行。本讲课一开始就交代衔接：上节课学习了冰上基础项目，这节课学习直线滑行。
+
+课没有一上来就让人左右交替滑出去，而是把直线滑行拆成4项，仍然沿用「先示范、再讲要领、然后练习」的办法。画面上依次是：1.原地蹬冰，2.原地摆臂，3.单脚支撑，4.直线滑行。前三项各自只取完整滑行里的一块——腿怎样把冰蹬直、臂怎样摆到固定幅度、一只脚支撑时游离腿放到什么位置——第四项再把它们合回一条连续动作：左腿支撑，右腿蹬冰后顺势后引，收回后变成新的支撑腿，两腿交替进行。几乎每一项的要领仍以「滑冰的基本姿势」起句，也就是上一讲已经练熟的屈膝半蹲、重心在前脚掌上的站立。
+
+读本讲时，不妨把前三项看成给第四项准备零件。三点一线是给支撑腿用的，90度和15厘米是给摆臂用的，大腿垂直、小腿平行是给后引腿用的。缺了任何一件，最后的直线滑行都会只剩下「往前冲」，而没有可检查的形状。
+
+和上一讲的关系也需要说清楚。上一讲的单蹬双滑、双蹬双滑，已经要求「侧向蹬冰，待有一定速度后，两脚平行做双脚滑行」。那是为了先体会「蹬是为了滑」。本讲不再停在双脚平行滑行上，而是让蹬完的那条腿进入后引，再收回变成新的支撑腿，从而进入左右交替的单脚支撑滑行。摆臂在上一讲的基础练习里几乎没有被单独规定，本讲把它抽出来，就是怕腿已经会交替了，手臂却还在乱摆，把刚刚站正的三点一线带歪。
+
+\section{原地蹬冰与三点一线}
+
+第一项是原地蹬冰。技术要点是：滑冰的基本姿势，两脚开立比肩略宽，两腿交替侧向蹬冰；要求腿要蹬直，鼻子与支撑腿的膝盖、脚尖成一条线，这就是三点一线。
+
+两脚比肩略宽，沿用的是上一讲重心移动时的站距：先给左右蹬冰留出空间，重量才能比较完整地送到支撑腿上。交替侧向蹬冰，则是把上一讲「单蹬」「双蹬」里向侧面推冰的动作，先放在原地反复做，不必同时处理向前的滑行。课特别强调「腿要蹬直」。蹬不直，冰就推不干净，支撑腿也还没有真正单独承担重量；蹬直以后，身体才落到那条即将被检查的支撑线上。
+
+三点一线是本项最具体的检查标准。鼻子、支撑腿的膝盖、脚尖三点落在同一条竖线上，意思是头、膝、支撑脚没有左歪右闪，重量经过膝盖正对地压在支撑刀上。可以把三个点分开看：鼻子管的是头和肩不要先倒向一侧，膝盖管的是支撑腿不要内扣或外撇，脚尖管的是支撑刀仍指向前进方向。三点合成一条竖线，身体才像压在一根立柱上，而不是斜靠在刀上。示范画面用三个红点标出鼻尖、支撑膝和支撑脚尖，再连成一条虚线，对侧腿正在向侧面蹬直。初学者很容易只看蹬出去的那条腿，课却把视线拉回到留下来的那条支撑腿：蹬冰的质量，首先表现在支撑腿有没有站正。腿要蹬直，和三点一线是一件事情的两面：蹬直是为了把重量交出去，三点一线是为了检查重量交到了该在的位置。
+
+\begin{practicebox}{三点一线}
+鼻子与支撑腿的膝盖、脚尖成一条线。它检查的是支撑腿，不是蹬冰腿；蹬直是为了把重量干净地交给这条线。
+\end{practicebox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_three_point_line.jpg}
+\caption{原地蹬冰的三点一线。画面用红点标出鼻子、支撑腿膝盖和脚尖，对侧腿向侧面蹬出。\vtag}
+\end{figure}
+\srcnote{00:02:15--00:02:30}
+
+\section{原地摆臂}
+
+第二项把注意力从腿转到臂。技术要领是：滑冰的基本姿势，双手握空拳，双臂屈90度，交替前摆至口鼻前15厘米处。
+
+空拳是为了让手保持一个稳定的形状，不要五指张开去「抓」平衡。双臂屈90度，是把肘固定成直角，前摆时以肩为轴，而不是整条胳膊甩直。前摆的终点被说得很死：到口鼻前方15厘米处停下，再换另一臂。课用正面示范先让人看清屈肘成直角、两手握拳的基本形状，再用侧面特写标出拳面到口鼻的15厘米虚线。15厘米既不是几乎碰到脸，也不是摆到身体前方很远：太近会挡住视线、破坏含胸的姿势，太远则臂已经接近伸直，90度也就不在了。
+
+这项练习仍在原地做，是为了先把幅度做准，再放到滑行里去。直线滑行时腿在交替蹬冰和后引，若手臂同时乱摆，身体轴线就会被带离三点一线。先在原地把「摆到哪里为止」练成一个固定的尺度，后面才谈得上腿和臂配合。
+
+要领里的「交替」也值得停一下。不是两臂同时向前推，而是一臂前摆至15厘米处，另一臂配合收回，再交换。90度是整个摆动过程中要保持的肘关节形状，不是只在起始姿势里屈一次。课把这两个数字写进同一句口令，是让幅度和形状一起被记住：肘管形状，15厘米管终点。做的时候可以先不管腿，只在基本姿势上把这一尺摆准；等第四项合成时，再让它和蹬冰、后引出现在同一个周期里。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_arm_swing_90.jpg}
+\caption{原地摆臂的正面示范。画面标注：「双手握空拳，双臂屈90度」。\vtag}
+\end{figure}
+\srcnote{00:03:45--00:04:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_arm_swing_15cm.jpg}
+\caption{摆臂终点的侧面特写。拳面到口鼻的距离标为15厘米，并叠出「交替前摆至口鼻前15厘米处」。\vtag}
+\end{figure}
+\srcnote{00:04:00--00:04:02}
+
+\section{单脚支撑}
+
+第三项是单脚支撑。它第一次要求人在有速度的滑行中只留下一条支撑腿。技术要点是：滑冰的基本姿势，前滑起速后做单脚支撑；支撑腿三点一线；后引腿大腿与地面垂直，小腿与地面平行。
+
+「前滑起速后」这几个字很重要。单脚支撑不是从静止中硬抬起一只脚，而是先获得一段向前的速度，再把重量交给一条腿。有了速度，支撑刀才能在冰上走稳；没有速度就单脚站，人往往只能靠乱摆手臂来维持，三点一线也就不存在了。支撑腿的要求，直接沿用第一项已经练过的三点一线：鼻子、膝盖、脚尖仍要成一条线。全身示范里可以看到，人已经滑起来，一只脚离冰，躯干仍对正支撑腿。
+
+后引腿则是一项新的形状要求。蹬冰结束之后，那条腿不是随意耷在身后，也不是高高踢起，而是大腿与地面垂直、小腿与地面平行。换言之，膝大致弯成直角，小腿平着向后伸，冰刀离冰但不乱甩。特写画面在支撑腿一侧画出竖向虚线，正好对应三点一线；身后的游离腿小腿平伸，膝弯分明。把这套形状记住，是为第四项做准备：直线滑行里「蹬冰后顺势，大腿带动小腿呈后引」，指的就是这个位置。
+
+这里还有一层顺序上的意思。「前滑起速」用的是已经学过的蹬冰与双滑，先把人送进滑动；「单脚支撑」是在滑动中完成重心交给一条腿；「后引腿」则是给那条暂时不支撑的腿一个明确的停留位置。课把这三句话连在一起，是怕人把单脚支撑理解成抬脚平衡操。没有起速，支撑刀走不稳；没有三点一线，起速之后身体仍会歪；没有后引腿的垂直与平行，游离腿就会成为新的干扰，把刚刚对准的支撑线带跑。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_one_foot_support.jpg}
+\caption{单脚支撑的全身示范。画面写明：前滑起速后做单脚支撑；支撑腿三点一线。\vtag}
+\end{figure}
+\srcnote{00:05:00--00:05:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_free_leg_trail.jpg}
+\caption{单脚支撑的刀上特写。支撑腿旁有竖向虚线标出三点一线，后引腿小腿大致与冰面平行。\vtag}
+\end{figure}
+\srcnote{00:05:10--00:05:15}
+
+\section{直线滑行}
+
+第四项才是本讲的合成动作，题目就是「4.直线滑行」。技术要领是：滑冰的基本姿势，左腿支撑冰面，右腿蹬冰后顺势，大腿带动小腿呈后引；回到支撑腿旁边，变支撑腿；两腿交替进行。画面上的口令把「呈后引」写成「成后引」，意思相同。
+
+可以把这句话拆成一个完整的周期。先由左腿支撑冰面，这就是刚刚练过的单脚支撑，支撑腿仍要三点一线。右腿向侧蹬冰——第一项里已经在原地把「蹬直」做过——蹬完后不要停在侧后方，而是顺势由大腿带动小腿收到后引位置，也就是第三项规定的「大腿垂直、小腿平行」。随后，后引腿回到支撑腿旁边，变成新的支撑腿，原来的支撑腿再去蹬冰。两腿交替进行，直线滑行才真正开始。侧面示范里，左腿在冰上支撑，右腿正在后引，臂也保持屈肘前摆的形状，画面把这三句口令叠在一起。
+
+「变支撑腿」是这个周期里最容易被忽略的一折。如果后引腿只是收回来并上，却没有真正把重量接过去，下一步的蹬冰就会在两脚同时吃力的状态下进行，三点一线也就对不准。课把「回到旁边」和「变支撑腿」连在一句里说，就是要人在收回的瞬间完成重心交换，而不是先并步、再想下一步蹬哪只脚。
+
+口令里「大腿带动小腿呈后引」也与第三项互相说明。后引不是小腿自己向后撩，而是大腿先带领，小腿随到位，最后停在「大腿垂直、小腿平行」的那个形状上。这样收回来时，腿走的是一条靠近身体的路径，比较容易准确地落到支撑腿旁边，完成「变支撑腿」。若先甩小腿，后引就会又高又散，收回时也很难对准新的支撑位置。讲者示范时用侧面给出这一拍，正是为了让人同时看到支撑腿、后引腿和摆臂，而不是只看见人在往前滑。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_straight_line_skating.jpg}
+\caption{直线滑行的侧面示范。画面分三句写出：左腿支撑冰面；右腿蹬冰后顺势大腿带动小腿成后引；回到支撑腿旁，两腿交替进行。\vtag}
+\end{figure}
+\srcnote{00:06:15--00:06:30}
+
+\section{四项练习怎样合成一条滑行}
+
+把第1到第4项按课上的顺序再看一遍，会看到一条很清楚的装配关系。原地蹬冰解决的是「腿怎样蹬、支撑腿怎样站」：比肩略宽、交替侧向蹬直，并用三点一线检查支撑腿。原地摆臂解决的是「臂摆到哪里为止」：空拳、屈90度，前摆到口鼻前15厘米。单脚支撑把已经练过的三点一线放到有速度的单脚滑行里，同时规定后引腿的垂直与平行。直线滑行不再增加新的局部形状，只是把这三件按时间排好：支撑、蹬冰、顺势后引、收回变支撑、两腿交替。基本姿势则始终是这个装配的底座。
+
+也正因为如此，练习的顺序不宜颠倒。没有三点一线，单脚支撑就只是勉强单脚站着；没有后引腿的固定形状，直线滑行里的「顺势后引」就会变成随意甩腿；没有15厘米的摆臂尺度，滑起来以后手臂更容易抢身体的轴线。课把它们分开教、再合回去，不是为了把一项技术拆得更碎，而是为了让最后那条直线滑行里的每一个形状都有出处、都能检查。
+
+\begin{table}[H]
+\centering
+\caption{本讲四项练习与各自要检查的尺度（据口述与画面）}
+\begin{tabular}{@{}llp{7.2cm}@{}}
+\toprule
+序号 & 练习 & 要检查的尺度 \\
+\midrule
+1 & 原地蹬冰 & 两脚比肩略宽，腿要蹬直；鼻子、支撑膝、脚尖三点一线 \\
+2 & 原地摆臂 & 双手握空拳，双臂屈90度，交替前摆至口鼻前15厘米处 \\
+3 & 单脚支撑 & 前滑起速后单脚支撑；支撑腿三点一线；后引腿大腿垂直、小腿平行 \\
+4 & 直线滑行 & 支撑、蹬冰、顺势后引、收回变支撑，两腿交替 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{总结与延伸}
+
+讲者收束说，同学们，我们这节课就上到这里。本讲的标题是直线滑行，真正带走的却是四个可以在冰上逐条核对的尺度：支撑腿的三点一线，蹬冰腿要蹬直，前摆止于口鼻前15厘米，后引腿大腿与地面垂直、小腿与地面平行。直线滑行本身，只是在基本姿势上把这些尺度按「支撑——蹬冰——后引——收回变支撑——交替」的顺序走一遍。下一讲将进入压步。有了本讲这条可以检查的直线，转弯时要改变的，才是在这条直线上增加的那些内容，而不是从头另学一种滑法。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

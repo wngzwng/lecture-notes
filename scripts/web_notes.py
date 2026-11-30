@@ -138,6 +138,8 @@ def prepare_tex(source: str):
     # Cover and print-only TOC remain available in the original PDF. Never discard
     # ordinary article content in order to make a conversion pass.
     body = re.sub(r"\\begin\{titlepage\}.*?\\end\{titlepage\}", "", body, flags=re.S)
+    # Needspace is a print-only page-break hint and has no web equivalent.
+    body = re.sub(r"\\Needspace\{[^}]*\}", "", body)
     if r"\eqref{" in body:
         eq_labels: dict[str, str] = {}
         eq_Pattern = re.compile(r"(\\begin\{(equation|align|gather)\})(.*?)(\\end\{\2\})", flags=re.S)

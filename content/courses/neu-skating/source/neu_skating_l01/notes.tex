@@ -1,0 +1,443 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+\newcommand{\notetitle}{滑冰运动的起源与发展}
+\newcommand{\notesubtitle}{东北大学《滑冰教程》第1讲}
+\newcommand{\noteauthors}{根据高明教授讲授整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（课程讲授：东北大学　高明教授）}
+\newcommand{\videopublishdate}{2021年1月23日}
+\newcommand{\videoduration}{16分57秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1yf4y1k7d4?p=1}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{现代滑冰从何而来}
+
+本讲是东北大学《滑冰教程》的第一讲，由高明教授主讲。它要回答的不是某一项技术动作怎么做，而是先把读者放到一条更长的时间线上：滑冰怎样从江河上的行走方式，变成可以组织、可以比赛、并在中国留下自己坐标的现代运动。后面各讲的项目介绍与冰上练习，都建立在这条线索之上。
+
+讲者把现代滑冰的源头放在荷兰。早在十一至十二世纪（11至12世纪），荷兰、英国、瑞士以及斯堪的纳维亚的一些国家，就已经留下脚绑兽骨、手持带尖木棍支撑、向前滑行的记载。那时的器具还不是后来的冰刀：兽骨提供滑动面，带尖的木棍则用来支撑和借力。它说明，滑冰首先是在结冰水面移动的办法，而不是一开始就为竞赛设计的技术。
+
+经历多个世纪之后，一五七二年出现了关键的一次器材跃迁：苏格兰人发明了全铁制冰刀。讲者强调，这一发明大大提高了滑行速度，也提高了器材的耐用度，从而为滑冰运动的推广打下基础。课件以「全铁制冰刀」为题给出的图，把较晚近的长刀冰鞋和更早的铁制刀体放在一起对照——读者应从中看到「铁制刀刃」这一共同特征，而不要把画面上排已经定型的现代冰鞋，直接当成十六世纪的原物。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_quan_tiezhi_bingdao.jpg}
+\caption{课件以「全铁制冰刀」为题，上排为后出的长刀冰鞋，下排陈列较早的铁制冰刀形态。讲者在此说明一五七二年苏格兰人的发明提高了速度与耐用度。\vtag}
+\end{figure}
+\srcnote{00:01:30--00:01:45}
+
+要全面了解滑冰运动，讲者特别点出三个后续年份，它们分别解决了组织、场地和蹬冰效率的问题。
+
+\begin{importantbox}{三个把滑冰推向现代形态的年份}
+\begin{itemize}
+  \item 1742年，英格兰成立了世界上第一个滑冰俱乐部——爱丁堡俱乐部，滑冰开始有了稳定的组织载体。
+  \item 1876年，英国的帕克发明了人造冰，并在伦敦建成世界上第一座人造冰场，滑冰不再完全依赖自然封冻。
+  \item 1902年，挪威的保尔森发明了管式速度滑冰冰刀。讲者称之为重大革新：它蹬冰更加高效，因而大大提高了滑行速度。
+\end{itemize}
+\end{importantbox}
+
+课件把这三条按时间顺序列在同一页上，年份以蓝色标出，便于对照记忆。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_key_years_timeline.jpg}
+\caption{课件列出三个关键节点：1742年爱丁堡俱乐部、1876年帕克在伦敦建成第一座人造冰场、1902年保尔森发明管式速度滑冰冰刀。\vtag}
+\end{figure}
+\srcnote{00:02:15--00:02:30}
+
+这四个节点可以连成一条很短的因果链：兽骨滑行解决的是「能不能在冰上走」，全铁制冰刀解决的是「能不能滑得更快、用得更久」，俱乐部解决的是「谁来组织」，人造冰场解决的是「在何处稳定进行」，管式冰刀则把速度滑冰的蹬冰效率再推进一步。后面的国际赛会，正是在这些条件齐备之后才成为可能。
+
+\subsection{本章小结}
+
+现代滑冰起源于荷兰一带的早期记载，但真正使它能够推广的，是器材与场地的两次跃迁，再加上俱乐部这样的组织。读者若只记住一个器械变化，应先记住1572年的全铁制冰刀；若要记住制度与场地，则应抓住1742、1876和1902这三个年份。下一节转向中国：在这套现代规则传入之前，本土传统如何称呼并记录这项活动。
+
+\section{中国在现代规则之前如何记录滑冰}
+
+讲者随即把视线转到中国。早在宋代，我国就已经有了滑冰运动，只不过当时不叫「滑冰」，而称之为「冰嬉」。这项活动延续了几个朝代，到了清朝，已经成了民间普遍的文体娱乐活动。名称的变化很重要：冰嬉首先是节令与娱乐中的玩法，而不是后来从国际赛制译入的运动项目名。
+
+讲者引用乾隆年间出版的《帝京岁时纪胜》作为文献证据。课件同时给出书影——封面题有「帝京岁时纪胜 / 燕京岁时记」——以及一段竖排引文。原文写的是：「冰上滑擦者所著之履，皆有铁齿，流行冰上」。讲者把后文补全为「如星驰电掣，争先夺标取胜」，并直接把它和「我们现在的速度滑冰比赛」对应起来。也就是说，至晚在清代的都城岁时记录里，冰上滑行已被写成一种带铁齿的履具，并且已经有争先夺标的竞赛意味。
+
+\begin{knowledgebox}{《帝京岁时纪胜》里的冰上争标}
+讲者据乾隆年间刊本转述的要点有三：所著之履「皆有铁齿」；滑行「如星驰电掣」；胜负方式是「争先夺标」。本讲把它视为今天速度滑冰比赛的早期形态，依据是这则文献的写法，而不是现代场地与计时规则已经齐备。
+\end{knowledgebox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_dijing_suishi_jisheng.jpg}
+\caption{课件左侧为《帝京岁时纪胜》《燕京岁时记》书影，右侧引「冰上滑擦者所著之履，皆有铁齿。流行冰上」。\vtag}
+\end{figure}
+\srcnote{00:03:00--00:03:15}
+
+紧接着，课件给出两张「清朝晚期的冰刀」图片：一张是成双的清代冰鞋，鞋体为浅色皮革，刀体细长，以多条绑带固定；另一张是绑带与鞋面的局部。讲者的判断很具体：与更早的古制冰刀相比，当时冰鞋的设计更加坚固，舒适度也有了明显提高。这是器材史在中国一侧的落点——铁齿履已经不再只是文献里的一句，而有了可以观察的实物形态。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_qingdai_bingxie.jpg}
+\caption{课件标注的「清代冰鞋」与「清代冰鞋局部」。讲者称之为清朝晚期的冰刀，并指出其较古制更为坚固、舒适。\vtag}
+\end{figure}
+\srcnote{00:03:15--00:03:30}
+
+\subsection{本章小结}
+
+中国的滑冰传统可以收成三句话：宋代已有、名称是冰嬉；清代进入民间日常娱乐，并留下「铁齿之履、争先夺标」的文字；传世的清晚期冰鞋则显示，器材已向更坚固、更舒适的方向改进。下一节进入现代速度滑冰本身：国际组织如何形成，中国又在这条轨道上留下了哪些人名与年份。
+
+\section{速度滑冰怎样成为国际项目}
+
+讲者介绍速度滑冰的起源时，用的是一条功能演变的路线：最初，滑冰是在冬季冰封的江河湖泊中作为交通运输的工具；随着社会进步，它逐步发展为滑冰游戏，直到形成现代的速度滑冰。交通、游戏、竞赛，是同一活动在不同社会条件下的三种用途，而不是三个毫无关系的项目。
+
+国际性速度滑冰比赛始于十九世纪末。1889年，在荷兰的阿姆斯特丹举行了第一届国际速滑比赛，参加的有荷兰、挪威等13个国家，并商定以后每年举行一次世界性比赛。三年后的1892年，国际滑冰联盟正式成立，它负责组织的项目包括速度滑冰和花样滑冰，并规定每年举行一次世界男子速滑锦标赛。第一届世界男子速度滑冰锦标赛在1893年举行；第一届世界女子速度滑冰锦标赛则要到1936年才举办。课件在讲述这段国际化进程时，插入了早期运动员并排滑行、以及一对男女在雪山下携手冰上滑行的历史照片，用来对应「速滑与花样同属国际滑联组织范围」这一制度事实。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_early_speed_skaters.jpg}
+\caption{早期速度滑冰比赛的历史照片：三名运动员在雪峰与屋舍前并排滑行，身体前倾，姿态已接近后来的竞赛滑行。\vtag}
+\end{figure}
+\srcnote{00:04:15--00:04:30}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_early_pair_on_ice.jpg}
+\caption{雪山下的早期冰上双人画面。它出现在讲者介绍国际滑冰联盟同时组织速度滑冰与花样滑冰之时。\vtag}
+\end{figure}
+\srcnote{00:04:30--00:04:45}
+
+冬奥会的项目设置还要再晚一步。1924年第一次举行冬季奥运会时，仅设男子速度滑冰比赛项目；直到1960年，才增加了女子速度滑冰。课件在此给出一张标注「男子速度滑冰」的户外比赛照片：运动员在飞雪中大幅度侧倾蹬冰，后方可见其他选手与工作人员。讲者把此后成绩的不断提高，归结为国际速滑运动整体发展的结果。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_mens_speed_skating.jpg}
+\caption{课件标注「男子速度滑冰」的历史比赛照片。它出现在讲者说明1924年首届冬奥会仅设男子项目、1960年才增加女子项目的段落。\vtag}
+\end{figure}
+\srcnote{00:05:00--00:05:15}
+
+\subsection{中国速度滑冰早期发展中的三个人}
+
+讲到中国速度滑冰的早期发展史，讲者说「不得不提到三个人」：孙显墀、罗致焕、赵伟昌。三人构成一条清楚的传授与竞赛链条。
+
+第一位是孙显墀。1953年，新中国举行了第一届冰上运动大会。盛会结束以后，孙显墀被派到前苏联留学深造，得以掌握当时世界上最先进的训练手段。讲者把这一点视为我国速度滑冰能在较短时间里达到世界水平的重要原因——突破首先来自训练方法的引入，而不仅仅是参赛次数的增加。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_sun_xianchi.jpg}
+\caption{课件中的孙显墀肖像。讲者介绍：1953年第一届冰上运动大会后，他被派往苏联学习先进训练手段。\vtag}
+\end{figure}
+\srcnote{00:05:30--00:05:45}
+
+第二位是罗致焕，孙显墀的学生。1963年，他在日本参加世界速度滑冰锦标赛，并站上了冠军领奖台。讲者特别强调这一枚金牌的双重含义：他不但是中国、也是亚洲在该项世锦赛上赢得金牌的第一人。课件给出的照片里，罗致焕身着标有「中国」字样的比赛服，在雪林背景前高举双臂，标题正是「1963年日本世界速度滑冰锦标赛」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_luo_zhihuan_1963.jpg}
+\caption{课件标题为「1963年日本世界速度滑冰锦标赛」。罗致焕在画面中央高举双臂，胸前可见「中国」字样。\vtag}
+\end{figure}
+\srcnote{00:06:15--00:06:30}
+
+第三位是赵伟昌。从1971年开始，他十年称雄国内体坛，二十六次打破全国纪录，并十年蝉联全能冠军（即10年称雄、26次打破全国纪录、10年蝉联全能冠军）。1980年美国普莱西德湖冬奥会，是我国重返奥运大家庭后参加的第一次冬奥会；赵伟昌作为中国代表团的旗手，高举五星红旗入场。讲者把这一幕称为中国体育史上「永不磨灭的记忆」。课件分别给出赵伟昌的近景——他身着红白运动衣，背后横幅可见「笑迎八方」——以及普莱西德湖冬奥会开幕式：火炬台燃烧，五环旗阵排列在山地与拱形看台之前。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_zhao_weichang.jpg}
+\caption{课件标注「赵伟昌」。讲者介绍其自1971年起十年称雄、二十六次打破全国纪录，并十年蝉联全能冠军。\vtag}
+\end{figure}
+\srcnote{00:06:30--00:06:45}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_1980_lake_placid.jpg}
+\caption{课件标注「1980年美国普莱西德湖冬奥会」，画面为开幕式：火炬台、五环与旗阵。赵伟昌是中国代表团的旗手。\vtag}
+\end{figure}
+\srcnote{00:06:45--00:07:00}
+
+在三位前辈之后，讲者专门提出速滑女将叶乔波。她是中国第一个突破女子500米40秒大关的选手；1991年分别获得世界锦标赛和世界杯500米冠军；1992年在第16届冬奥会上获得500米和1000米两枚银牌，为中国在冬奥会上实现奖牌零的突破。课件中的叶乔波身着中国代表团红白上衣，背景板上可以看到与阿尔贝维尔、长野相关的速滑比赛画面。这里的「奖牌零的突破」必须按字面理解：它说的是中国首次在冬奥会上获得奖牌，而不是首次获得金牌——金牌这一步，要留到后面的短道与杨扬。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_ye_qiaobo.jpg}
+\caption{课件标注「叶乔波」。她在1992年第16届冬奥会获得500米和1000米两枚银牌，被讲者称为中国冬奥奖牌零的突破。\vtag}
+\end{figure}
+\srcnote{00:07:15--00:07:30}
+
+\subsection{世界冰坛上的「奇人」埃里克·海登}
+
+讲完中国坐标，讲者转而介绍「世界冰坛上的一位奇人」。1980年在美国普莱西德湖冬奥会上，美国运动员埃里克·海登先在500米和5000米比赛中刷新奥运会纪录并获得两枚金牌，随后又在1000米、1500米比赛中接连夺冠，并创造了10000米的世界新纪录。讲者说，这在冬奥会史上是独一无二的，因此他被授予该届冬奥会杰出运动员的光荣称号，也是该届的头号新闻人物。五个单项被一个人在同一届冬奥会上全部拿下，这就是「奇人」所指的具体内容。
+
+\subsection{本章小结}
+
+速度滑冰的国际化可以记成一条制度时间线：1889年阿姆斯特丹国际赛、1892年国际滑联、1893年和1936年的男、女世锦赛，以及1924年、1960年冬奥会对男、女项目的先后接纳。中国早期史则应记住四个人名及其含义：孙显墀把先进训练手段带回来，罗致焕在1963年完成亚洲首金，赵伟昌以长期的国内统治力和1980年旗手身份成为象征，叶乔波则在1992年实现冬奥奖牌零的突破。海登的五枚金牌，是同一年份里世界速滑所能达到的顶点。下一节转向与长道并存、却走了另一条场地与赛制路线的短跑道速度滑冰。
+
+\section{短跑道速度滑冰为何出现}
+
+在速度滑冰成为一项国际化运动项目后不久，短跑道速度滑冰开始在欧洲出现。但讲者随即补了一句限制：直到二十世纪初，短跑道速滑才在北美地区举行了公开的比赛。萌芽在欧洲，公开竞赛的普及却要等到北美。
+
+随后的节点相当密集。1906年，美国和加拿大联合举办了短跑道速滑的国际比赛；1921年开始举行每年一度的国际短道速滑锦标赛；1920年至1940年间，这项运动在北美迅速普及。1932年冬奥会的组织者，甚至把长道速滑改成类似于短道速滑的形式——这说明，短道并不是后来凭空插入的新项目，它早就以另一种场地逻辑影响过冬奥会的组织方式。
+
+国际滑联介入之后，赛制才进一步定型。国际滑联承办的短跑道速度滑冰锦标赛始于1978年；第一届短道速滑锦标赛则是1981年在法国的默东举行。1988年冬奥会设置了短跑道速度滑冰的十个表演项目（10个表演项目），直到1992年冬奥会，它才正式被设为比赛项目。讲者说，它一亮相就引起极大轰动，取得了巨大成功。课件在讲述这一段赛制落地时，给出一张典型的短道画面：多名运动员在弯道处几乎贴在一起过弯，彩色比赛服与冰面反光把「短跑道、强对抗」的项目特征直接呈现出来。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_short_track_pack.jpg}
+\caption{短跑道速度滑冰的弯道画面：多名选手贴近过弯。它出现在讲者说明1978年至1992年间短道进入国际滑联承办并最终成为冬奥正式项目的段落。\vtag}
+\end{figure}
+\srcnote{00:09:45--00:10:00}
+
+\subsection{大杨扬：从两枚金牌到国际奥委会}
+
+介绍世界女子短道运动员时，讲者认为中国的大杨扬无疑是最具实力的一位。尤其在2002年冬奥会上，她先后获得500米和1000米的金牌，实现了中国人在冬奥会上金牌零的突破。课件标题写明「2002年盐湖城冬奥会」，画面中杨扬身着红色运动服，手持鲜花与奖牌，身后是五环。把这一句与上一节叶乔波的「奖牌零的突破」并置，含义就清楚了：1992年解决的是「有没有牌」，2002年解决的是「有没有金」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_yang_yang_2002.jpg}
+\caption{课件标注「2002年盐湖城冬奥会」。杨扬手持鲜花与奖牌，讲者说明她在500米和1000米项目上夺金，实现中国冬奥金牌零的突破。\vtag}
+\end{figure}
+\srcnote{00:10:30--00:10:45}
+
+2010年，大杨扬以绝对优势当选为国际奥委会委员，成为第十位（第10位）担任国际奥委会委员的中国人。课件用一张合成图来记录这件事：左侧是她与官员的正式合影，右侧则是她在五环背景下高举手臂、胸前挂着奖牌的竞赛瞬间。短道给中国带来的，不只是两枚金牌，也包括进入国际奥林匹克决策层的一个席位。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_yang_yang_ioc_2010.jpg}
+\caption{课件标注「2010年杨扬当选国际奥委会委员」。左为正式场合合影，右为她在五环前高举手臂的竞赛照片。\vtag}
+\end{figure}
+\srcnote{00:10:45--00:11:00}
+
+\subsection{本章小结}
+
+短道的历史应分两层来记。一层是场地与赛制：它在欧洲萌芽，在北美公开普及，1978年进入国际滑联承办，1981年在默东举行第一届锦标赛，1988年作为十个表演项目进入冬奥，1992年正式设项。另一层是中国坐标：大杨扬在2002年盐湖城连夺500米和1000米金牌，完成金牌零的突破，并于2010年成为第十位中国籍国际奥委会委员。下一节进入同样由国际滑联组织、却以审美与编排为核心的花样滑冰。
+
+\section{花样滑冰如何形成赛制}
+
+讲者介绍，花样滑冰起源于十八世纪（18世纪）的英国，后相继在德国、美国、加拿大等欧美国家迅速开展。1872年，奥地利首次举办了花样滑冰比赛。世界锦标赛按项目分步出现：1896年在俄国的圣彼得堡举行了世界男子单人花样滑冰锦标赛，1906年在瑞士的达沃斯举行了世界女子单人花样滑冰锦标赛，1952年在法国的巴黎第一次举行了世界冰上舞蹈锦标赛。讲者还补充了一条场地事实：花样滑冰比赛也是在冰球场地进行。
+
+关于冬奥会，讲者的表述是：1924年，花样滑冰被列为首届冬奥会的比赛项目，其中有男女单人滑、双人滑和冰上舞蹈四个比赛项目。本讲义按讲者原话记录这一分类，作为本课对首届冬奥花样项目组成的说明。
+
+在列举世界范围内的优秀选手时，讲者提到俄罗斯的普鲁申科、美籍华人关颖珊，我国的陈露、申雪、赵宏博，以及日本的高桥大辅、浅田真央，并特别称韩国选手金妍儿「更是格外优秀」。这些名字在本讲中是坐标，而不是逐一展开的技术分析。真正被展开的，是两位（组）中国运动员。
+
+\subsection{「冰上蝴蝶」陈露}
+
+陈露被介绍为上世纪九十年代最为优秀的女子单人滑运动员。1994年，她在利勒哈默尔冬奥会上获得铜牌，这是中国第一枚花样滑冰冬奥会奖牌。1995年世界花样滑冰锦标赛上，她成为中国第一位花样滑冰世界冠军。课件给出的正是这一年的比赛瞬间：陈露身着红裙，上身后仰，完成一个大幅度的表演动作，标题为「1995年世界花样滑冰锦标赛」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_chen_lu_1995.jpg}
+\caption{课件标注「1995年世界花样滑冰锦标赛」。陈露身着红裙做后仰动作。讲者说明，她在这次比赛中成为中国第一位花样滑冰世界冠军。\vtag}
+\end{figure}
+\srcnote{00:12:45--00:13:00}
+
+1998年长野冬奥会，陈露又获得了中国的第二枚花样滑冰奖牌。讲者特别提到，她在比赛中成功演绎了梁山伯与祝英台的爱情经典，被观众与媒体亲切地称为「冰上蝴蝶」。课件给出的是长野领奖台合影：三位女选手手持鲜花、挂着奖牌，背景可见「NAGANO」字样。从1994年的第一枚奥运奖牌，到1995年的世界冠军，再到1998年以「梁祝」被记住的第二枚奥运奖牌，陈露完成的是中国女子单人滑在世界舞台上的起步。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_chen_lu_1998_nagano.jpg}
+\caption{课件标注「1998年长野冬奥会」。三位女选手在写有NAGANO的背景前举手致意。讲者说明陈露在此获得中国第二枚花样滑冰奥运奖牌，并因演绎「梁祝」被称为「冰上蝴蝶」。\vtag}
+\end{figure}
+\srcnote{00:13:00--00:13:15}
+
+\subsection{申雪、赵宏博：从世锦赛到温哥华金牌}
+
+「王者归来，天下无双。」讲者用这八个字转入另一对名字。提起「冰上情侣」，人们会首先想到她和他：申雪、赵宏博成为双人滑这项运动在中国的代名词。课件先给出两人的合影，标注「申雪/赵宏博（中国花样滑冰队运动员）」，背景是北京2022年冬奥会申办时的标语「Joyful Rendezvous upon Pure Ice and Snow」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_shen_zhao_portrait.jpg}
+\caption{课件标注「申雪/赵宏博（中国花样滑冰队运动员）」。两人在北京2022申办主题背景板前竖起拇指。\vtag}
+\end{figure}
+\srcnote{00:13:30--00:13:45}
+
+他们的竞赛轨迹被讲者压缩成几个年份。1999年，两人夺得世锦赛双人滑亚军，由此开始不断创造中国滑冰运动的高峰；2003年和2007年，他们成为世锦赛双人滑冠军。尤其是在2010年温哥华冬奥会上，他们刷新了国际滑联短节目和总成绩的最高分，为中国花样滑冰获得了首枚奥运会金牌。讲者说，他们成功演绎了「王者归来，天下无双」，也完成了两个人一生的宿愿，站上了所有运动员都梦寐以求的奥运会最高领奖台。课件给出的庆祝画面里，两人在冰场上高举双手，标题为「2010年温哥华冬奥会」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_2010_vancouver_gold.jpg}
+\caption{课件标注「2010年温哥华冬奥会」。申雪、赵宏博在冰场上举手庆祝。讲者说明他们刷新了国际滑联短节目和总成绩最高分，并获得中国花样滑冰首枚奥运金牌。\vtag}
+\end{figure}
+\srcnote{00:14:15--00:14:30}
+
+\subsection{本章小结}
+
+花样滑冰的制度史是分项目逐步补全的：十八世纪起源于英国，1872年奥地利办赛，1896年、1906年、1952年分别出现男单、女单和冰舞的世界锦标赛，比赛在冰球场地进行。中国一侧则应记住两条并进的线：陈露在1994年至1998年间完成奥运奖牌与世界冠军的起步，并留下「冰上蝴蝶」这一公众记忆；申雪、赵宏博从1999年的世锦赛亚军走到2010年的奥运金牌，并把国际滑联短节目与总分的最高分留在温哥华。下一节是本讲最后一类冰上运动：冰球。
+
+\section{冰球从何处兴起}
+
+冰球起源于加拿大，十九世纪初期已有记载。讲者提到，在加拿大的印第安人中进行过一种类似的游戏，使用的是曲棍和圆饼，在冰上进行。正式比赛的起点被放在1875年：在加拿大蒙特利尔的维多利亚冰场，举行了第一次正式的冰球比赛。1910年举行了第一届欧洲冰球锦标赛；1912年，加拿大国家冰球协会首创了六人制打法，被国际冰联沿用至今。也就是说，今天仍在使用的上场人数，在讲者的叙述里可以追溯到1912年的这一次规则定型。
+
+女子冰球的出现更早于它进入世界锦标赛和冬奥会的时间。讲者说，女子冰球始于十九世纪六十年代（19世纪60年代）；1990年举行了首届世界女子冰球锦标赛；男子和女子冰球则分别于1920年和1998年被列为冬奥会的比赛项目。男子入奥远早于女子，这一时间差本身就是项目史的一部分。
+
+\subsection{「冰球大帝」韦恩·格雷茨基}
+
+讲者用「冰球大帝」来介绍韦恩·格雷茨基。这位天才少年17岁就进入了职业冰球，率领球队在五年中四次（5年4次）获得斯坦利杯，并拥有9个MVP、10个得分王和6项全明星纪录。1999年退役后，他进入冰球名人堂，99号球衣从全联盟退役。课件给出两张球星卡：格雷茨基身着红色球衣，背后和卡片上都可以读到99号，以及「WAYNE GRETZKY」的英文名。讲者的结论很干脆：人们尊敬地称之为「冰球大帝」。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20_wayne_gretzky.jpg}
+\caption{课件标注「韦恩·格雷茨基」。两张球星卡均突出其99号红色球衣。讲者介绍他17岁进入职业冰球，五年四次获得斯坦利杯，1999年退役后99号在全联盟退役。\vtag}
+\end{figure}
+\srcnote{00:16:15--00:16:30}
+
+\subsection{本章小结}
+
+冰球的起源叙事比前几个项目更强调规则的定型：加拿大是源头，1875年蒙特利尔第一次正式比赛，1912年的六人制被国际冰联沿用，男女项目分别在1920年和1998年进入冬奥。格雷茨基的一组数字——17岁、五年四次斯坦利杯、9个MVP、10个得分王、6项全明星纪录、99号联盟退役——被用来说明何谓「冰球大帝」。把四条项目线并在一起看，本讲的时间表就完整了。
+
+\section{总结与延伸}
+
+讲者在收束时说，这一讲主要介绍了滑冰运动的起源和滑冰运动在中国。若按课堂原话，收束只点出了「起源」与「在中国」两层；实际展开的内容，已经按速度滑冰、短跑道速度滑冰、花样滑冰和冰球四条线，把世界赛制与中国坐标交织在一起。下面的表把本讲出现过的主要年份收在一处，便于对照，而不是另增课外材料。
+
+\begin{table}[H]
+\centering
+\caption{本讲涉及的主要制度与竞赛节点}
+\begin{tabular}{@{}llp{7.2cm}@{}}
+\toprule
+年份 & 项目 & 讲者说明的节点 \\
+\midrule
+11--12世纪 & 起源 & 荷兰、英国、瑞士及斯堪的纳维亚已有脚绑兽骨滑行记载 \\
+1572 & 器材 & 苏格兰人发明全铁制冰刀 \\
+1742 & 组织 & 英格兰成立爱丁堡俱乐部 \\
+1876 & 场地 & 帕克发明人造冰，伦敦建成第一座人造冰场 \\
+1889 & 速度滑冰 & 阿姆斯特丹第一届国际速滑比赛，13国参加 \\
+1892 & 制度 & 国际滑冰联盟成立 \\
+1902 & 器材 & 保尔森发明管式速度滑冰冰刀 \\
+1924 / 1960 & 速度滑冰 & 首届冬奥会仅设男子项目，1960年增加女子项目 \\
+1953 / 1963 / 1980 & 中国速滑 & 第一届冰上运动会；罗致焕世锦赛金牌；赵伟昌担任冬奥旗手 \\
+1992 & 中国速滑 & 叶乔波两银，冬奥奖牌零的突破 \\
+1981 / 1992 & 短道 & 默东第一届短道世锦赛；短道成为冬奥正式项目 \\
+2002 / 2010 & 短道 & 杨扬盐湖城两金，金牌零的突破；当选国际奥委会委员 \\
+1994--1998 & 花样滑冰 & 陈露获得首枚花滑冬奥奖牌并成为世界冠军 \\
+2010 & 花样滑冰 & 申雪、赵宏博温哥华夺得中国花滑首枚奥运金牌 \\
+1875 / 1912 & 冰球 & 蒙特利尔首次正式比赛；六人制定型并沿用 \\
+1920 / 1998 & 冰球 & 男子、女子冰球先后列为冬奥项目 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+就本讲的结构而言，真正需要一起记住的，不是一份孤立的人名录，而是三类变化如何叠加。第一类是器材：从兽骨到全铁制冰刀，再到管式速滑冰刀和清代已经相当完整的冰鞋。第二类是制度：俱乐部、人造冰场、国际滑联、世锦赛和冬奥会，把一项地方性的冰上活动变成可以按年份对照的国际项目。第三类是中国坐标在各分项上的「第一次」：罗致焕的亚洲首金、叶乔波的奖牌零的突破、杨扬的金牌零的突破、陈露的花滑奥运奖牌与世界冠军、申雪和赵宏博的花滑奥运金牌。这几处「零的突破」字面相近，指向却不同，阅读时不宜混为一谈。
+
+本讲几乎没有演示滑行技术。它给后续各讲留下的，是一张可以随时回去查阅的地图：知道自己所练的直线、压步或急停，属于哪一条已经走过百余年的项目脉络。若接着往下读，下一讲将转入滑冰项目本身的分类与介绍，把本讲只作为时间线出现的速度滑冰、短道、花样和冰球，展开为可以直接对照的项目图景。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

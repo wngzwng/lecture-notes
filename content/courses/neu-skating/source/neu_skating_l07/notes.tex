@@ -1,0 +1,256 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+
+
+\newcommand{\notetitle}{急转弯}
+\newcommand{\notesubtitle}{东北大学《滑冰教程》第7讲}
+\newcommand{\noteauthors}{根据高明教授讲授整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（课程讲授：东北大学　高明教授）}
+\newcommand{\videopublishdate}{2021年1月23日}
+\newcommand{\videoduration}{6分40秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1yf4y1k7d4?p=7}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{未填写}{\href{\videourl}{\nolinkurl{\videourl}}}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{本讲在学什么}
+
+上一讲把压步拆成外刃上的连续侧蹬、原地交叉、外刃支撑和交叉步定型，最后在交叉之后变内刃支撑，再抽回接下一个支撑。本讲课一开始就点明新任务：同学们好，我们这节课学习急转弯。急转弯要在已经有刃和步法的基础上，把人从直线或较大的曲线里较快地转过去；课没有一上来就做带速度的急转，而是先给出第1到第3项：曲线滑，原地急转弯，急转弯。
+
+这三项的关系很清楚。曲线滑先教「外刃支撑、内刃蹬冰、刀不离冰、画半弧形收回，再换一只脚做方向相反的同样动作」，让人在较缓和的弧线上熟悉双刃分工。原地急转弯把同一套向左的转法固定下来：左支撑腿外刃着冰，右肩内扣，同时右脚蹬冰，不离冰面做弧形滑，并且全身协调一致用力。第三项才是完整的急转弯：向前滑行有一定速度后，先回到滑冰基本姿势，向左转时再加上「重心左倾」，其余要领与原地急转弯相同。课上示范和口令都按向左转来讲，笔记也按向左转来写，不擅自补出右转的镜像口令。
+
+读这3项时，要抓住两个在压步里不太一样的新约束。其一是「冰刀不离开冰面」：蹬冰脚不是抬起来跨过支撑腿，而是贴着冰面画弧、再收回。其二是「右肩内扣」和「重心左倾」：急转不只是腿在换刃，肩和重心也要一起转到左侧。把这两点记住，才不会把急转弯做成上一讲的交叉压步。
+
+课的推进方式仍与前几讲相同：先示范，再把要领说两遍，然后让同学练习。曲线滑的要领在「方向相反」处收住，原地急转弯在「全身协调一致用力」处收住，急转弯则在「不离冰面做弧形滑」处收住。三项都从滑冰的基本姿势出发。把要领里的动词按顺序排好——支撑、蹬冰、画弧、收回或转换；向左转时再加上内扣、左倾——比只记住「这是转弯」更能在冰上检查自己。
+
+\section{曲线滑}
+
+第一项的画面标题是「1.曲线滑」。技术要领是：滑冰的基本姿势，支撑脚用外刃支撑滑行；蹬冰脚用内刃蹬冰后，冰刀不离开冰面，然后画1个半弧形，收回到支撑脚旁；然后转换支撑脚，动作相同，方向相反。
+
+支撑脚用外刃、蹬冰脚用内刃，把上一讲已经出现过的外刃支撑，和另一只脚的内刃蹬冰配成一对。外刃负责把人「托」在弧的外侧，内刃负责把冰向侧后方推出去。和压步不同的是，这里明确要求蹬冰之后冰刀不离开冰面，接着在冰上画出一个半弧形，再收回到支撑脚旁边。也就是说，这条腿始终贴着冰走完半弧，而不是抬刀去做交叉。特写画面标出「支撑脚用外刃支撑滑行」「蹬冰脚用内刃蹬冰后」；全身画面再补上第三句：「画一个半弧形，收回到支撑脚旁」。
+
+「然后转换支撑脚，动作相同，方向相反」是这项练习能够连续做下去的关键。左脚做完外刃支撑、右脚画完半弧并收回之后，左右角色对调：原来的蹬冰脚变成新的支撑脚，仍用外刃支撑滑行，另一脚再用内刃蹬冰、不离冰面画半弧。动作的结构不变，只是左右反过来。这样，曲线滑就成了左右交替的连续弧线，而不是只向一个方向转一次。课把「半弧形」和「方向相反」写进同一套要领，是让人先在这条较缓和的曲线上，把双刃分工和贴冰画弧做熟，再进入急转。
+
+「冰刀不离开冰面」值得单独停一下。若蹬冰之后把刀抬离冰面，半弧就画不出来，收回时也容易踩不准支撑脚旁边的位置；刀始终贴着冰，半弧的形状才看得见、收得回。后面两项的「不离冰面做弧形滑」，沿用的就是这里已经练过的贴冰画弧，只不过弧更急、上身的配合更多。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_curve_edges.jpg}
+\caption{曲线滑的刀上特写。画面写明：支撑脚用外刃支撑滑行；蹬冰脚用内刃蹬冰后。\vtag}
+\end{figure}
+\srcnote{00:02:00--00:02:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_curve_half_arc.jpg}
+\caption{曲线滑全身示范。画面在刃的分工之后补出：画一个半弧形，收回到支撑脚旁。\vtag}
+\end{figure}
+\srcnote{00:02:15--00:02:30}
+
+\section{原地急转弯}
+
+第二项是原地急转弯。动作要领是：滑冰的基本姿势，向左转时，左支撑腿外刃着冰，右肩内扣，同时右脚蹬冰，不离冰面做弧形滑；要全身协调一致用力。
+
+「向左转时」把方向第一次说死。左腿作为支撑腿，用外刃着冰；右肩向内扣，也就是右肩转向圆心一侧，而不是敞着向外；同时右脚蹬冰，并且像曲线滑一样，刀不离开冰面，做弧形滑。和曲线滑相比，这里多出了「右肩内扣」，并且把全身协调一致用力单独说成一条要求。急转不是只靠右脚在冰上画一条更急的弧，而是肩、支撑腿和外刃要一起转到同一个方向上。示范里可以看到左腿弯曲承担重量，右腿向侧后方蹬出，上身已经向左转去；稍晚的画面则把口令叠成一句：「右肩内扣，右脚蹬冰，做弧形滑」。
+
+把这项练习放在「原地」，是为了先把向左的形状做准，而不必同时处理较大的滑行速度。支撑、内扣、蹬冰和弧形滑这几件事，已经足够让初学者顾不过来；先在原地或近乎原地的条件下，把左外刃和右肩扣住，第三项再加上「有一定速度」和「重心左倾」，才不会一开始就转散。
+
+右肩内扣之所以被单独写成口令，是因为它最容易被忽略。只把左腿放到外刃上、右脚去蹬冰，若右肩仍敞在外侧，上身就会和刃的方向拧着，弧形滑也带不起来。「同时」这个词把右脚蹬冰和右肩内扣绑在同一拍上：不是先蹬再扣，也不是先扣再蹬，而是肩和脚一起转向左侧。全身协调一致用力，说的就是这几处不要各动各的。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_spot_left_turn.jpg}
+\caption{原地急转弯的示范。左腿支撑、右腿蹬出，身体已转向左侧。\vtag}
+\end{figure}
+\srcnote{00:03:30--00:03:45}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_spot_turn_cues.jpg}
+\caption{原地急转弯的画面口令：右肩内扣，右脚蹬冰，做弧形滑。\vtag}
+\end{figure}
+\srcnote{00:03:45--00:04:00}
+
+\section{急转弯}
+
+第三项恢复了本讲的标题：「3.急转弯」。技术要领是：向前滑行有一定速度后，成滑冰基本姿势；向左转时，重心左倾，左支撑腿外刃着冰，右肩内扣，右脚蹬冰，不离冰面做弧形滑。讲者把同一段要领说了两遍，第二遍把「成」说成「呈」，意思相同。
+
+和原地急转弯相比，完整急转弯多了两个条件。第一是「向前滑行有一定速度后」，再回到滑冰基本姿势。这与上一讲单脚外刃支撑、本讲之前多处出现的「前滑起速后」是同一类要求：先有向前的滑动，再进入转弯，而不是从静止中硬转。没有速度，外刃很难把人带进弧里；速度有了却不先回到基本姿势，身体又会在转之前就散掉。第二是「向左转时，重心左倾」。原地急转弯已经要求左外刃着冰和右肩内扣，本项把重心明确地向左送，使肩、刃和重心落在同一侧。示范画面写明「向左转时，左支撑脚外刃着冰」，人已经明显向左侧倾斜；随后的画面再标出「右脚蹬冰，做弧形滑」，右腿贴着冰面向后侧推开。
+
+除了这两条新条件，其余口令与原地急转弯一致：左支撑腿外刃着冰，右肩内扣，右脚蹬冰且不离冰面做弧形滑。课把它们重复两遍，是让人看清：急转弯并不是另一套完全不同的动作，而是在有速度、重心左倾的前提下，把已经定型的向左转再做一遍。
+
+重心左倾和左外刃着冰是互相支撑的。只有重心先向左送，左腿的外刃才吃得住冰；只有外刃真正着冰，左倾才不会变成向内侧摔倒。右肩内扣则把上身也送到同一侧，避免头和肩留在右边。把这三处看成一件事的三个检查点，比只记住「要左转」更可操作：看重心有没有左倾，看左刃有没有着冰，看右肩有没有扣住，再看右脚是否贴冰在做弧形滑。
+
+\begin{practicebox}{向左转时要同时检查的四件事}
+重心左倾；左支撑腿外刃着冰；右肩内扣；右脚蹬冰且不离冰面做弧形滑。四件事缺一，急转就容易只剩脚下的弧，或者只剩上身的倾斜。
+\end{practicebox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_speed_left_turn.jpg}
+\caption{急转弯。画面写明「向左转时，左支撑脚外刃着冰」，身体向左侧倾斜。\vtag}
+\end{figure}
+\srcnote{00:05:30--00:05:35}
+
+\Needspace{0.55\textheight}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_06_right_foot_arc.jpg}
+\caption{急转弯中右脚蹬冰做弧形滑。蹬冰脚贴着冰面推开，不离开冰面。\vtag}
+\end{figure}
+\srcnote{00:05:50--00:05:55}
+
+\section{三项练习怎样接到一次急转弯}
+
+把第1到第3项按课上的顺序再看一遍，会看到一条从缓和曲线到急转的阶梯。曲线滑先解决双刃分工和贴冰画弧：支撑脚外刃、蹬冰脚内刃，刀不离冰，画半弧形收回，再换脚做方向相反的同样动作。原地急转弯把方向收成向左，并加上右肩内扣和全身协调一致用力，但仍不要求很大的滑行速度。急转弯则在「有一定速度并回到基本姿势」之后，把重心左倾加进去，其余仍是左外刃、右肩内扣、右脚贴冰做弧形滑。基本姿势始终是这三项的底座。
+
+和上一讲压步对照，也能看清本讲不该混用的地方。压步的关键是交叉：侧蹬之后大腿带动小腿跨过支撑腿，交叉后再变内刃支撑，并抽回做下一个支撑。急转弯的关键是贴冰画弧：蹬冰脚不离开冰面，画出半弧或弧形，再收回或继续滑。一个是抬腿跨越，一个是刀不离冰。右肩内扣和重心左倾，是急转里才被明确提出来的上身要求，压步的口令里并没有这两句。分开记这两套周期，才不会在急转时做成交叉，或在压步时只顾着扣肩。
+
+还要注意，本讲只把向左转的口令讲完整。曲线滑里的「动作相同，方向相反」，指的是左右脚交换支撑时，同样用外刃支撑、内刃蹬冰、贴冰画半弧；它并没有改写成「向右转时右支撑腿外刃着冰、左肩内扣」那一套急转口令。笔记因此不去补写课上没有说出的右转要领。读者若要自己向另一侧练习，应当先回到曲线滑里把换脚、换方向做熟，再向老师或后续课程确认右转的具体口令，而不是把向左的四件事简单对调后直接用到急转上。
+
+\begin{table}[H]
+\centering
+\caption{本讲三项练习与各自要检查的要点（据口述与画面）}
+\begin{tabular}{@{}llp{7.6cm}@{}}
+\toprule
+序号 & 练习 & 要检查的要点 \\
+\midrule
+1 & 曲线滑 & 外刃支撑、内刃蹬冰；刀不离冰，画1个半弧形收回；换脚后动作相同、方向相反 \\
+2 & 原地急转弯 & 向左转时左支撑腿外刃着冰，右肩内扣，右脚蹬冰不离冰面做弧形滑；全身协调一致用力 \\
+3 & 急转弯 & 有一定速度后成基本姿势；向左转时重心左倾，其余同原地急转弯 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{总结与延伸}
+
+讲者收束说，同学们，我们这节课就上到这里。三项练习的顺序本身也可以当作检查清单：曲线滑里的外刃、内刃和贴冰半弧还没有做稳，就不要急着做原地急转；原地急转里的左外刃、右肩内扣和全身协调还没有定住，就不要急着加上速度和重心左倾。按这个顺序练，完整急转弯里的每一拍才都有来处。本讲的标题是急转弯，真正带走的是一套可以按三项逐级检查的向左转法：先在曲线滑里把外刃支撑、内刃蹬冰和贴冰半弧做熟，并能换脚做方向相反的同样动作；再在原地急转弯里加上右肩内扣和全身协调用力；最后在有速度的滑行中回到基本姿势，向左转时重心左倾，左支撑腿外刃着冰，右肩内扣，右脚不离冰面做弧形滑。急转弯不是把压步做得更快，而是在刃不离冰的弧形滑上，让肩和重心与左外刃一起转到同一侧。有了这一套向左的急转，后面的起跑、急停和更完整的场地技术，才有可依靠的变向方法。把「刀不离冰」「右肩内扣」「重心左倾」这三句连同左外刃一起记住，本讲的任务就算落到了可检查的尺度上。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}
