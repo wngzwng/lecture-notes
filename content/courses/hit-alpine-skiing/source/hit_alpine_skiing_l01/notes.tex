@@ -1,0 +1,429 @@
+\documentclass[a4paper]{article}
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+\newcommand{\notetitle}{起源与发展}
+\newcommand{\notesubtitle}{哈尔滨工业大学《高山滑雪》第1章（p1–p2合并）}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（源课程：学堂在线 / 哈尔滨工业大学；主讲团队：陶永纯、关亚军、刘志书、张伟）}
+\newcommand{\videopublishdate}{2022-02-16（Bilibili 上传；原文 2021-12-13）}
+\newcommand{\videoduration}{约15分07秒（p1+p2合并；实测906.99秒）}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1zL4y137GZ?p=1}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{本章说明}
+
+本章合并原片 \textbf{p1《1.1 高山滑雪起源和分类》}与\textbf{p2《1.2 高山滑雪的产生与发展》}。时间戳为拼接时间轴：p1 起点 $0\,\mathrm{s}$，p2 起点约 $431.2\,\mathrm{s}$（约 $07{:}11$）。课件来自学堂在线《高山滑雪——技术入门与赛事欣赏》。
+
+\begin{table}[H]
+\centering
+\caption{本章分P对照}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+分P & 原标题 & 时长(s) & 拼接起点(s) \\
+\midrule
+1 & 1.1 高山滑雪起源和分类 & 431.2 & 0.0 \\
+2 & 1.2 高山滑雪的产生与发展 & 475.8 & 431.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_title.jpg}
+\caption{课程总题：高山滑雪——技术入门与赛事欣赏\vtag}
+\end{figure}
+\srcnote{00:00:00--00:00:15}
+
+\subsection{本章小结}
+
+先读起源与分类，再读欧洲与中国年表；数字以课件为准，口播同音错误按课件校正并在文中标出边界。
+
+\section{滑雪的产生：从实用越野开始}
+
+讲者开场设问：滑雪从哪里来？若说中国是发祥地，你是否相信？随后进入课件「滑雪的产生」。
+
+课件写明：人类滑雪历史十分悠久，\textbf{距今已有1万到2万年}。它产生于古代生活实际需要——漫长寒冷冬季里，人们在生存、狩猎、行走、迁徙中，为了不使双足陷入雪中并加快移动，借助雪踏、雪板穿越雪原、攀登山坡，于是产生了古老的\textbf{越野滑雪}。结论句是：人类滑雪首先从实用性越野滑雪开始。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_emergence.jpg}
+\caption{课件「滑雪的产生」：1万到2万年、雪踏雪板与实用越野\vtag}
+\end{figure}
+\srcnote{00:00:45--00:01:00}
+
+口播补充同一机制：双脚陷雪带来不便，发明雪踏雪板，长期应用后出现滑行技术，古老越野滑雪由此产生。
+
+\subsection{本章小结}
+
+滑雪先是代步与生产工具，不是一开始就为竞技；时间尺度课件写作1万到2万年。
+
+\section{起源争论：北欧旧说与阿勒泰新证据}
+
+\subsection{北欧旧说为何曾占主导}
+
+一提到起源，人们常先想到欧洲：当代欧洲滑雪流行、水平高。以往观点认为滑雪起源于\textbf{4500年前}的北欧国家（瑞典、挪威），挪威更被誉为滑雪运动的故乡。依据包括：1921年在该地区发现距今约4500年的滑雪岩画，以及一长一短两只板（细长用于滑、短宽用于走）所暗示的「一脚蹬、一脚滑」方式。
+
+\begin{warningbox}{课件对旧说的定性}
+课件随后写：随着考古深入，「这种观点逐渐被证明是错误的」。本讲义保留课件语气——这是课程主张，不是本笔记的独立考古裁决。
+\end{warningbox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_nordic_myth.jpg}
+\caption{「滑雪的起源」：4500年北欧旧说与20世纪60年代8000年残片\vtag}
+\end{figure}
+\srcnote{00:02:15--00:02:30}
+
+\subsection{挑战旧说的三条线索}
+
+课件列出关键证据链：
+
+\begin{enumerate}
+  \item \textbf{20世纪60年代}，俄罗斯考古学家发现距今\textbf{8000年}前带制动装置的滑雪板残片。
+  \item \textbf{1980年}前苏联《滑雪运动教科书》记载：最早采用滑雪板作为代步工具的，是生活在西伯利亚地区（从贝加尔湖到阿勒泰地区）的人们。
+  \item 日本学者研究结果：滑雪运动从新疆阿勒泰地区，随人类迁徙逐渐扩展到阿拉斯加东部、日本、欧洲北部与中部。
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_siberia_text.jpg}
+\caption{课件摘录前苏联教科书：贝加尔湖到阿勒泰\vtag}
+\end{figure}
+\srcnote{00:02:45--00:03:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_japan_map.jpg}
+\caption{「人类滑雪起源地」示意图与日本学者传播路径表述\vtag}
+\end{figure}
+\srcnote{00:03:15--00:03:30}
+
+\subsection{单兆鉴与阿勒泰结论}
+
+课件写：根据上述线索，中国滑雪协会顾问\textbf{单兆鉴}先生同新疆考古工作者从\textbf{1993年}开始，经多年工作，发现大量证据表明：我国新疆阿勒泰地区是世界滑雪最早的起源地。口播称其为「中国滑雪第一位冠军」「中国现代滑雪第一人」，并提到当地仍在使用的古老毛滑雪板与岩画（距今约1万到2万年）等证据。
+
+\begin{knowledgebox}{姓名写法}
+课件与身份材料写作「单兆鉴」。口播 ASR 常误成「单召见」等同音串；正文统一用课件「单兆鉴」。
+\end{knowledgebox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_altay_origin.jpg}
+\caption{课件结论：新疆阿勒泰为世界滑雪最早起源地（自1993年工作）\vtag}
+\end{figure}
+\srcnote{00:03:45--00:04:00}
+
+\subsection{本章小结}
+
+课程叙事把「北欧故乡」降为旧说，用8000年残片、教科书地理表述、传播路径图与阿勒泰田野证据，把最早发祥地指向新疆阿勒泰。
+
+\section{《阿勒泰宣言》与毛滑雪板}
+
+\subsection{宣言与国际认可}
+
+课件记载：\textbf{2006年12月15日}，单兆鉴在北京人民大会堂宣读《阿勒泰宣言》，得到上海大世界吉尼斯认证，把人类滑雪起源时间提前了一万年。\textbf{2010年}，国际雪联向《阿勒泰宣言》主起草人/宣读人单兆鉴颁发特别奖牌。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_declaration.jpg}
+\caption{《阿勒泰宣言》（2006-12-15）与2010年国际雪联特别奖牌\vtag}
+\end{figure}
+\srcnote{00:04:45--00:05:00}
+
+\subsection{毛滑雪板的功能逻辑}
+
+\textbf{2007年1月28日}，为纪念在新疆阿勒泰发现的世界上最古老「毛滑雪板」，数十名身着民族传统服装的牧民到亚冬会雪上项目比赛地——北大湖滑雪场展示。课件强调这种自制毛滑雪板至今仍在当地冬季生活中广泛使用。
+
+口播解释其双向功能：顺毛滑行增加滑度；逆毛攀登增加阻力，便于行走。画面中亦可见单杖平衡支撑的古老用法。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_fur_skis.jpg}
+\caption{2007-01-28 北大湖展示阿勒泰毛滑雪板\vtag}
+\end{figure}
+\srcnote{00:05:15--00:05:30}
+
+\subsection{本章小结}
+
+《阿勒泰宣言》把课程主张推到公开认证与国际奖项；毛滑雪板则把考古结论连回仍在使用的生活技术。
+
+\section{滑雪的分类与高山滑雪的位置}
+
+课件「滑雪的分类」：项目增多、领域扩展后，可分为\textbf{竞技类滑雪}与\textbf{旅游类（娱乐、健身）滑雪}。
+
+竞技滑雪包括：高山滑雪、越野滑雪、跳台滑雪、冬季两项、北欧两项、自由式滑雪（空中技巧、雪上技巧、Ski cross、U型槽、Slope style、Big air等）、雪上滑板（单板）等。
+
+\begin{importantbox}{高山滑雪为何被当作「尺度」}
+课件写：高山滑雪惊险、优美、自如、动感强、魅力大、可参与面广，被视为滑雪运动的精华和象征，也是旅游滑雪的首选与主体；通常评估滑雪技术水平高低，多以高山滑雪为尺度。
+\end{importantbox}
+
+\begin{warningbox}{口播与课件用词}
+口播 ASR 一度出现「经济性滑雪」；课件明确写作「竞技类滑雪」。笔记以课件为准，并把该差异记为转写风险，不另造第三套分类。
+\end{warningbox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_classify.jpg}
+\caption{滑雪分类课件：竞技/旅游二分与高山滑雪的「精华与象征」表述\vtag}
+\end{figure}
+\srcnote{00:06:15--00:06:30}
+
+p1 在分类后收束；p2 从约 $07{:}11$ 起讲「产生与发展」。
+
+\subsection{本章小结}
+
+分类上先分竞技与旅游；高山滑雪在竞技谱系中被课件提升为精华、象征与水平评价尺度。
+
+\section{欧洲：阿尔卑斯地区如何「发明」高山滑雪}
+
+\subsection{阿尔卑斯别称与近代标志}
+
+课件开篇：在高山滑雪演化中，地处阿尔卑斯山脉一带的欧洲人「立下了汗马功劳」，故高山滑雪也被称为\textbf{阿尔卑斯滑雪}。近代开展起来的标志是：新技术发明，以及欧洲各国组建滑雪学校和俱乐部。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_alpine_birth.jpg}
+\caption{「高山滑雪的产生与发展」：阿尔卑斯滑雪别称\vtag}
+\end{figure}
+\srcnote{00:07:15--00:07:30}
+
+\subsection{1721–1905：组织、比赛与板型}
+
+课件时间轴（与口播一致的主干）：
+
+\begin{itemize}
+  \item \textbf{1721年}：挪威军队中正式成立滑雪组织。
+  \item \textbf{1850年}：挪威奥斯陆举行首次原始形式高山滑降比赛（改变方向与停止滑行等较简单动作）。
+  \item \textbf{1868年}：挪威滑雪运动奠基人桑·诺德海姆（课件作「桑.诺德海姆」）率年轻人在奥斯陆滑雪大会表演侧滑与 S 形快速降下；发明两侧内弯雪板，是现代滑雪板雏形。
+  \item \textbf{1890年}：奥地利茨达尔斯基（Matthias Zdarsky）发明适合阿尔卑斯山地特点的短滑雪板及滑行技术。
+  \item \textbf{1905年}：他在维也纳南部进行高山滑雪史上第一次回转障碍滑降表演。
+\end{itemize}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_timeline_eu.jpg}
+\caption{欧洲早期年表课件（1721–1890/1905节点）\vtag}
+\end{figure}
+\srcnote{00:07:45--00:08:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_timeline_eu2.jpg}
+\caption{同一时间轴页的后续可见内容：茨达尔斯基与1905回转表演\vtag}
+\end{figure}
+\srcnote{00:08:45--00:09:00}
+
+\subsection{1907–1922：俱乐部与学校}
+
+\begin{itemize}
+  \item \textbf{1907年}：英国创立阿尔卑斯滑雪俱乐部，课件称为世界上第一个高山滑雪组织。
+  \item \textbf{1910年}：奥地利比尔格里上校（Georg Bilgeri）组织具有军事性质的高山滑雪学校；第一个采用深蹲姿势、持双杖快速下降与制动转弯的滑法。
+  \item \textbf{1921年}：英国伦恩（Arnold Lunn）在瑞士组织高山滑雪史上首次回转和速降的非正式表演。
+  \item \textbf{1922年}：奥地利施奈德（Hannas Schneider）创办高山滑雪学校；在瑞士米伦举行第一次正式的回转和滑降比赛。
+\end{itemize}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_clubs_schools.jpg}
+\caption{1907–1922：俱乐部、军事滑雪学校与正式回转/滑降比赛\vtag}
+\end{figure}
+\srcnote{00:09:15--00:09:30}
+
+\subsection{1924–1936：国际组织与冬奥}
+
+\begin{itemize}
+  \item \textbf{1924年2月2日}：国际滑雪联合会在法国夏蒙妮创立；高山滑雪作为雪上项目组成部分被纳入。
+  \item \textbf{1931年}：举办首届世界高山滑雪锦标赛。
+  \item \textbf{1936年}：高山滑雪被列为冬奥会正式比赛项目。
+\end{itemize}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_fis_1936.jpg}
+\caption{1924国际雪联、1931世锦赛、1936冬奥正式项目\vtag}
+\end{figure}
+\srcnote{00:10:15--00:10:30}
+
+\subsection{本章小结}
+
+欧洲线回答的是「现代高山技术与组织如何成型」：板型与回转技术在阿尔卑斯语境中发展，再进入国际雪联与冬奥制度。
+
+\section{中国：从地方爱好者到国际赛历}
+
+\subsection{20世纪初到1959}
+
+课件：我国高山滑雪开展于\textbf{20世纪初}，吉林、通化、牡丹江、阿城等地已有学生与爱好者参与；最早的高山滑雪场于\textbf{1933年}建于哈尔滨阿城玉泉。
+
+\textbf{1957年}在吉林市举行市级滑雪比赛：约\textbf{70多}名运动员，技术水平不高、亦无专门裁判，但是我国有记载的第一次正式滑雪赛会。
+
+\textbf{1959年2月}第一届全国冬季运动会滑雪比赛在吉林市举行：内蒙古、吉林、黑龙江、新疆和解放军五个单位共\textbf{122}名运动员参加。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_china_early.jpg}
+\caption{中国早期开展：20世纪初、1933玉泉、1957/1959赛会\vtag}
+\end{figure}
+\srcnote{00:11:00--00:11:15}
+
+\subsection{1961–1980：国际参与与会籍}
+
+\begin{itemize}
+  \item \textbf{1961年}：中国人民解放军参加在波兰举行的社会主义国家友军冬季运动会（课件地名作「札河班涅」一带表述），这是中国最早参加的国际性滑雪比赛之一。
+  \item \textbf{1979年}：国际奥委会恢复我国合法席位；同年11月国际滑雪联合会接纳我国为临时会员国；课件并写\textbf{1981年5月16日}正式恢复会员国地位。
+  \item \textbf{1980年2月}：我国首次参加在美国普莱西德湖举行的第十三届冬季奥运会。
+\end{itemize}
+
+讲者课堂提问：我国即将在哪一年、什么地点举办第多少届冬奥会？口播给出答案：\textbf{2022年}张家口举办第\textbf{24}届冬季奥林匹克运动会（课程录制语境下的「即将」）。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_china_intl.jpg}
+\caption{1961友军赛、1979–1981会籍与1980冬奥节点\vtag}
+\end{figure}
+\srcnote{00:12:15--00:12:30}
+
+\subsection{1994–2009：承办与「两大滑雪胜地」}
+
+\begin{itemize}
+  \item \textbf{1994年3月}：亚布力首次举办国际性高山滑雪比赛——第四届亚洲青少年高山滑雪比赛。
+  \item \textbf{1996年2月}：亚布力举办第三届亚洲冬季运动会滑雪比赛。
+  \item \textbf{2007年1月}：第六届亚洲冬季运动会雪上项目在北大湖滑雪场举行。
+  \item 口播总结：经1996与2007两届亚冬会，形成黑龙江亚布力与吉林北大湖两大滑雪胜地。
+  \item \textbf{2009年}：第二十四届世界大学生冬季运动会高山滑雪项目在哈尔滨举行；讲者强调这是真正意义上来自全球的国际赛事，并认为它为后来申办北京冬奥奠定基础；北京亦被表述为唯一既办夏奥又办冬奥的城市。
+\end{itemize}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_china_events.jpg}
+\caption{1994–2009：亚布力、北大湖与世界大学生冬运会节点\vtag}
+\end{figure}
+\srcnote{00:13:30--00:13:45}
+
+\subsection{本章小结}
+
+中国线从地方爱好者与玉泉雪场起步，经全国冬运会、会籍恢复与冬奥参赛，再到亚布力/北大湖承办与大学生冬运会，收束到课程当时的2022张家口冬奥语境。
+
+
+讲者还提醒：毛滑雪板「上边有动物的毛皮」，顺毛增加滑度、逆毛增加阻力，这是把材料方向直接做成功能开关；左手单杖则同时承担平衡与支撑。这些细节说明阿勒泰叙事不只依赖岩画年代，也依赖仍可观察的技术形态。
+
+在欧洲线中，课件把「改变方向和停止滑行」写成1850年原始滑降的技术内容，把两侧内弯板明确标为「现代滑雪板的雏形」。阅读时应把「雏形」理解为板型几何的前身，而不是已经具备当代脱离器与金属边刃的整套装备体系。
+
+对中国赛历，课件强调1957年吉林市比赛「没有专门裁判」却仍记为「有记载的第一次正式滑雪赛会」：它要保护的是制度史起点，而不是运动成绩的高低。1979年会籍叙事则把「临时会员」与1981年5月16日「正式恢复会员国地位」分两步写清，避免把恢复奥运席位与恢复雪联会籍当成同一天的同一事件。
+
+
+\section{总结与延伸}
+
+\subsection{讲者收束}
+
+p1 以分类与「高山滑雪为评价尺度」收束；p2 以中国赛历与冬奥问答收束，并鼓励听众学习滑雪技术。
+
+\subsection{两条时间轴如何叠在一起}
+
+\begin{enumerate}
+  \item \textbf{深时间 / 起源叙事}：实用越野 $\to$ 挑战北欧旧说 $\to$ 阿勒泰证据链与《阿勒泰宣言》 $\to$ 毛滑雪板仍在用。
+  \item \textbf{现代制度史}：阿尔卑斯技术与组织（18–20世纪初）$\to$ 国际雪联与冬奥 $\to$ 中国20世纪开展与国际赛历。
+\end{enumerate}
+
+二者回答不同问题：前者争的是「最早从哪里来」，后者争的是「今天的高山竞技规则与场地体系从哪里成型」。阅读时不要把阿勒泰起源直接等同于现代回转/速降赛制的发明地。
+
+\subsection{需保留的材料边界}
+
+\begin{itemize}
+  \item 课件「旧说错误」「最早起源地」是课程立场，笔记如实转述。
+  \item 「竞技类 / 旅游类」以课件为准；口播「经济性」视为转写噪声。
+  \item 「单兆鉴」以课件为准。
+  \item 2022张家口冬奥在课程中是面向当时听众的「即将」问答，不是后补新闻。
+\end{itemize}
+
+\end{document}

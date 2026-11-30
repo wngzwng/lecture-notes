@@ -7,7 +7,7 @@
 
 [**在线阅读 →**](https://wngzwng.github.io/lecture-notes/) · [English](README.en.md)
 
-当前目录收录个人笔记、GAMES001 图形学中的数学、MIT Missing Semester 2026、KK的单板技能体系、东北大学《滑冰教程》与集美大学《羽毛球精品课》（当前共 6 门课程与专题、71 讲、1,636 页正课讲义）。
+当前目录收录个人笔记、GAMES001 图形学中的数学、MIT Missing Semester 2026、KK的单板技能体系、东北大学《滑冰教程》、集美大学《羽毛球精品课》、哈尔滨工业大学《高山滑雪》与烟台学习平台《单板滑雪课堂》（当前共 8 门课程与专题、82 讲、1,883 页正课讲义）。
 
 - 课程：个人笔记
 - 课程：GAMES001 图形学中的数学（16 讲，[哔哩哔哩 BV1MF4m1V7e3](https://www.bilibili.com/video/BV1MF4m1V7e3/)）
@@ -15,6 +15,8 @@
 - 课程：KK的单板技能体系（1 讲，[哔哩哔哩 BV1sXyEzREEf](https://www.bilibili.com/video/BV1sXyEzREEf/)）
 - 课程：东北大学《滑冰教程》（10 讲，[哔哩哔哩 BV1yf4y1k7d4](https://www.bilibili.com/video/BV1yf4y1k7d4/)）
 - 课程：集美大学《羽毛球精品课》（33 讲，[哔哩哔哩 BV1NHaH6nE1i](https://www.bilibili.com/video/BV1NHaH6nE1i/)）
+- 课程：哈尔滨工业大学《高山滑雪》（10 讲，[哔哩哔哩 BV1zL4y137GZ](https://www.bilibili.com/video/BV1zL4y137GZ/)）
+- 课程：单板滑雪课堂（1 讲，[哔哩哔哩 BV1iS4y1C7Qq](https://www.bilibili.com/video/BV1iS4y1C7Qq/)）
 - 讲义：[The Rubik's cube is secretly linear algebra](https://wngzwng.github.io/lecture-notes/reader.html?id=my-notes-the-rubik-s-cube-is-secretly-linear-algebra-167bbe2c)（[YouTube 来源](https://www.youtube.com/watch?v=kRrK4VJBf2s)）
 
 ## 本地预览

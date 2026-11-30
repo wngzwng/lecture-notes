@@ -1,0 +1,564 @@
+\documentclass[a4paper]{article}
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+\newcommand{\notetitle}{器材、场地、术语、安全与索道}
+\newcommand{\notesubtitle}{哈尔滨工业大学《高山滑雪》第2章（p3--p39合并）}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（源课程：学堂在线 / 哈尔滨工业大学；本讲出镜主讲：关亚军）}
+\newcommand{\videopublishdate}{2022-02-16（Bilibili 上传；原文 2021-12-13）}
+\newcommand{\videoduration}{约42分04秒（p3--p39合并；实测2523.91秒）}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1zL4y137GZ?p=3}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{本章说明}
+
+本章合并原片 p3 至 p39，对应课程第 2 章：器材与装备、场地、专业术语、安全常识与索道。时间戳采用拼接时间轴。出镜主讲为哈尔滨工业大学关亚军，他说明后续实践部分的示范与讲解由他完成。
+
+画面主要是雪场实地讲解，字幕条为课件叠字而非烧录对白；身份条与学堂在线水印不作裁切。分 P 起止见工作目录中的 \texttt{parts\_map.tsv}。结构是：八类装备 $\to$ 场地分级 $\to$ 十四个术语 $\to$ 安全 $\to$ 三类索道乘坐。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_intro.jpg}
+\caption{关亚军开场：本课程实践部分由他示范讲解\vtag}
+\end{figure}
+\srcnote{00:00:30--00:00:45}
+
+\subsection{本章小结}
+
+先建立装备与场地的操作框架，再进入术语与安全，最后用索道把人送上坡；后文动作课会反复使用这些词。
+
+\section{器材总览、雪板分类与结构}
+
+讲者先列高山滑雪的主要器材与装备：滑雪板、滑雪鞋、滑雪杖、脱落器，以及头盔、滑雪眼镜、滑雪服、滑雪手套。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_gear_layout.jpg}
+\caption{雪场上摊开的主要装备：雪板、头盔、雪镜、雪服、手套、雪杖、脱落器与雪鞋\vtag}
+\end{figure}
+\srcnote{00:01:15--00:01:30}
+
+\subsection{滑雪板怎样分类}
+
+按长度可分为超长板、长板、短板和超短板。按弹性分，有弹性较大与弹性较小。按性别与年龄，有男板、女板、成人板和小孩板。按滑雪水平，有初级板、中级板和高级板。按运动项目特点，可再分为超大回转板（板头比较小）、回转板（板头比较大），以及「竖向板」（口播：板头比超大回转板还要小）。「竖向板」按口播保留，未在本段另给英文项目名。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_long_skis.jpg}
+\caption{按长度分类时展示的长板\vtag}
+\end{figure}
+\srcnote{00:01:45--00:02:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_ski_tip.jpg}
+\caption{讲者指认板头并比较不同板型的板头半径\vtag}
+\end{figure}
+\srcnote{00:02:30--00:02:45}
+
+\subsection{各部位名称与标示}
+
+讲者沿板指认：前部是板头，中间是板腰，后部是板尾；板长以及板头宽度、板腰宽度、板尾宽度和转弯半径大小，分别标在板尾位置。画面可见「板头宽度$\times$腰宽$\times$尾宽=转弯半径大小」一类标示。
+
+中间装置是脱落器，分前脱落器与后脱落器：前者固定雪鞋前部，后者固定后部；前后都有固定强度的指数，可用调整螺栓查看或调节。后部还有固锁柄，用来锁定雪鞋后部。板底由复合材料制成、滑度较好；两侧钢边即雪板的板刃。
+
+\begin{knowledgebox}{止滑器与雪爬}
+讲者把板侧防止脱板后下滑的装置称为「雪爬」，并说「也叫止血器」。课件叠字作「止滑器（雪爬）」。笔记以课件「止滑器（雪爬）」为主词，同时保留口播「止血器」这一说法，不把它改成医学意义上的止血。
+\end{knowledgebox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_ski_dims.jpg}
+\caption{雪板尾部标示的头宽、腰宽、尾宽与转弯半径\vtag}
+\end{figure}
+\srcnote{00:03:15--00:03:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_binding_lock.jpg}
+\caption{讲者指认固锁柄等脱落器部件\vtag}
+\end{figure}
+\srcnote{00:04:00--00:04:15}
+
+\subsection{本章小结}
+
+装备以板、鞋、杖、脱落器为核心，再加盔、镜、服、手套。雪板先按长度、弹性、对象、水平和项目分类；结构上要能指认头、腰、尾、半径标示、前后脱落器、固锁柄、止滑器与板刃。
+
+\section{怎样选板与携带}
+
+叠字标题作「怎样选者适合自己的滑雪板？」（「选者」为画面用字）。课件全文如下：
+
+\begin{enumerate}
+  \item 要结合自身的滑雪水平和特点以及自然身体指数去选择；
+  \item 要选择自身可控的滑雪板，以免增加危险系数；
+  \item 按体重大致三分：
+    \begin{enumerate}
+      \item 体重较重：选择较长、较宽、较硬的雪板；
+      \item 体重适中：比身高短 $7$--$15\,\mathrm{cm}$、中宽、中等硬度的雪板；
+      \item 体重较轻：比身高短 $15\,\mathrm{cm}$ 的较窄、较轻的滑雪板。
+    \end{enumerate}
+\end{enumerate}
+
+口播与课件并不逐字重合，需分开记。讲者强调：水平低时不要选过于高端、自己控制不了的板。对体重较大者，口播还补充「板头、板腰、板尾宽度适中、差距比较小、弹性比较硬」，并说体重大时长度可以「比身高稍微短一点点或者等同于身高」。对体重较轻者，口播强调「板头要大、板腰要细、板尾要大」，以便回转时更自如，弹性则选「偏软」。这些口头几何描述与课件第三条「较窄、较轻、比身高短 $15\,\mathrm{cm}$」并存，笔记不互相抹平。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_select_slide.jpg}
+\caption{选板课件全文：水平与身体指数、可控性，以及按体重的长度/宽度/硬度建议\vtag}
+\end{figure}
+\srcnote{00:06:00--00:06:15}
+
+携带给出两种方法：将板底相对，立式扛到肩上，一手搭住板尾、一手握住双杖；或同样把板底相对后，平式放到肩上，一手握双杖行走。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_carry.jpg}
+\caption{肩上携带雪板的示范\vtag}
+\end{figure}
+\srcnote{00:06:45--00:07:00}
+
+\subsection{本章小结}
+
+选板先看水平和「能否控制」，再按体重看长度、宽度与软硬；课件给出 $7$--$15\,\mathrm{cm}$ 与轻量者短 $15\,\mathrm{cm}$ 的数字，口播另有头腰尾形状和「可与身高接近」的补充。携带则是板底相对后立扛或平扛。
+
+\section{脱落器：作用、结构与使用}
+
+脱落器也被讲者称为固定器、脱离器，是雪板上最重要的装置。课件叠字写明两点作用：把滑雪鞋固定在滑雪板上；摔倒时自动与滑雪板脱离以避险。口播补充：失去重心时鞋与板脱离，可避免更大危险。
+
+组成包括前脱落器、垫片、雪爬（止滑器）、后脱落器和固锁柄。口播进一步分工：前脱落器固定鞋前端，并负责左右方向的强度调节；后脱落器固定鞋后端，并负责上下方向的强度调节；垫片有吸收振动等作用；止滑器在板鞋脱离后防止雪板滑向山下。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_binding_role.jpg}
+\caption{脱落器作用叠字：固定雪鞋；摔倒或自动脱离以避险\vtag}
+\end{figure}
+\srcnote{00:08:00--00:08:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_binding_parts.jpg}
+\caption{脱落器组成：前脱离器、垫片、止滑器（雪爬）、后脱离器\vtag}
+\end{figure}
+\srcnote{00:08:15--00:08:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_brake.jpg}
+\caption{止滑器（雪爬）：防止雪板脱落后继续下滑\vtag}
+\end{figure}
+\srcnote{00:09:00--00:09:15}
+
+\begin{warningbox}{强度指数须由专业人士调节}
+使用前一定要请专业人士帮助调节脱落器强度，并综合考虑身高、体重、滑行水平等。讲者口播「一般调整为四到五」，未同时给出单位名称；体重较重或水平较高时可稍高。不要自行按感觉拧到过紧或过松。
+\end{warningbox}
+
+穿脱步骤：雪杖置于身体两侧以保持平衡；先把鞋底清理干净；\textbf{先穿山下的那只板}，鞋前端对准前月牙、后端对准后月牙，脚跟用力踩实，另一只同样操作。若先穿山上板，再穿山下板会非常困难。
+
+卸板有两种常用方法：用杖尖对准后脱落器的固锁柄下压，同时提起脚跟；或用脚踩固锁柄，把板拖下。若摔倒后板鞋仍未脱离，可用另一只板的板底去踩固锁柄，再同样处理另一只。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_step_in.jpg}
+\caption{踩入脱落器：对准月牙后脚跟踩实\vtag}
+\end{figure}
+\srcnote{00:09:45--00:10:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_release.jpg}
+\caption{卸板：杖尖或脚踩后固锁柄\vtag}
+\end{figure}
+\srcnote{00:10:30--00:10:45}
+
+\subsection{本章小结}
+
+脱落器同时「固定」与「在危急时放开」。强度按身高体重和水平由专业人员调节（口播常见到四到五）。穿板先山下后山上；卸板用杖尖或踩固锁柄，摔倒未脱离时也用板底去踩。
+
+\section{雪鞋、雪杖与服装护具}
+
+\subsection{滑雪鞋}
+
+作用是固定脚和踝关节，并起保护、保暖、缓冲作用。分旅游式与竞技式两类，都是内外两层：外壳由聚乙烯或 ABS 一体压模而成（口播给出 ABS，另一材料名称听辨为塑胶类）；内层为织物与保温材料。组成上有卡子和加固带。
+
+区别在于：旅游式外壳较软，穿脱方便，口播「硬度指数一般在 $38.5$ 左右」；竞技式更硬，口播「一般都在 $7.0$ 以上」，并说鞋的硬度决定施加给雪板的力损失较小、准确性较高。这两个数按口播照录，不在笔记里改写成同一套未出示的硬度表。
+
+穿法：先松开全部卡子，把鞋舌向前拉伸，脚伸入后脚跟用力下踩，再从脚尖方向向上扣卡子。脱法相反：先松开紧箍带和卡子，前拉鞋舌，提起脚跟脱出。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_boots.jpg}
+\caption{讲解滑雪鞋分类、外壳与卡扣结构\vtag}
+\end{figure}
+\srcnote{00:12:00--00:12:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_boot_on.jpg}
+\caption{穿鞋示范：拉开鞋舌、脚跟踩实后再向上扣卡\vtag}
+\end{figure}
+\srcnote{00:13:30--00:13:45}
+
+\subsection{滑雪杖}
+
+作用是引导变向、支撑加速和保持平衡。材料常有铝合金、玻璃钢、碳纤维等。结构名称：握柄、握革、杖杆、雪轮、杖尖。旅游式质地相对普通；竞技杖多用碳纤维。超大回转和速降比赛用杖往往会稍有弯曲。
+
+选高度的方法：将杖握于胸前，高度与肘关节持平即可。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_poles.jpg}
+\caption{雪杖部件与旅游式/竞技式分类讲解\vtag}
+\end{figure}
+\srcnote{00:15:00--00:15:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_pole_height.jpg}
+\caption{选杖高度：握于胸前，与肘关节持平\vtag}
+\end{figure}
+\srcnote{00:16:15--00:16:30}
+
+\subsection{滑雪服、头盔、手套与眼镜}
+
+滑雪服分两类：比赛用的竞技式面料较薄，主要为减少风阻、提高成绩；大众滑雪服（讲者所穿这类）选择时主要考虑宽松、实用、保暖，颜色最好与雪面有明显色差。
+
+头盔的作用是摔倒时保护头部，分内外两层：外壳由硬塑等压模而成，内胆为保温织物。选择时过大或过小都不能可靠保护；戴法是打开固定卡扣戴上后再扣好。
+
+手套主要保暖，并在摔倒时保护手免于擦伤碰伤。外层含防水材料等，内层为保温织物。应尽量选防水性能好、腕部较长、可放入雪服内侧的款式，以免进雪。
+
+滑雪眼镜用于保护眼睛，防止紫外线，并有防风、防雾、防雪功能。结构包括双层镜片（含防雾镜片）和松紧带。佩戴时先把松紧带调适度，扣到头盔后面的卡子上，再戴头盔，把雪镜放到合适位置。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_suit.jpg}
+\caption{滑雪服：竞技薄面料减阻，大众服求宽松保暖与色差\vtag}
+\end{figure}
+\srcnote{00:16:45--00:17:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_helmet.jpg}
+\caption{头盔：硬壳与内衬，尺码合适后扣紧\vtag}
+\end{figure}
+\srcnote{00:17:45--00:18:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20_gloves.jpg}
+\caption{滑雪手套：防水外层、保温内层，腕部宜长\vtag}
+\end{figure}
+\srcnote{00:19:00--00:19:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_21_goggles.jpg}
+\caption{滑雪镜：双层防雾镜片，松紧带扣在头盔后方\vtag}
+\end{figure}
+\srcnote{00:20:15--00:20:30}
+
+\subsection{本章小结}
+
+鞋分旅游/竞技，口播硬度为 $38.5$ 左右与 $7.0$ 以上；杖看肘高，赛杖可弯；服要保暖或减阻并与雪面分色；盔、手套、雪镜分别解决头、手、眼的防护，并强调尺码、防水长腕和镜带与头盔的连接。
+
+\section{场地分级与标识}
+
+高山滑雪场地兴建时一般分为初级、中级、高级雪道；有的雪场还有 U 形池、娱乐场地和单板公园等。不同场地配备不同索道，高级道通常配备较高级的吊椅。滑雪者必须按自身能力选择区域。
+
+到雪场后应索取场地运营图。讲者给出标识习惯：绿色虚线为入门级雪道；圆形为初级道；红色方形为中级道；黑色菱形为高级道；黑色双菱形是专家级雪道。选择活动区域必须慎重，以免发生危险。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_22_venue.jpg}
+\caption{雪场环境：分级雪道与索道配置的现场背景\vtag}
+\end{figure}
+\srcnote{00:21:30--00:21:45}
+
+\subsection{本章小结}
+
+道级以绿虚线/圆、红方、黑菱、双黑菱区分入门到专家；索道等级往往随雪道提高。先看运营图，再按能力上道。
+
+\section{专业术语}
+
+讲者说明，后面动作课会反复用到这些词，所以先集中介绍。
+
+\begin{itemize}
+  \item \textbf{回转}：连续的转弯动作。
+  \item \textbf{重心}：身体总重力的作用点。在高山滑雪中，重心有时在体内、有时在体外，并可上下、左右、前后多维移动。
+  \item \textbf{加压}：通过重心移动，经脚施加给雪板的压力。
+  \item \textbf{重心交换}：转弯过程中重心的左右交换。
+  \item \textbf{滚落线}：好比一个球体从山上沿山坡向下直线滚动所形成的线条。
+  \item \textbf{平行板型}：两板呈平行状态。\textbf{犁式板型}（口播常说「离式」）：两板推开呈犁式，板尾宽于前部。
+  \item \textbf{雪板刃}：滑雪板两侧的钢边。
+  \item \textbf{内刃 / 外刃}：基本站立时，双板靠里边的刃为内刃，外侧的刃为外刃。
+  \item \textbf{立刃}（口播「利刃」）：滑雪板板底与雪面形成的夹角，夹角大小也称立刃角。
+  \item \textbf{反弓型}：转弯时因双板控雪和保持平衡，双膝和髋向转弯内侧倾斜，上体反向朝转弯外侧倾斜所形成的姿势。
+  \item \textbf{雪板迎角}：滑雪板与滑行方向所形成的夹角；讲者指出迎角与阻力成正比。
+  \item \textbf{外侧板 / 内侧板}：转弯时处于转弯外侧或内侧的那只板。
+  \item \textbf{山上板 / 山下板}：侧对山坡站立时，处在山上的板为山上板，下方为山下板。
+  \item \textbf{主动板 / 从动板}：转弯中起主要作用、处于主导地位的板为主动板；较少承重或不承重的为从动板。
+  \item \textbf{刻住雪面}：双板立刃、静止刻住雪面的状态。
+  \item \textbf{引伸}（口播也说「引申」）：相邻两个转弯转换的瞬间，通过膝关节伸直使身体重心上升、雪板瞬间失重，从而便于改变方向和完成重心交换。讲者强调这一动作在转弯中起关键作用。
+\end{itemize}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_23_turn.jpg}
+\caption{术语「回转」的示范语境\vtag}
+\end{figure}
+\srcnote{00:23:00--00:23:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_24_stance.jpg}
+\caption{平行板型与犁式板型对照示范\vtag}
+\end{figure}
+\srcnote{00:25:00--00:25:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_25_edges.jpg}
+\caption{雪板刃及内外刃的指认\vtag}
+\end{figure}
+\srcnote{00:26:00--00:26:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_26_edging.jpg}
+\caption{立刃、反弓等与板--雪夹角相关的示范\vtag}
+\end{figure}
+\srcnote{00:27:00--00:27:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_27_board_roles.jpg}
+\caption{山上板、山下板以及主动板、从动板的讲解\vtag}
+\end{figure}
+\srcnote{00:28:00--00:28:15}
+
+\subsection{本章小结}
+
+术语分三组：运动学（回转、重心、加压、交换、滚落线），板与刃的几何（平行/犁式、刃、立刃、迎角、反弓），以及两板角色与转换瞬间（山上山下、主动从动、刻住、引伸）。口播「离式」「利刃」「引申」分别对应课件「犁式」「立刃」「引伸」。
+
+\section{安全守则、损伤与预防}
+
+讲者称高山滑雪为「勇敢者的运动」，特点是快速多变、与自然相融，也容易因追求放纵而忽视安全，因此必须重视可能的伤害。
+
+课件「滑雪安全守则」六条（画面「滑行着」按「滑行者」理解，但原文照录）：
+\begin{enumerate}
+  \item 不可在雪道中间停留，如遇摔倒应尽快起身离开中间区域；
+  \item 必须控制速度，不可超速；
+  \item 重新进入雪道要注意观察，不要阻碍他人正常滑行；
+  \item 超越时要顾及前方滑行者，前者优先，留足空间；
+  \item 选择自己可控制的滑雪方式和雪道；
+  \item 要顾及后果，对自己行为负责。
+\end{enumerate}
+口播把第四条说成「顾及前方超越者」，同时又明确「前方滑行的人有优先滑行的权利」。以课件「前者优先」为准，把口播「前方超越者」记为用词摇摆。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_28_safety_rules.jpg}
+\caption{滑雪安全守则六条课件\vtag}
+\end{figure}
+\srcnote{00:32:00--00:32:15}
+
+常见损伤包括拉伤、扭伤、挫伤、切伤以及骨折。易伤部位：画面标注锁骨、肘关节、膝关节；口播则说「肘关节、膝关节和小腿」。两者一并保留，不把画面没有的「小腿」删掉，也不把口播未强调的「锁骨」说成口播要点。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_29_injuries.jpg}
+\caption{画面标注的易伤部位：锁骨、肘关节、膝关节\vtag}
+\end{figure}
+\srcnote{00:32:30--00:32:45}
+
+损伤原因课件列六项：准备活动不充分；对场地情况不了解；盲目登高、超速；身体状况不佳；脱落器强度调节欠佳；没有掌握安全摔倒方法。口播特别强调准备活动至关重要，并把第五项说成「强度调整指数过高或过低」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_30_causes.jpg}
+\caption{损伤产生原因六条\vtag}
+\end{figure}
+\srcnote{00:33:30--00:33:45}
+
+预防方法课件五条：充分做好准备活动；随时观察山上山下情况；坚决禁止超速、防止盲目登高；脱落器调节强度一定要适宜；发生事故不要挣扎，防止损伤加剧。口播补充：强度须由专业人士帮助调节；摔倒或受伤后不要盲目站起，先评估损伤并及时求救；若确认没有损伤，则应迅速站起，避免被他人冲撞。课件「不要挣扎」与口播「先评估再决定是否站起」应一起读：有伤时不要硬挣，无伤时尽快离开通道。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_31_prevent.jpg}
+\caption{损伤预防五条，含「发生事故不要挣扎」\vtag}
+\end{figure}
+\srcnote{00:34:15--00:34:30}
+
+\subsection{本章小结}
+
+安全先守「不在道中停留、控速、观察再进入、前者优先、选可控之坡、对自己负责」。损伤机制对着六因；预防时把准备活动、观坡、禁超速、正确调节脱落器，以及受伤后的评估与求救放在一起。
+
+\section{索道的功能、分类与乘坐}
+
+索道的功能是把滑雪者运送到山上某一高处。分类有箱式索道、吊椅式索道、拖牵式索道；拖牵式又分为腿夹式、拖臀式以及简易吊椅式。
+
+\subsection{封闭式吊椅}
+
+先按先后顺序进入上车区；双手把双杖收到一只手，回头看吊椅到来。临近时双腿微屈，准确坐入，然后放下踏板和封闭罩。运行中不得摇晃。下站前打开封闭罩、收起踏板，重心偏前、板尖朝上，注意雪杖不要绊住吊椅；触地后重心仍偏前，用手推离吊椅，迅速滑出终点区。若摔倒，迅速用后背着地并离开终点区，以免被踩踏。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_32_chairlift.jpg}
+\caption{封闭式吊椅索道的乘坐示范\vtag}
+\end{figure}
+\srcnote{00:36:00--00:36:15}
+
+\subsection{腿夹式拖牵}
+
+先在输送道上双板平行站好，单手拿双杖，回头看拖牵临近时，另一手抓住拖索向前下拉，把圆形拖柄拉到两腿之间夹住，由牵引带上山。途中两腿保持微屈，随路面起伏调整重心。一旦摔倒，迅速松开拖柄，用后背着地，远离输送道，以免后面乘坐者踩踏。下时下推松开，双脚变成外八字，滑出输送区。讲者另做「身体不稳将要摔倒」的示范：迅速脱离后头朝山上，再自行起来。拖臀式做法大体相同，只是拉杆和托乘位置有差异。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_33_tbar.jpg}
+\caption{腿夹式拖牵：夹住拖柄、保持平衡上行\vtag}
+\end{figure}
+\srcnote{00:38:45--00:39:00}
+
+\subsection{吊箱式}
+
+吊箱临近时，先把雪杖插入轿厢外边的插孔，再依次放入雪板；行进中厢门打开后进入坐好，过起点后厢门自动关闭，直至到达。下来时厢门先开，人先下，再依次取下雪杖和雪板。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_34_gondola.jpg}
+\caption{吊箱式索道：先插杖放板，再进出轿厢\vtag}
+\end{figure}
+\srcnote{00:41:15--00:41:30}
+
+\subsection{本章小结}
+
+记住三类：坐进可封闭的吊椅并管好踏板与罩子；腿夹/拖臀要夹稳、摔倒立刻松索离开输送道；吊箱则是杖和板先放进外部插孔，人再进出。终点区摔倒一律尽快离开，避免踩踏。
+
+\section{总结与延伸}
+
+\subsection{讲者线索}
+
+本章按「能穿上、能看懂场地、能听懂后面动作课的词、能安全上山」组织。装备讲解始终对着实物：选得过长过硬会失控，脱落器既要锁得住也要在该放开时放开，鞋杖服盔镜则分别服务力的传递和防护。
+
+\subsection{对照着读的差异}
+
+\begin{itemize}
+  \item 选板：课件第三条按体重给「较长较宽较硬 / 短 $7$--$15\,\mathrm{cm}$ / 短 $15\,\mathrm{cm}$ 且较窄较轻」；口播另讲轻量者「大头细腰」与偏软，以及体重大者长度可接近身高。
+  \item 止滑器：课件「止滑器（雪爬）」；口播「雪爬，也叫止血器」。
+  \item 犁式 / 立刃 / 引伸：口播「离式」「利刃」「引申」。
+  \item 易伤部位：画面有锁骨、肘、膝；口播为肘、膝和小腿。
+  \item 事故处理：课件写「不要挣扎」；口播区分有伤（评估、求救、不盲目站起）与无伤（迅速离开以免被撞）。
+\end{itemize}
+
+\subsection{接到下一章}
+
+有了板鞋杖的穿脱、道级标识和「加压、立刃、引伸、山上山下板」这些词，下一章的准备活动、辅助练习与摔倒站起才能落到具体动作上。
+
+\end{document}

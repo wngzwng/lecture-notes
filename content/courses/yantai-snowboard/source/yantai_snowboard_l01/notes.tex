@@ -1,0 +1,425 @@
+\documentclass[a4paper]{article}
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+\newcommand{\notetitle}{单板滑雪课堂（全11讲合并）}
+\newcommand{\notesubtitle}{烟台学习平台；主讲张龙（CASI认证教练员、北京市极限运动高级教练员）}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（源课程：烟台学习平台；主讲：张龙）}
+\newcommand{\videopublishdate}{2022-02-16（Bilibili 上传；原文 2022-01-21）}
+\newcommand{\videoduration}{约11分33秒（11个分P合并；元数据合计约699秒，拼接实测693.46秒）}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1iS4y1C7Qq}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{本讲说明与分P对照}
+
+本笔记对应 Bilibili 合集中的《单板滑雪课堂》全 11 讲。原片每段只有几十秒到一分半，按用户确认\textbf{全部合并为一份讲义}，不再按微片段拆 PDF。下文时间戳采用拼接后的时间轴；各原始分 P 的起止可对照上表。
+
+画面开场在雪具租还区录制，背景可见「烟台南里必捷滑雪公园」等标识；下沿身份条写明主讲为「CASI认证教练员、北京市极限运动高级教练员张龙」。本讲义按口播与演示整理，不另补课程未讲的竞技规则或进阶花式。
+
+\begin{table}[H]
+\centering
+\caption{11 个分 P 与拼接时间轴对照}
+\label{tab:parts}
+\begin{tabular}{@{}clp{3.2cm}rr@{}}
+\toprule
+分P & 原标题 & 原始链接 & 时长(s) & 拼接起点(s) \\
+\midrule
+1 & 1.装备篇 & \texttt{?p=1} & 78.3 & 0.0 \\
+2 & 2.穿板训练 & \texttt{?p=2} & 55.2 & 78.3 \\
+3 & 3.平地练习 & \texttt{?p=3} & 54.5 & 133.5 \\
+4 & 4.后刃推坡 & \texttt{?p=4} & 83.8 & 188.0 \\
+5 & 5.后刃落叶飘 & \texttt{?p=5} & 71.5 & 271.8 \\
+6 & 6.后刃直滑刹停 & \texttt{?p=6} & 57.2 & 343.3 \\
+7 & 7.后刃坐起 & \texttt{?p=7} & 53.7 & 400.5 \\
+8 & 8.前刃推坡 & \texttt{?p=8} & 90.2 & 454.2 \\
+9 & 9.前刃落叶飘 & \texttt{?p=9} & 64.8 & 544.4 \\
+10 & 10.前刃直滑刹停 & \texttt{?p=10} & 56.6 & 609.2 \\
+11 & 11.前刃跪起 & \texttt{?p=11} & 27.6 & 665.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+课程结构很清楚：先解决「能安全上板」的装备与脚位，再在平地建立刃感，然后用对称的两套坡上动作——\textbf{后刃}推坡/落叶飘/直滑刹停/坐起，以及\textbf{前刃}推坡/落叶飘/直滑刹停/跪起——完成初学者最常用的控速与恢复。
+
+\subsection{本章小结}
+
+读者应按「装备$\to$脚位穿板$\to$平地刃感$\to$后刃四步$\to$前刃四步」阅读；时间戳一律指合并时间轴，分 P 身份见上表。
+
+\section{装备篇：能滑起来的最小配置}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_equip_intro.jpg}
+\caption{开场：张龙在租还区持板介绍，下沿显示 CASI 与北京市极限运动高级教练员身份\vtag}
+\end{figure}
+\srcnote{00:00:00--00:00:15}
+
+讲者开宗明义：学单板，先要把装备选对。\textbf{第一步是雪板}。长度建议以本人下巴为基准；允许上下浮动，但「浮动的距离不宜过大」，口播提示最好不要超过鼻尖、肩膀这一带的尺度。本讲义保留「鼻尖肩膀」这一并列说法：它是口播的浮动边界提示，不是实验室量具读数。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_board_hold.jpg}
+\caption{室内租还区持板讲解长度参照；背景可见雪鞋归还柜台与鞋码货架\vtag}
+\end{figure}
+\srcnote{00:00:15--00:00:30}
+
+\textbf{第二步是固定器与雪鞋}。固定器要匹配自己的鞋码；必须穿专业滑雪鞋，因为普通鞋无法与雪板固定器可靠连接。讲者强调：雪板、固定器、雪鞋这三件具备后，才算有了「最基础的滑行条件」。
+
+除此之外还有防护与保暖配置：头盔保护头部；雪镜防风并有助于避免雪盲；面罩防止脸部冻伤；专业滑雪服要求防风、防水；手套负责手部保暖。
+
+\begin{importantbox}{三层穿衣法则（口播）}
+\begin{itemize}
+  \item 最里层：速干，负责排汗；
+  \item 中间层：保暖锁温；
+  \item 最外层：专业滑雪服，防风防水。
+\end{itemize}
+讲者把这一套称为「三层的穿衣法则」，装备齐全后再谈上雪。
+\end{importantbox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_helmet_layers.jpg}
+\caption{讲解头盔、雪镜与雪服层次时的近景；可见头盔与雪镜已佩戴到位\vtag}
+\end{figure}
+\srcnote{00:01:00--00:01:15}
+
+\subsection{本章小结}
+
+最小可滑配置=雪板（下巴基准长度）+匹配鞋码的固定器与专业雪鞋；再补头盔、雪镜、面罩、防风防水雪服与手套，并按「速干—保暖—外层」三层着装。
+
+\section{穿板训练：正反脚与单脚直滑}
+
+\Needspace{6\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_04_title_strapping.jpg}
+\caption{分P标题卡：单板滑雪课堂二（穿板训练）\vtag}
+\end{figure}
+\srcnote{00:01:18--00:01:20}
+
+上雪前先判定脚位。讲者给的方法是：脚后跟并拢，让人从后面轻推一把；\textbf{先迈出去的那只脚就是前脚}——右脚先迈则右脚在前，左脚先迈则左脚在前。确定正反脚后，先穿前脚固定器。
+
+固定器有绑带与扣件：把扣子往下压是锁紧，往上是松开；锁紧后「不要有空隙」。讲者提醒不要两脚同时着急：先把前脚穿好，再做单脚练习。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_binding_ratchet.jpg}
+\caption{固定器绑带/棘轮扣紧特写：扣到位、尽量消除空隙\vtag}
+\end{figure}
+\srcnote{00:01:58--00:02:00}
+
+单脚直滑的要点：重心压在前脚；后脚放在板尾附近的雪面，向后蹬以推动滑行。这是穿好前脚之后、双脚上板之前的过渡练习。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_onefoot_ready.jpg}
+\caption{前脚入板、后脚准备蹬雪的单脚直滑预备姿势\vtag}
+\end{figure}
+\srcnote{00:02:28--00:02:30}
+
+\subsection{本章小结}
+
+先用「后推看先迈哪只脚」判定正反脚；先穿前脚并扣紧无空隙；用单脚直滑把重心与蹬雪感觉建立起来，再进入双脚练习。
+
+\section{平地练习：前刃、后刃与板的弹性}
+
+单脚直滑之后，双脚上板，在原地感受雪板的前刃与后刃，并感受板的弹性。讲者把这组动作称为「非常好的热身运动」：它不追求速度，而是让踝、膝与刃口建立联系，为随后的推坡做准备。
+
+\begin{knowledgebox}{刃的称呼}
+本课口播统一使用「前刃 / 后刃」：前刃对应脚尖一侧刃口，后刃对应脚跟一侧刃口。后文后刃系列与前刃系列都建立在这一对刃感之上。
+\end{knowledgebox}
+
+\subsection{本章小结}
+
+平地阶段的任务是刃感与热身，不是下山；前刃、后刃与板弹性都要在双脚固定后摸清楚。
+
+\section{后刃推坡：抬头、挺肩、倾倒立刃}
+
+\Needspace{6\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_07_title_heel_push.jpg}
+\caption{分P标题卡：单板滑雪课堂四（后刃推坡）\vtag}
+\end{figure}
+\srcnote{00:03:08--00:03:10}
+
+进入坡面后，第一项是后刃推坡。讲者把要点拆成视线、肩膀、胯与膝盖，再用整体倾倒把前刃立起：
+
+\begin{itemize}
+  \item \textbf{视线}：抬头看远，不要一直盯脚下。低头既看不清速度，也容易把重心压到前刃。
+  \item \textbf{肩膀}：抬头同时挺肩，不要勾肩；勾肩与低头是同一类错误，都会把压力送到前刃。
+  \item \textbf{胯}：不要往后顶。
+  \item \textbf{膝盖}：不要弯曲过多，略直一点，让身体形成可用的支撑。
+  \item \textbf{立刃方式}：用身体略微向后的倾倒去抬脚尖一侧（立起前刃），而不是主动硬抬脚尖——主动抬会很累。
+\end{itemize}
+
+\begin{importantbox}{后刃推坡的力学直觉}
+后刃推坡=用后刃卡住向下滑动的分量。讲者强调靠「整个身体的倾倒」轻轻勾到雪面，把前刃立起来，从而形成稳定的后刃推坡，而不是靠局部脚尖硬拽。
+\end{importantbox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_heel_push.jpg}
+\caption{后刃推坡站姿示范：板大致横对山下，身体保持抬头挺肩\vtag}
+\end{figure}
+\srcnote{00:03:35--00:03:37}
+
+\subsection{本章小结}
+
+后刃推坡先管住视线与肩线，胯不后顶、膝不过屈；用整体倾倒立起前刃，让后刃承担控速。
+
+\section{后刃落叶飘：左右移重心，别用脚尖硬抠}
+
+熟练后刃推坡后，练习后刃落叶飘：像落叶一样在坡上左右转换方向。方法是把重心从中间移向目标一侧——例如要往右，就把重心移到身体右侧，肩靠过去，膝盖稍加力下压。
+
+\begin{warningbox}{后刃落叶飘的常见卡刃}
+讲者明确提醒：此时\textbf{不能用脚尖发力}，否则容易卡刃。动作应始终建立在后刃基础上：重心侧移，视线看向移动方向，肩膀与板保持一致，不要拧肩；板会朝你看向的方向移动。换向时先回到中间，再把眼睛与重心移到另一侧。
+\end{warningbox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_heel_leaf.jpg}
+\caption{后刃落叶飘：沿坡横向/斜向移动，保持后刃吃雪\vtag}
+\end{figure}
+\srcnote{00:05:05--00:05:07}
+
+\subsection{本章小结}
+
+落叶飘=后刃基础上的左右重心迁移与视线引导；肩随板、不拧转；禁止脚尖发力导致卡刃。
+
+\section{后刃直滑刹停：侧偏到直板，整身如门}
+
+落叶飘稳了之后，进入后刃直滑刹停。讲者先指出一个常见现象：飘着飘着「飘多了」变成放直板，速度掉下来——这其实就是刹停的雏形。
+
+做法：在后刃落叶飘基础上，把重心持续偏到一侧，直到放成直板；压住并转胯停住。转胯时\textbf{整个身体一起转}，把身体想象成一扇门：不要拧肩，不要踢脚，后侧整体转动。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_heel_stop.jpg}
+\caption{后刃直滑刹停相关站姿：侧偏、准备整身回转\vtag}
+\end{figure}
+\srcnote{00:06:05--00:06:07}
+
+\begin{importantbox}{「门」的比喻}
+后刃/前刃刹停都反复出现同一比喻：身体像一扇门整体转动。它要阻止的错误是「只拧肩膀」或「只踢后脚」，那些局部动作会破坏刃的连续性。
+\end{importantbox}
+
+\subsection{本章小结}
+
+直滑刹停是落叶飘侧偏的极限：偏到直板后整身转胯停住；门式整体转动，禁拧肩与踢脚。
+
+\section{后刃坐起：抓前刃撑地，站起仍吃后刃}
+
+练习后刃时若摔倒，用后刃坐起恢复。步骤：屁股往前靠；一只手抓住板的前刃中间，另一只手撑地；发力站起。
+
+\begin{warningbox}{站起时最容易犯的错}
+很多人一站就把脚尖放下，后刃吃不住雪，人会继续往山下滑、起不来。正确做法是：抬脚让后刃吃住雪、扣住；用脚跟站住；\textbf{完全站起来之后脚尖仍不放}。讲者强调：练后刃的过程中，脚尖一直不放。站起后可以直接衔接到推坡、落叶飘或直板刹停。
+\end{warningbox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_heel_situp.jpg}
+\caption{后刃坐起：坐姿抓板、撑地准备起身\vtag}
+\end{figure}
+\srcnote{00:06:58--00:07:00}
+
+\subsection{本章小结}
+
+后刃坐起靠「抓前刃+撑地」起身，但站起全程保持后刃吃雪，不放下脚尖。
+
+\section{前刃推坡：立后刃，身体一条线，千万别跪}
+
+\Needspace{6\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_12_title_toe_push.jpg}
+\caption{分P标题卡：单板滑雪课堂八（前刃推坡）\vtag}
+\end{figure}
+\srcnote{00:07:34--00:07:36}
+
+掌握后刃系列后，对称练习前刃。前刃推坡原理相同，但需要立起的是后刃，用前刃向下滑。注意肩膀、膝盖与前刃在一条直线上；不能勾肩、不能往后仰；核心收紧，用小腿向前压板，轻轻把后刃提起。
+
+\begin{warningbox}{前刃推坡不是往下跪}
+讲者反复强调：原地可以先练倾倒，但\textbf{不是往下跪}。一直跪着既容易跪倒，膝盖也特别累。正确是身体先站直，利用向前的倾倒发力；坡上示范时肩抬起、视线打开、不低头；脚后跟不要放下来。
+\end{warningbox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_toe_push.jpg}
+\caption{前刃推坡站姿：身体绷住、用倾倒而非跪膝立起后刃\vtag}
+\end{figure}
+\srcnote{00:08:08--00:08:10}
+
+\subsection{本章小结}
+
+前刃推坡用倾倒立后刃、肩膝与前刃共线；严禁用跪膝代替立刃，脚后跟保持不放。
+
+\section{前刃落叶飘：视线引导，由小到大切横坡}
+
+前刃落叶飘可参照后刃：先用视线引导；肩膀不要歪，与板头保持一致；内侧脚发力，重心压住。压到合适程度要保持住——继续压就会变成直板。可先做较小的落叶飘，再尝试横切整个山坡的较大落叶飘，以便找到前刃感觉。
+
+\begin{knowledgebox}{安全提醒（口播）}
+大切横坡时「随时看好山上的情况，不要被别人撞到」。飘多的常见原因是开肩或视线歪掉，结果放成直板。
+\end{knowledgebox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_toe_leaf.jpg}
+\caption{前刃落叶飘示范：沿坡横向移动并保持前刃\vtag}
+\end{figure}
+\srcnote{00:09:20--00:09:22}
+
+\subsection{本章小结}
+
+前刃落叶飘同样靠视线与肩线；控制侧压力避免过早直板；可从小幅度过渡到横切，并注意山上来人。
+
+\section{前刃直滑刹停：后脚蹬直，整身回转}
+
+练好前刃落叶飘后，练习前刃直滑刹停：把重心完全偏到一侧肩膀与一侧脚，放到直板；\textbf{后面那只脚一定要蹬直，不要弯膝}；后侧脚蹬直后，重心向前压在前脚；刹车时整身绷住回转，仍用「像一扇门」——不要拧肩。讲者也示范换反脚同样完成。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_toe_stop.jpg}
+\caption{前刃直滑/刹停阶段的站姿与回转准备\vtag}
+\end{figure}
+\srcnote{00:10:40--00:10:42}
+
+\subsection{本章小结}
+
+前刃刹停=侧偏至直板+后脚蹬直+门式整身回转；弯后膝与拧肩是主要干扰。
+
+\section{前刃跪起：膝撑手撑，抬头用前刃站起}
+
+\Needspace{6\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_16_title_kneel.jpg}
+\caption{分P标题卡：单板滑雪课堂十一（前刃跪起）\vtag}
+\end{figure}
+\srcnote{00:11:06--00:11:08}
+
+前刃练习中摔倒时，用前刃跪起：用膝盖支撑，手撑地；起身过程中把眼睛抬起来，不要一直盯地面——盯地面往往起不来。抬头后用前刃起身，\textbf{不要把脚后跟放下来}，直接站好。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_toe_kneel.jpg}
+\caption{前刃跪起：跪撑准备抬头起身，保持前刃吃雪\vtag}
+\end{figure}
+\srcnote{00:11:20--00:11:22}
+
+\subsection{本章小结}
+
+前刃跪起靠膝与手支撑，关键是抬头并用前刃站起，全程不放脚后跟。
+
+\section{总结与延伸}
+
+\subsection{讲者线索的收束}
+
+整门短课按「能穿上板$\to$能在平地找到刃$\to$后刃控速与恢复$\to$前刃控速与恢复」推进。后刃与前刃是镜像结构：推坡建立刃上滑行，落叶飘练习左右迁移，直滑刹停把侧偏推到直板并用整身回转刹车，坐起/跪起解决摔倒后的再站立。贯穿始终的约束是视线与肩线、整体倾倒而非局部硬抬、以及「门」式整身转动。
+
+\subsection{本讲义的结构化提炼}
+
+\begin{enumerate}
+  \item \textbf{装备}: 板长到下巴（浮动勿过大）；固定器+专业雪鞋；头盔/雪镜/面罩/三层雪服/手套。
+  \item \textbf{上板}: 后推判定前脚；先穿前脚扣紧；单脚直滑再双脚感受前/后刃。
+  \item \textbf{后刃四步}: 推坡$\to$落叶飘$\to$直滑刹停$\to$坐起（站起不放脚尖）。
+  \item \textbf{前刃四步}: 推坡（不跪）$\to$落叶飘（可由小到大）$\to$直滑刹停（后脚蹬直）$\to$跪起（抬头、不放脚跟）。
+\end{enumerate}
+
+\subsection{阅读时需保留的口播边界}
+
+\begin{itemize}
+  \item 「鼻尖肩膀」是长度浮动的口播边界，不是精确公差带。
+  \item 三层穿衣是推荐法则，未给出具体面料品牌或温度表。
+  \item 「像一扇门」是教学比喻，用来禁止拧肩/踢脚，不是生物力学公式。
+  \item 本课不讲授转弯连接、公园道具或竞赛规则；那些内容属于其他课程。
+\end{itemize}
+
+\end{document}

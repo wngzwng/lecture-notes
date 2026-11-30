@@ -1,0 +1,61 @@
+{
+  "id": "yantai-snowboard",
+  "title": "单板滑雪课堂",
+  "institution": "烟台学习平台",
+  "term": "2022",
+  "description": "烟台学习平台单板滑雪课堂，由 CASI 认证教练员、北京市极限运动高级教练员张龙讲授。根据哔哩哔哩 BV1iS4y1C7Qq 全 11 讲合并整理。",
+  "tags": [
+    "滑雪",
+    "单板",
+    "体育",
+    "Bilibili"
+  ],
+  "featured": false,
+  "source_url": "https://www.bilibili.com/video/BV1iS4y1C7Qq",
+  "items": [
+    {
+      "file": "yantai_snowboard_l01_zh.pdf",
+      "title": "单板滑雪课堂",
+      "order": 1,
+      "expected_pages": 17,
+      "duration_minutes": 12,
+      "instructor": "张龙",
+      "source_url": "https://www.bilibili.com/video/BV1iS4y1C7Qq",
+      "source_label": "哔哩哔哩",
+      "meta": "张龙 · 12min · 17页",
+      "web_source": {
+        "tex": "source/yantai_snowboard_l01/notes.tex",
+        "sha256": "e4cac481f131cd93708bf6b9f4f117a9f2d44d579c493e38bf7d1545679f5b72",
+        "pdf_sha256": "05dfd0fa7a02278f2be93ed4794485fe8c05b842ed5e8fac28588c8b14056cf6",
+        "expected": {
+          "chapters": 13,
+          "figures": 17,
+          "images": 17,
+          "callouts": 8,
+          "tables": 1,
+          "math": 13,
+          "time_tokens": 34
+        },
+        "resources": {
+          "figures/fig_01_equip_intro.jpg": "03324000ecfae82102b4eadc2d26d7212d0d379bc3d10ef69b0b0dba44120fb6",
+          "figures/fig_02_board_hold.jpg": "6d0f48112c7d6333f0eb79e1d1768ca47e0d7a1e674f0e6ff6b3eb41734b624f",
+          "figures/fig_03_helmet_layers.jpg": "9022d77a3ef22bc5c376a82c84a63497abeb9fd5e7cebfd569c94ab5c3c66d8f",
+          "figures/fig_04_title_strapping.jpg": "6c6ba913359d5804eadbb8275516a6eaa012cbc4b8cf15ff2322ef63d8949aa7",
+          "figures/fig_05_binding_ratchet.jpg": "ea0198beb280a14ba7b23e4e00c69c1b356205be4d786ec7277797904f109aa8",
+          "figures/fig_06_onefoot_ready.jpg": "7960a391538a819fd9c5ad63c83ef30483d1ebaa215a0e49697d811b300a1f4d",
+          "figures/fig_07_title_heel_push.jpg": "91e0532e334872f0b81dd59c4ddb963649586c6b4b3155bc09b6a4f082800eaa",
+          "figures/fig_08_heel_push.jpg": "4e1c0a9faeba993545bb00b3946597c4bd7d7c38bb4c4109998047e9383c2aed",
+          "figures/fig_09_heel_leaf.jpg": "d0aefeba8b288771c0052b801018609f40332b85f3c7432abf4b723bea30cbe7",
+          "figures/fig_10_heel_stop.jpg": "56c660186255f450e9fa946d2693627728ee5c4d7e5595958b6ea90d5dfdf347",
+          "figures/fig_11_heel_situp.jpg": "5552a87ade17171e8136d83f43ba9059efd1c3dda5c2314d2ce807018c16e21c",
+          "figures/fig_12_title_toe_push.jpg": "1b1c8404356fbcbbd979049d81ca751f06adc68a8f80b974e8074c31a2cfb1b6",
+          "figures/fig_13_toe_push.jpg": "c2949b16cab0d9a7033e9964f52f1387b6954cccd6120e9335ed20f2036e01b6",
+          "figures/fig_14_toe_leaf.jpg": "bb73f5ea96a5d4cc1741b70ffacd4898f453dd8a87f3ae20af0e441e3cd90693",
+          "figures/fig_15_toe_stop.jpg": "15a292ce3b6daec03e6b7a3d9081e484978ce1a633f77d0ee9c2033ab9e2ec40",
+          "figures/fig_16_title_kneel.jpg": "9b2d60bdf2602f6231a309f1d7c93a5cf0548ff7ac346455480254806f8f0e40",
+          "figures/fig_17_toe_kneel.jpg": "d36cc636401089779ffb1b6a768203b2742a66ccff693c919f9754211b7eb757"
+        }
+      }
+    }
+  ]
+}

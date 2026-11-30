@@ -1,0 +1,637 @@
+\documentclass[a4paper]{article}
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+\newcommand{\notetitle}{大回转、小回转与点杖}
+\newcommand{\notesubtitle}{哈尔滨工业大学《高山滑雪》第9章（p99--p107合并）}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（源课程：学堂在线 / 哈尔滨工业大学；本讲出镜主讲：关亚军）}
+\newcommand{\videopublishdate}{2022-02-16（Bilibili 上传；原文 2021-12-13）}
+\newcommand{\videoduration}{约93分00秒（p99--p107合并；实测5579.84秒）}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1zL4y137GZ?p=99}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{本章说明}
+
+本章合并 p99 至 p107：大回转的要领、练习与错误，小回转的要领、练习与错误，以及点杖技术的要领、练习与错误。出镜仍为关亚军。示范段落口播常被雪声打断，练习序号与错误条目以画面叠字为准；口播与课件不一致处一并保留。时间戳为拼接时间轴，分 P 对照见 \texttt{parts\_map.tsv}。
+
+\subsection{本章小结}
+
+大回转适应高速陡坡，原理与平行式转弯相同，但增加上体向弯内的倾斜以减少离心力。小回转是围绕滚落线做小半径、更频繁的转弯，适合狭窄陡峭的坡面。点杖的关键作用是引导变向：移重心之后点杖，再加压、引身；杖要尽可能垂直向下，结束后向前进方向压，不得挑起。
+
+\section{源文本记法与口播课件对照}
+
+正文写「立刃」「点杖」「刻雪」「引身」「滚落线」时，按该处是口播还是课件来引用。转写里常见「利刃」「点胀／点仗／点账／点炸」「凿血／找血／咳血」「引伸／隐身」「滚磕／滚螺线」，这些只作为源文本变体记下，不以转写改正文，也不把正文回写到叠字里。
+
+大回转的口播要领是一段连续说明，课件「要点回顾」则拆成六条，并补上「伸直外侧腿、提起内侧板」「外侧脚跟登转」等口播没有逐条念出的分解；小回转课件写「点杖引伸」，口播作「点杖引身」。点杖技术几乎没有逐条叠字，位置与用力以口播为准，其中点杖位置记为转弯内侧板脱落器前 $20$ 到 $30$ 公分。这些分歧都并存，不以口播改课件，也不以课件改口播。
+
+\section{大回转}
+
+\subsection{动作要领}
+
+口播先把大回转放在平行式转弯之后：大回转适应高速陡坡，基本原理同平行式转弯一样，但是增加了上体对转弯的倾斜功能；上体的倾斜可以大大减少离心力，从而保障在高速状态下转弯。
+
+口播给出的动作要领是一条连续过程，而不是六条编号。当前一个转弯结束、准备进行下一个转弯时，点杖、引身、放松腿、屈膝，上体正对滚落线；进入转弯后，双板立刃加压，双膝借着立刃加压的力，顺势向转弯的圆心方向转动。转弯过程中始终保持双板平行，上体呈反弓形。转写把「点杖引身、放松腿」听成「点胀引身懿松腿」，把「滚落线」听成「滚磕」，把「立刃」听成「利刃」，把「上体呈反弓形」听成「上观上体呈反弓形」，这里按口播意图写出，并保留这些转写变体。
+
+示范之后，画面给出「大回转的要点回顾」。回顾页的分解比口播更细，二者并存：
+
+\begin{importantbox}{大回转要点（课件回顾）}
+\begin{enumerate}
+\item 在前一个转弯结束前，准备下一个转弯，伸直外侧腿，内侧板轻轻提起，外侧板承重。
+\item 在上一个弯快要转完时，开始点杖，同时轻轻放松腿。
+\item 屈膝以减少雪板的立刃角，身体朝向山下。
+\item 转弯时双板内刃开始立刃，加大立刃角，双膝向圆心中心摆动。
+\item 松内侧板，外侧板继续立刃，加压，上体始终保持基本姿势。
+\item 外侧脚跟登转，完成转弯。
+\end{enumerate}
+\end{importantbox}
+
+回顾帧一度把「外侧腿」写成「外则腿」，把「完成转弯」写成「完成转专弯」，「外侧脚跟登转」里的「登」按画面保留。口播没有单独强调「伸直外侧腿、提起内侧板」和「外侧脚跟登转」，而是把进入弯前的动作收成点杖引身、放松腿、屈膝，并强调全程平行板型和上体反弓；回顾页则用立刃角的减小与加大、松内侧板、外侧板继续加压来写同一个过程。笔记两套说法都保留。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_gs_lead.jpg}
+\caption{大回转动作要领\vtag}
+\end{figure}
+\srcnote{00:00:30--00:00:45}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_gs_demo.jpg}
+\caption{大回转动作示范\vtag}
+\end{figure}
+\srcnote{00:02:00--00:02:15}
+
+\Needspace{14\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_03_gs_review.jpg}
+\caption{大回转的要点回顾\vtag}
+\end{figure}
+\srcnote{00:04:00--00:04:15}
+
+\subsection{练习方法}
+
+画面把大回转练习编成八项，序号以叠字为准。口播在第五项以后不再一一报序号，改用「我们还可以通过……」接下去；题目仍按画面记录。
+
+第一项，画面标题是「01 原地反弓型」。口播说：可以不穿雪板，在原地做倾斜练习；上体保持反弓形，膝关节向转弯的内侧。这项练习用来体验滑行状态下外侧板重点着力的技术感觉。转写把「不穿雪板」听成「不穿学板」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_gs_arch.jpg}
+\caption{练习方法（1）：原地反弓型\vtag}
+\end{figure}
+\srcnote{00:04:30--00:04:45}
+
+第二项，画面「练习方法(2)：徒手推髋」，示范页标「02 徒手推髋」。口播：可在中陡坡上做徒手推髋的转弯练习；穿上雪板，不拿雪杖，用一只手推髋关节，之后向转弯的内侧倾斜，借此体验大回转中内外刃用力、加压、承重的肌肉感觉。转写把「推髋」听成「推宽」，把「雪杖」听成「雪瓶」，把「内外刃」听成「内外韧」，把「承重」听成「沉重」，均按源变体记下。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_gs_hip.jpg}
+\caption{练习方法（2）：徒手推髋\vtag}
+\end{figure}
+\srcnote{00:05:15--00:05:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_gs_hip_demo.jpg}
+\caption{徒手推髋动作示范\vtag}
+\end{figure}
+\srcnote{00:06:30--00:06:45}
+
+第三项，画面「练习方法（3）：徒手推膝」。口播：穿雪板，在中陡坡上做徒手推膝关节的转弯练习；用一只手推出膝关节，帮助板刃加压，然后再转弯。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_gs_knee.jpg}
+\caption{练习方法（3）：徒手推膝\vtag}
+\end{figure}
+\srcnote{00:08:45--00:09:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_gs_knee_demo.jpg}
+\caption{徒手推膝动作示范\vtag}
+\end{figure}
+\srcnote{00:09:30--00:09:45}
+
+第四项，画面「练习方法(4)：两小弯接一大弯」。口播称作两个小弯接一个大弯的强化练习。转写把这一句听得很残，只留下「接一个大弯」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_gs_two_small.jpg}
+\caption{练习方法（4）：两小弯接一大弯\vtag}
+\end{figure}
+\srcnote{00:11:45--00:12:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_gs_two_small_demo.jpg}
+\caption{两小弯接一大弯动作示范\vtag}
+\end{figure}
+\srcnote{00:13:00--00:13:15}
+
+第五项，画面「05 单板内刃刻雪」。口播：选择较陡的坡段，在滑行过程中外侧板内刃刻雪（口播用「凿雪」），内侧板提起，做单板内刃的强化练习。转写把「凿雪／刻雪」听成「凿血」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_gs_inside.jpg}
+\caption{练习方法（5）：单板内刃刻雪\vtag}
+\end{figure}
+\srcnote{00:15:15--00:15:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_gs_inside_demo.jpg}
+\caption{单板内刃刻雪动作示范\vtag}
+\end{figure}
+\srcnote{00:16:00--00:16:15}
+
+第六项，画面「06 单板外刃刻雪」，个别帧把「外刃」叠成「外习」。口播：用内侧板外刃单独刻雪来做转弯练习；转弯内侧板的外刃刻雪，外侧板提起。转写把「外刃刻雪」听成「外叶找雪」「找血」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_gs_outside.jpg}
+\caption{练习方法（6）：单板外刃刻雪\vtag}
+\end{figure}
+\srcnote{00:19:45--00:20:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_gs_outside_demo.jpg}
+\caption{单板外刃刻雪动作示范\vtag}
+\end{figure}
+\srcnote{00:21:15--00:21:30}
+
+第七项，画面「07 增加难度，克服恐惧心理」。口播：可以在转弯过程中做各种小动作，例如在身后交换雪杖，用这些方法克服恐惧心理。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_gs_fear.jpg}
+\caption{练习方法（7）：增加难度，克服恐惧心理\vtag}
+\end{figure}
+\srcnote{00:23:30--00:23:45}
+
+第八项，画面「08 完整节奏大回转」。口播：用连续、有节奏的大回转练习来提高熟练程度。转写把「大回转」听成「大规转」，把「提高」听成「挑」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_gs_rhythm.jpg}
+\caption{练习方法（8）：完整节奏大回转动作示范\vtag}
+\end{figure}
+\srcnote{00:27:30--00:27:45}
+
+\subsection{错误动作}
+
+口播与画面都列出五项常见错误。
+
+第一项，画面「01 倾斜不够」。口播：练习时如果倾斜过小，离心力过大，滑行中容易滑脱。这与要领里「上体倾斜可以大大减少离心力」是同一条道理的反面。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_gs_err_tilt.jpg}
+\caption{错误动作（1）：倾斜不够\vtag}
+\end{figure}
+\srcnote{00:31:15--00:31:30}
+
+第二项，画面「错误动作(2)：上体重心不稳」，示范页标「02 上体重心不稳」。口播：上体稳定性不好，而且上体大面积没有对向滚落线，这是非常明显的错误。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_gs_err_torso.jpg}
+\caption{错误动作（2）：上体重心不稳\vtag}
+\end{figure}
+\srcnote{00:32:15--00:32:30}
+
+第三项，画面「03 双板不平行，或距离太远」。口播：双板没有保持平行状态，转弯过程中两个板出现剪式，会明显破坏转弯；另外，两个板的间距过大，也影响转弯。画面把「不平行」和「距离太远」写在同一条里，口播则分说剪式与间距过大，两者一并保留。转写把「平行状态」听成「平衡状态」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_gs_err_parallel.jpg}
+\caption{错误动作（3）：双板不平行，或距离太远\vtag}
+\end{figure}
+\srcnote{00:36:00--00:36:15}
+
+第四项，画面「04 没有做出反弓型」。口播：没有保持住反弓形，上体出现跟弯；转弯过程中一定要做出反弓形，而且上体要大面积对向滚落线。跟弯是这一条里被反复指出的错误。画面用「反弓型」，口播用「反弓形」，按源分记。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20_gs_err_arch.jpg}
+\caption{错误动作（4）：没有做出反弓型\vtag}
+\end{figure}
+\srcnote{00:38:15--00:38:30}
+
+第五项，画面「05 没有利用板刃刻雪转弯，出现滑脱现象」。口播：错误就是滑脱，没有利用板刃进行刻雪；这种现象是板刃立刃角太小。部分叠字帧把「板刃」写成「板刀」，把「刻雪」写成「刻零」「刻震」，把「滑脱」写成「滑悦」，只作为画面识别变体。转写把「刻雪」听成「咳血」，把「立刃角太小」听成「利刃角太系」。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_21_gs_err_skid.jpg}
+\caption{错误动作（5）：没有利用板刃刻雪转弯，出现滑脱现象\vtag}
+\end{figure}
+\srcnote{00:41:00--00:41:15}
+
+\subsection{本章小结}
+
+大回转在平行板型上加上体倾斜与反弓，用立刃加压和膝向圆心摆动完成较快、较大的弯。练习从原地反弓、徒手推髋和推膝，到两小弯接一大弯、单板内刃与外刃刻雪，再加身后换杖一类克服恐惧的动作，最后连成有节奏的完整大回转。改错先看倾斜够不够、上体是否对向滚落线并稳住，再看双板是否平行、有没有做出反弓，以及板刃是否真正刻雪而不是滑脱。
+
+\section{小回转}
+
+\subsection{动作要领}
+
+口播：小回转是指围绕滚落线做小半径的转弯，能有效地在狭窄陡峭的山坡上滑行；动作原理与平行式转弯一样，只是与滚落线的夹角较小，有更多、更频繁的转弯。口播还说小回转技术「是非常重要的滑雪技术」；转写在这句话前留下残缺的「所有的山or」，原文听不清，这里不臆补成完整句子。
+
+口播要领：通过快速的用力屈膝，双板内侧刃刻雪，重心放在外侧板上；点杖引身、加压，动作衔接紧密；双板始终保持平行式板型，上体始终保持正对滚落线。转写把「刻雪」听成「可穴」，把「点杖引身」听成「点胀引身」，把「紧密」听成「紧闭」，把「滚落线」听成「滚螺线」。
+
+课件「动作要领」和随后的「小回转的要点回顾」写成四条，与口播互为补充，不互相改写：
+
+\begin{importantbox}{小回转要点（课件）}
+\begin{enumerate}
+\item 快速用力屈膝，两板刃刻雪，重心放在外侧板上。
+\item 点杖引伸，雪板收平，提起内侧板，外侧板承重。
+\item 脚跟用力转外侧板，内侧板平行靠向外侧板。
+\item 上体保持朝向山下，连续完成动作。
+\end{enumerate}
+\end{importantbox}
+
+课件写「点杖引伸」「雪板收平，提起内侧板」，口播写「点杖引身、加压」且强调上体正对滚落线；课件第三条「脚跟用力转外侧板，内侧板平行靠向外侧板」在口播要领里没有逐字出现。要领叠字有一帧把第 2 条写成「2点杖引伸」，缺右括号。这些都按源保留。
+
+\Needspace{14\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_22_sl_lead.jpg}
+\caption{小回转动作要领\vtag}
+\end{figure}
+\srcnote{00:44:15--00:44:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_23_sl_demo.jpg}
+\caption{小回转动作示范\vtag}
+\end{figure}
+\srcnote{00:45:00--00:45:15}
+
+\Needspace{14\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_24_sl_review.jpg}
+\caption{小回转的要点回顾\vtag}
+\end{figure}
+\srcnote{00:46:30--00:46:45}
+
+\subsection{练习方法}
+
+画面编成九项。口播同样在后面几项改用「下面这个练习方法」「在刚才的练习基础上」来衔接，序号以叠字为准。
+
+第一项，画面「01 原地不穿板跳转练习」。口播：可以不穿雪板，在原地做跳转练习；双手支撑雪杖，跳转，用来体会重心的快速交换。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_25_sl_jump.jpg}
+\caption{练习方法（1）：原地不穿板跳转练习\vtag}
+\end{figure}
+\srcnote{00:47:00--00:47:15}
+
+第二项，画面「练习方法(2)：穿板原地跳转」，示范页标「02 穿板原地跳转」。口播：穿上雪板，在原地进行跳转；双手支撑雪杖，双板保持平行，跳转过程中始终要保持平行。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_26_sl_jump_skis.jpg}
+\caption{练习方法（2）：穿板原地跳转\vtag}
+\end{figure}
+\srcnote{00:47:30--00:47:45}
+
+第三项，画面「练习方法（3）：穿板分并板」，示范页标「03 穿板分并板练习」。口播：可在原地做分并板练习；做的过程中板始终要保持平行状态，而且要尽可能体会出上体的反弓状。转写把「反弓状」听成「反攻状」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_27_sl_open_close.jpg}
+\caption{练习方法（3）：穿板分并板练习\vtag}
+\end{figure}
+\srcnote{00:48:15--00:48:30}
+
+第四项，画面「04 穿板陡坡点杖转弯单个动作」。口播：选择在最陡的坡段上做小回转的单个动作练习，例如点杖、转弯，做分解动作。部分叠字帧把「陡坡」写成「陡披」「陡被」，把「点杖」写成「点权」，只作为画面识别变体。口播说「下面做一下完整的动作示范」，与画面「单个动作」的标题并存，不把示范说成已经改成完整连续小回转。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_28_sl_steep.jpg}
+\caption{练习方法（4）：穿板陡坡点杖转弯单个动作\vtag}
+\end{figure}
+\srcnote{00:48:45--00:49:00}
+
+第五项，画面「05 徒手穿板大弯接小弯」。口播：仍然选择较陡的坡段，做徒手的大弯接小弯练习。口播解释：大弯指大回转，一个大回转再接连续几个小弯的小回转，用来强化小回转的熟练程度。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_29_sl_big_small.jpg}
+\caption{练习方法（5）：徒手穿板大弯接小弯\vtag}
+\end{figure}
+\srcnote{00:53:00--00:53:15}
+
+第六项，画面「06 徒手穿板小弯接大弯」。口播：在刚才的练习基础上反过来，先做小回转，再接一个大回转，通过不断练习体会小回转过程中的肌肉感觉。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_30_sl_small_big.jpg}
+\caption{练习方法（6）：徒手穿板小弯接大弯\vtag}
+\end{figure}
+\srcnote{00:56:30--00:56:45}
+
+第七项，画面「07 徒手慢速小回转完整动作」。口播：可以通过慢速、不持雪杖的徒手小回转练习，体会小回转过程中下肢转弯用力的肌肉感觉。转写把「不打雪杖」听成「不打雪仗」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_31_sl_slow.jpg}
+\caption{练习方法（7）：徒手慢速小回转完整动作\vtag}
+\end{figure}
+\srcnote{00:58:30--00:58:45}
+
+第八项，画面「08 持杖慢速小回转完整动作」。口播：在刚才练习的基础上，仍然采用较慢的速度，手持双杖进行小回转练习。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_32_sl_poles.jpg}
+\caption{练习方法（8）：持杖慢速小回转完整动作\vtag}
+\end{figure}
+\srcnote{01:01:15--01:01:30}
+
+第九项，画面「09 快速小回转完整动作」。口播收在「最后我们可以通过完整的、快速的」做完整动作。这是小回转练习的收束项。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_33_sl_fast.jpg}
+\caption{练习方法（9）：快速小回转完整动作\vtag}
+\end{figure}
+\srcnote{01:03:45--01:04:00}
+
+\subsection{错误动作}
+
+画面先把第一项总写为「01 点杖过早或过晚」，随后又分别标出「01 点杖过早」和「02 点杖过晚」；下一项「重心转换不明显」的叠字编号也是「02」。口播只把「过早或过晚」算作第一条，把重心转换不够明显算作第二条。笔记按口播的四条来叙述，同时注明画面在「过早／过晚」上的分编号，以及「重心转换」与「点杖过晚」都曾标成「02」。
+
+第一项。口播：点杖时机过早或过晚，都会影响转弯质量，都是错误的；并分别示范过早与过晚。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_34_sl_err_early.jpg}
+\caption{错误动作（1）：点杖过早或过晚（画面先作总题，本帧示范点杖过早）\vtag}
+\end{figure}
+\srcnote{01:05:30--01:05:45}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_35_sl_err_late.jpg}
+\caption{错误动作（1）的后半：点杖过晚（画面编号作 02）\vtag}
+\end{figure}
+\srcnote{01:08:30--01:08:45}
+
+第二项，画面「02 重心转换不明显」。口播：重心转换不够明显，重心始终在双板的中间；正常情况下应该稍稍向转弯的内侧倾斜。转换动作不明显会影响转弯质量，也是错误的。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_36_sl_err_cm.jpg}
+\caption{错误动作（2）：重心转换不明显\vtag}
+\end{figure}
+\srcnote{01:10:45--01:11:00}
+
+第三项，画面「03 双板不平行」。口播：转弯过程中双板不平行是非常致命的，会直接影响转弯质量；转弯过程中应该始终保持双板呈平行状态，不平行则转弯的弧线就会受到影响。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_37_sl_err_parallel.jpg}
+\caption{错误动作（3）：双板不平行\vtag}
+\end{figure}
+\srcnote{01:13:00--01:13:15}
+
+第四项，画面「04 上体姿势不平稳，没有朝向滚落线」。个别叠字帧把「滚落线」写成「衰落线」。口播：上体不平稳、没有朝向滚落线，也会影响转弯质量。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_38_sl_err_torso.jpg}
+\caption{错误动作（4）：上体姿势不平稳，没有朝向滚落线\vtag}
+\end{figure}
+\srcnote{01:16:15--01:16:30}
+
+\subsection{本章小结}
+
+小回转围绕滚落线做小半径、更频繁的转弯。要领上，口播强调快速屈膝、内侧刃刻雪、重心在外侧板，以及点杖引身与加压衔接紧密、全程平行板型、上体正对滚落线；课件则补上「点杖引伸、雪板收平、提起内侧板」和「脚跟转外侧板、内侧板平行靠拢」。练习从原地跳转和分并板，到陡坡上的点杖分解，再到大弯与小弯互接，最后由徒手慢速、持杖慢速过渡到快速完整动作。改错先看点杖早晚和重心是否向弯内转换，再看双板是否平行、上体是否朝向滚落线。
+
+\section{点杖技术}
+
+\subsection{动作要领}
+
+口播先复习滑雪杖的作用：支撑滑行、引导变向以及保持平衡；最关键的作用其实在点杖，也就是引导变向。转写把后一句里的「引导变向」有时听成「引导变相」，后文错误动作里再次出现，按源变体记下。
+
+这一段几乎只有「点杖技术动作要领」的标题叠字，具体条目以口播为准。点杖时，首先在滑行状态保持动态的滑行基本姿势；双臂呈 O 型（转写作「项臂呈 O 型」）。点杖的时机，是在即将转弯的瞬间、移动重心之后；顺序是移重心、点杖、加压、引身。转写把「引身」听成「隐身」，把若干「点杖」听成「点胀」「点仗」。
+
+点杖的位置：在转弯的内侧板脱落器前，$20$ 到 $30$ 公分这个位置。口播补充，点杖位置也可以根据姿势的高低和坡度大小进行动态调整。
+
+点杖的用力：雪杖尽可能垂直向下用力，类似拿锤子钉钉的感觉。点杖前，手腕要向前摆动一个角度，找准点杖的位置后再点。点杖结束之后，手臂要向前进方向压，雪杖不得挑起。转写把「雪杖」有时听成「血杖」。口播收束：点杖需要一个协调、连续的动作。这就是点杖的动作要领。随后做示范。
+
+\begin{importantbox}{点杖要领（据口播整理）}
+保持动态的滑行基本姿势，双臂呈 O 型。顺序：移重心 $\rightarrow$ 点杖 $\rightarrow$ 加压 $\rightarrow$ 引身。位置在转弯内侧板脱落器前 $20$ 到 $30$ 公分，可随姿势高低和坡度调整。雪杖尽可能垂直向下，类似钉钉；点杖前手腕向前摆一个角度，结束后手臂向前进方向压，雪杖不得挑起。动作要协调、连续。
+\end{importantbox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_39_pole_lead.jpg}
+\caption{点杖技术动作要领（本段以口播条目为主，画面多为标题）\vtag}
+\end{figure}
+\srcnote{01:20:30--01:20:45}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_40_pole_demo.jpg}
+\caption{点杖技术动作示范\vtag}
+\end{figure}
+\srcnote{01:22:15--01:22:30}
+
+\subsection{练习方法}
+
+画面列出三项。
+
+第一项，画面「01 不穿板S型慢跑，做点杖模仿练习」。口播：可以不穿雪板，在平地上做 S 型的转弯；转弯过程中熟悉点杖的时机、点杖的位置，以及向前压杖的动作。随后在跑动中示范。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_41_pole_s.jpg}
+\caption{练习方法（1）：不穿板 S 型慢跑，做点杖模仿练习\vtag}
+\end{figure}
+\srcnote{01:24:15--01:24:30}
+
+第二项，画面「02 慢速转弯点杖，体会点杖时机」。口播：选择中等坡段，弯度也取中等，重点体会转弯过程中点杖的时机；这个时机在整个点杖过程中最为关键，练习时一定要加以体会。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_42_pole_timing.jpg}
+\caption{练习方法（2）：慢速转弯点杖，体会点杖时机\vtag}
+\end{figure}
+\srcnote{01:25:15--01:25:30}
+
+第三项，画面「03 陡坡点杖分解动作」。口播则说：可以通过慢速转小弯来体会整个点杖动作的分解，把整个动作放慢，体会点杖的时机和动作的全过程。画面强调「陡坡」与「分解动作」，口播强调「慢速转小弯」并把全过程放慢，两者并存，不把其中一方改写成另一方。部分叠字帧把「点杖」写成「点权」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_43_pole_steep.jpg}
+\caption{练习方法（3）：陡坡点杖分解动作（口播同时强调慢速转小弯、放慢体会全过程）\vtag}
+\end{figure}
+\srcnote{01:26:45--01:27:00}
+
+\subsection{错误动作}
+
+口播与画面都列出三项。
+
+第一项，画面「01 动作幅度过大，破坏上体平衡」。口播：点杖的动作幅度过大、过分夸张，会导致平衡被破坏，影响转弯效率。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_44_pole_err_amp.jpg}
+\caption{错误动作（1）：动作幅度过大，破坏上体平衡\vtag}
+\end{figure}
+\srcnote{01:29:15--01:29:30}
+
+第二项，画面「02 雪杖后移上调」。口播：点杖之后雪杖后翘、向后挑起，造成腕部紧张，这也是错误动作；示范时再次说，点完杖之后过分后挑手腕，造成过度紧张。画面用「后移上调」，口播用「后翘／向后挑起／后挑手腕」，二者并存，不把「上调」径改成「上挑」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_45_pole_err_rear.jpg}
+\caption{错误动作（2）：雪杖后移上调（口播作后翘、向后挑起）\vtag}
+\end{figure}
+\srcnote{01:30:00--01:30:15}
+
+第三项，画面「03 点杖时机过早或过晚」，随后分别示范过早与过晚。口播：在点杖的时机方面，过早或过晚都会影响转弯效率，都没有起到应有的引导变向作用。转写在这里再次把「引导变向」听成「引导变相」。口播先做过大早的动作，再做过大晚的动作，并重复：过早或过晚都是不对的。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_46_pole_err_timing.jpg}
+\caption{错误动作（3）：点杖时机过早或过晚\vtag}
+\end{figure}
+\srcnote{01:31:15--01:31:30}
+
+\subsection{本章小结}
+
+点杖的关键是引导变向。顺序按口播记为移重心、点杖、加压、引身；位置在转弯内侧板脱落器前 $20$ 到 $30$ 公分，可随姿势和坡度调整；用力要垂直向下，结束后向前压杖，不得挑起。练习从不穿板的 S 型慢跑模仿，到中等坡上体会时机，再到画面所称的陡坡分解（口播同时要求把小弯放慢、体会全过程）。改错看动作是否过大而破坏平衡，看点完杖后雪杖是否后移上调或后挑，并再次核对点杖是早了还是晚了。
+
+\section{总结与延伸}
+
+本章把上一章的平行式转弯推进到赛场常见的大回转与小回转，并单独收回点杖技术。大回转靠上体倾斜减少离心力，在高速陡坡上保持平行板型和反弓；小回转把与滚落线的夹角收小，用更频繁的转弯应对狭窄陡坡；点杖则按「移重心之后再点杖」的时机，在脱落器前 $20$ 到 $30$ 公分处垂直向下，结束后向前压杖。
+
+口播与课件需要并存的主要有：大回转口播连续要领与回顾页六条分解；小回转「点杖引身」与「点杖引伸」，以及课件补出的收板、提内侧板和脚跟转外侧板；点杖练习第三条画面写「陡坡分解」、口播写「慢速转小弯」；点杖错误第二条画面写「雪杖后移上调」、口播写「后翘、向后挑起」。「利刃」「点胀／点仗／点账」「凿血／找血」「引伸／隐身」「外则腿」「转专弯」「衰落线」「引导变相」只作为源文本变体，正文仍用立刃、点杖、刻雪、引身、外侧腿、滚落线、引导变向。
+
+下一章将介绍竞赛规则。
+
+\end{document}

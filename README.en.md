@@ -7,7 +7,7 @@ A personal Chinese lecture-notes reading site generated with [lecture-to-notes](
 
 [**Read online →**](https://wngzwng.github.io/lecture-notes/) · [中文](README.md)
 
-This catalog contains personal notes, GAMES001 Mathematics in Computer Graphics, MIT Missing Semester 2026, KK's snowboard skill system, Northeastern University's Ice Skating Course, and Jimei University's Badminton Course (currently 6 courses and collections, 71 lectures, and 1,636 lecture pages).
+This catalog contains personal notes, GAMES001 Mathematics in Computer Graphics, MIT Missing Semester 2026, KK's snowboard skill system, Northeastern University's Ice Skating Course, Jimei University's Badminton Course, Harbin Institute of Technology's Alpine Skiing Course, and Yantai Learning Platform's Snowboard Classroom (currently 8 courses and collections, 82 lectures, and 1,883 lecture pages).
 
 - Course: 个人笔记
 - Course: GAMES001 图形学中的数学 (16 lectures, [Bilibili BV1MF4m1V7e3](https://www.bilibili.com/video/BV1MF4m1V7e3/))
@@ -15,6 +15,8 @@ This catalog contains personal notes, GAMES001 Mathematics in Computer Graphics,
 - Course: KK的单板技能体系 (1 lecture, [Bilibili BV1sXyEzREEf](https://www.bilibili.com/video/BV1sXyEzREEf/))
 - Course: 东北大学《滑冰教程》 (10 lectures, [Bilibili BV1yf4y1k7d4](https://www.bilibili.com/video/BV1yf4y1k7d4/))
 - Course: 集美大学《羽毛球精品课》 (33 lectures, [Bilibili BV1NHaH6nE1i](https://www.bilibili.com/video/BV1NHaH6nE1i/))
+- Course: 哈尔滨工业大学《高山滑雪》 (10 lectures, [Bilibili BV1zL4y137GZ](https://www.bilibili.com/video/BV1zL4y137GZ/))
+- Course: 单板滑雪课堂 (1 lecture, [Bilibili BV1iS4y1C7Qq](https://www.bilibili.com/video/BV1iS4y1C7Qq/))
 - Lecture: [The Rubik's cube is secretly linear algebra](https://wngzwng.github.io/lecture-notes/reader.html?id=my-notes-the-rubik-s-cube-is-secretly-linear-algebra-167bbe2c) ([YouTube source](https://www.youtube.com/watch?v=kRrK4VJBf2s))
 
 ## Local preview

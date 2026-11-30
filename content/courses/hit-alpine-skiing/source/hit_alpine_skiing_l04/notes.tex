@@ -1,0 +1,447 @@
+\documentclass[a4paper]{article}
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+\newcommand{\notetitle}{基本姿势与直滑降}
+\newcommand{\notesubtitle}{哈尔滨工业大学《高山滑雪》第4章（p54--p60合并）}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（源课程：学堂在线 / 哈尔滨工业大学；本讲出镜主讲：关亚军）}
+\newcommand{\videopublishdate}{2022-02-16（Bilibili 上传；原文 2021-12-13）}
+\newcommand{\videoduration}{约34分42秒（p54--p60合并；实测2082.20秒）}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1zL4y137GZ?p=54}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{本章说明}
+
+本章合并 p54 至 p60：基本姿势及易犯错误，双板平行直滑降的要领、练习与错误，以及犁式直滑降的要领、练习与错误。出镜仍为关亚军。示范段落口播常被雪声打断，节次名称、练习序号与错误条目以画面叠字为准；口播与课件不一致处一并保留。时间戳为拼接时间轴，分 P 对照见 \texttt{parts\_map.tsv}。
+
+课程把「犁式」写作犁式，口播则交替出现「梨式」「离式」；部分回顾帧还把「犁」写成「型」（如「型式直滑降」「板型呈型状」）。笔记正文统一用「犁式」，并记下这些用字，不把它们当成另一种板型。立刃在口播中常被听成「利刃」，后坐有时写成「后座」，同样并存。
+
+\subsection{本章小结}
+
+先把平地基本姿势站稳，再沿滚落线做双板平行直滑降，最后加上犁式板型来控制速度。高、中、低三种姿势，以及小、中、大三种犁式和不同立刃，都是同一套身体位置上的调节，而不是另起一套动作。
+
+\section{基本姿势及易犯错误}
+
+讲者开场即演示高山滑雪的基本姿势。口播要点是：两板与肩同宽；重心踩到雪板的中间，并放在两板之间；膝关节稍稍前顶；双手握杖，手臂呈 O 形；上体稍前倾，肩部放松；提臀松腰；雪杖不可拖地；眼睛向前看 $10$ 到 $20$ 米的距离。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_stance.jpg}
+\caption{高山滑雪基本姿势示范\vtag}
+\end{figure}
+\srcnote{00:00:45--00:01:00}
+
+讲者强调：「保证基本姿势的正确，对我们学习滑雪尤为重要。」随后演示错误动作。口播列举为：上体过分前倾、撅臀、眼看脚下、重心后坐，以及雪杖拖雪。画面条目写得更整齐：
+
+\begin{enumerate}
+  \item 上体前屈，臀部后凸下坐；
+  \item 小腿僵直，眼看脚下；
+  \item 雪杖托雪面；
+  \item 重心后坐。
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_stance_errors.jpg}
+\caption{基本姿势易犯错误动作（画面四条）\vtag}
+\end{figure}
+\srcnote{00:01:30--00:01:45}
+
+「基本姿势及易犯错误动作的要点回顾」把正确姿势写成五条，其中第 2、第 4 条序号在画面上不够清晰，正文按下述顺序抄录：
+
+\begin{importantbox}{基本姿势要点（课件回顾）}
+\begin{enumerate}
+  \item 呈平地穿雪板站立姿势，身体放松，双板平行放平，受力均匀，两板距离同跨宽；
+  \item 重心在脚心处踩实；
+  \item 重心不落后，双膝前顶弹性调整姿式（课件用「姿式」）；
+  \item 臀部适度上提收腹，上体微前；
+  \item 提起双杖，肩放松，肘外展，杖尖不托地，目视前方 $10$--$20$ 米雪面。
+\end{enumerate}
+\end{importantbox}
+
+口播与课件有几处并存，不宜互相改写：两板距离口播作「与肩同宽」，课件作「同跨宽」；重心口播既说踩到「雪板的中间」，又说放在「两板之间」，课件则写「脚心处踩实」；手臂口播强调呈 O 形，课件写肘外展、杖尖不托地。这些都指向同一姿势，只是测量与用词不同。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_stance_review.jpg}
+\caption{基本姿势及易犯错误动作的要点回顾\vtag}
+\end{figure}
+\srcnote{00:02:00--00:02:15}
+
+\subsection{本章小结}
+
+基本姿势是后面所有滑降的底盘：板放平、膝前顶、重心不落后、杖不托地、眼睛看前方 $10$--$20$ 米。先避免前屈撅臀、小腿僵直、杖托雪面和重心后坐，再进入直滑降。
+
+\section{双板平行直滑降}
+
+\subsection{动作要领}
+
+双板平行直滑降，课件与口播都简称「直滑降」：双板呈平行状态，板底与雪面吻合，与滚落线方向相同，自上而下滑行。口播说「沿滚落线下滑」，与课件一致。滑行中应「保持动态的调整姿势」。
+
+技术特点：用腿部的屈伸调节并保证正确滑行姿势。姿势分高（初级）、中（课件作「中级行列」）、低（运动员）。口播补充：运动员用低的姿势；相对较高的姿势可以稍微放松一些。也就是说，初学者先用高姿势站稳，再向中、低过渡，而不是一开始就蹲得很低。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_dynamic.jpg}
+\caption{直滑降示范：保持动态的调整姿势\vtag}
+\end{figure}
+\srcnote{00:03:30--00:03:45}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_parallel_review.jpg}
+\caption{双板平行直滑降的要点回顾\vtag}
+\end{figure}
+\srcnote{00:04:00--00:04:15}
+
+\subsection{练习方法}
+
+口播把第一项说成：在坡度比较缓的场地上，做高、中、低姿势的滑行。画面分条更细。
+
+练习方法（1）：在坡度小的场地上进行姿势变换滑行。先演示高姿势的两板平行直滑降，再标出「中姿势滑行」，然后是「（低）姿势变换滑行」。三种姿势用的是同一条缓坡、同一条滚落线，变化只在身体高低和腿的屈伸幅度。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_high.jpg}
+\caption{练习方法（1）：缓坡上的高姿势变换滑行\vtag}
+\end{figure}
+\srcnote{00:04:45--00:05:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_mid.jpg}
+\caption{中姿势滑行\vtag}
+\end{figure}
+\srcnote{00:05:30--00:05:45}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_low.jpg}
+\caption{练习方法（1）：缓坡上的低姿势变换滑行\vtag}
+\end{figure}
+\srcnote{00:06:15--00:06:30}
+
+第二种练习，口播近「改变踝关节屈伸，在滑行过程中进行」。$15$ 秒网格没有抽到对应叠字，补抽到的画面写的是：「膝踝部的伸屈进行重心上下起伏练习」。也就是在保持平行直滑降的同时，用膝、踝的伸屈让重心有控制地上下起伏，把「动态调整」做具体。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_ankle.jpg}
+\caption{练习方法（2）：膝踝伸屈、重心上下起伏\vtag}
+\end{figure}
+\srcnote{00:07:15--00:07:20}
+
+练习方法（3）：两板轮换承重滑行。口播说明是在滑行过程中双板分别承重：「一只脚，另外一只脚」。目的是体会左右脚都能把重心接住，避免一直压在某一只板上。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_weight.jpg}
+\caption{练习方法（3）：两板轮换承重滑行\vtag}
+\end{figure}
+\srcnote{00:08:00--00:08:15}
+
+随后一项是「将双板的内侧刃立起来」再滑下去，画面作「双板同时立起内刃的滑行」。讲者提醒演示时仍要「保证基本姿势」。这是在平行直滑降里提前感受立刃，还不是转弯。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_inside_edge.jpg}
+\caption{双板同时立起内刃的滑行\vtag}
+\end{figure}
+\srcnote{00:09:00--00:09:15}
+
+最后一项，口播是在不同坡度上做平行直滑降；画面作「不同坡度综合滑降练习」（个别帧 OCR 把「坡」读成「壁」，按画面用词记为坡度）。缓坡上站稳之后，再到稍陡的坡上重复同一套姿势，检查高、中、低是否仍然稳得住。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_slopes.jpg}
+\caption{不同坡度综合滑降练习\vtag}
+\end{figure}
+\srcnote{00:10:00--00:10:15}
+
+\subsection{错误动作}
+
+讲者说，练习平行直滑降时难免出现错误，要在练习中逐步克服，并逐条演示。
+
+\begin{enumerate}
+  \item 腿部僵直、上体过分弯曲。口播还说「上体太低」。画面作「腿部僵直、弯腰」。
+  \item 重心后坐，上体前倾角度不够。这与基本姿势里的「重心后坐」是同一类毛病，只是现在出现在滑行中。
+  \item 双板不平行。口播补充：有时一只板已经接近犁式。画面只标「双板不平行」。
+  \item 目视脚下，体态不对称。口播还提到重心过低、眼睛看自己的雪板。
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_stiff.jpg}
+\caption{错误动作（1）：腿部僵直、弯腰\vtag}
+\end{figure}
+\srcnote{00:11:00--00:11:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_backseat.jpg}
+\caption{错误动作（2）：重心后坐，上体前倾角度不够\vtag}
+\end{figure}
+\srcnote{00:11:45--00:12:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_unparallel.jpg}
+\caption{错误动作（3）：双板不平行\vtag}
+\end{figure}
+\srcnote{00:13:00--00:13:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_lookdown.jpg}
+\caption{错误动作（4）：目视脚下，体态不对称\vtag}
+\end{figure}
+\srcnote{00:13:30--00:13:45}
+
+\subsection{本章小结}
+
+平行直滑降就是两板平行、板底贴雪、沿滚落线下来，并用腿的屈伸做动态调整。练习顺序是：缓坡上换高、中、低姿势，再加膝踝伸屈起伏、轮换承重、同时立内刃，最后到不同坡度去综合。改错时优先看腿是否僵、重心是否后坐、两板是否平行、眼睛是否还在看脚下。
+
+\section{犁式直滑降}
+
+\subsection{动作要领}
+
+口播介绍「梨式直滑降」，并说这是初学者最先接触、也最基本的一项技术：用双板采用犁式板型沿滚落线滑降。要领是在保持基本姿势的基础上，双板板尾向外辗转，重心放在两腿之间，两板的板尖控制在 $10$ 到 $15$ 厘米，双腿微屈。
+
+推板尾时，一定要双板同时推开并同时立刃（口播作「利刃」），立刃力度要均等，否则就会形成转弯。保持这个姿势后，外观上板尖与板尾几乎成等腰三角形，两腿与地面也几乎成等腰三角形。左右两侧用力必须均等，保持对称。
+
+课件「要点回顾」写得更完整，应整段保留：
+
+\begin{importantbox}{犁式直滑降要点（课件回顾）}
+保持基本滑行姿势不变，以双板尖为假想圆心，双板为半径，双脚拇指根部球状处为力点，双脚跟同时向外转，将双板后部同时推开并立内刃，板型呈犁状（部分回顾帧作「型状」），板尖相距 $10$--$15$ 厘米，双板与其后端的连线几乎成等腰三角形，双膝稍屈并略内扣，双腿与雪面几乎成等腰三角形，双脚内侧均等用力，重心位于两板中间，外形、立刃、外辗转大小，用力均应对称。
+\end{importantbox}
+
+这里多出来的信息是力点在「双脚拇指根部球状处」，以及「略内扣」。它们与口播的「同时推开、同时立刃、力度均等」是同一件事的更细写法。课件把双板尖说成「假想圆心」、双板说成「半径」，是为了说明向外转板尾时，板尖间距应大体保持在 $10$--$15$ 厘米，而不是一只板先打开。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_wedge_demo.jpg}
+\caption{犁式直滑降示范（画面亦作「型式直滑降」）\vtag}
+\end{figure}
+\srcnote{00:16:30--00:16:45}
+
+\Needspace{12\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_wedge_review.jpg}
+\caption{犁式直滑降的要点回顾\vtag}
+\end{figure}
+\srcnote{00:18:15--00:18:30}
+
+\subsection{练习方法}
+
+练习方法（1）：先在中坡（口播也说「或较高的坡段」）做犁式直滑降。开始还没有速度时，可以用平行式直滑降过渡，再进入犁式。讲者反复强调：做练习时最重要的一点，是双板要同时动作。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_mid_slope.jpg}
+\caption{练习方法（1）：中坡犁式直滑降练习\vtag}
+\end{figure}
+\srcnote{00:18:45--00:19:00}
+
+练习方法（2）：与双板平行直滑降结合。画面慢镜头标出顺序：开始时用平行式，再进入犁式，然后再回到平行式。这是把两种直滑降接在同一条滚落线上，练习从平行到犁式的板尾推开，以及再收回平行。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20_combo.jpg}
+\caption{练习方法（2）：平行式与犁式结合（平行—犁式—平行）\vtag}
+\end{figure}
+\srcnote{00:21:00--00:21:15}
+
+练习方法（3）：大、中、小犁式板型结合练习。口播说可以根据滑行速度来选：希望速度快一点，就采用小犁式；需要慢一点，就采用大犁式。示范时画面同步标出「小犁式　速度较快」「中犁式」「大犁式」。板尾推开越小，阻力越小、速度越快；推开越大，制动越明显。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_21_sizes.jpg}
+\caption{练习方法（3）：大、中、小犁式板型结合练习\vtag}
+\end{figure}
+\srcnote{00:22:45--00:23:00}
+
+练习方法（4）：在改变犁式大小的基础上，再改变立刃大小，做小立刃、中立刃、大立刃的反复练习。口播特别指出：大立刃的时候，双腿甚至可以完全伸直，使立刃达到最大。这与前面「膝关节稍屈」的基本描述并不互相取消，而是课件允许的一种加大立刃的练法，须按讲者示范来理解，不宜自行改成「任何时候都不可伸直」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_22_edge_change.jpg}
+\caption{练习方法（4）：改变立刃大小（画面标出中立刃、大立刃）\vtag}
+\end{figure}
+\srcnote{00:24:15--00:24:30}
+
+\subsection{错误动作}
+
+讲者说，犁式滑降中会不自觉地出现错误，必须在练习中改正，并逐条示范。
+
+\begin{enumerate}
+  \item 过度弯腰：上体弯腰的幅度过大。口播演示时说「上体太过分弯腰了」。
+  \item 不顶膝。正常情况下要求膝关节用力前顶，压住前面雪鞋的斜舌；不顶膝时身体会稍稍偏后。
+  \item 大扣膝，即扣膝角度过大。讲者解释两个后果：人容易疲劳；速度太慢，不利于初学者掌握。画面叠字有「角度太大」。
+  \item 重心后坐。这在初学者中比较普遍：由于恐惧，重心自然向后坐，是应该改正的毛病。
+  \item 立不住板刃。可控状态较差，表现为板刃与雪面的夹角比较小，滑脱现象较严重。
+  \item 控制不住犁式板型。要领要求始终保持犁式板型才能有效控制速度；错误则是行进中板型始终在变化。
+  \item 双板太近或相交。这种情况下可控状态也比较差。讲者对照正常要求：板尖应保持 $10$ 到 $15$ 厘米，太近或者交到一起都是错的。画面另有「两板太近」。
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_23_bend.jpg}
+\caption{错误动作（1）：过度弯腰\vtag}
+\end{figure}
+\srcnote{00:25:00--00:25:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_24_no_knee.jpg}
+\caption{错误动作（2）：不顶膝\vtag}
+\end{figure}
+\srcnote{00:26:00--00:26:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_25_over_knee.jpg}
+\caption{错误动作（3）：大扣膝，角度太大\vtag}
+\end{figure}
+\srcnote{00:27:15--00:27:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_26_wedge_back.jpg}
+\caption{错误动作（4）：后坐\vtag}
+\end{figure}
+\srcnote{00:29:00--00:29:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_27_no_edge.jpg}
+\caption{错误动作（5）：立不住板刃\vtag}
+\end{figure}
+\srcnote{00:30:45--00:31:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_28_shape.jpg}
+\caption{错误动作（6）：控制不住犁式板型\vtag}
+\end{figure}
+\srcnote{00:31:45--00:32:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_29_too_close.jpg}
+\caption{错误动作（7）：双板太近或相交\vtag}
+\end{figure}
+\srcnote{00:33:00--00:33:15}
+
+\subsection{本章小结}
+
+犁式直滑降是在基本姿势上把板尾同时推开、同时立内刃，板尖保持 $10$--$15$ 厘米，左右对称，看起来像两个等腰三角形。用中坡开练，再与平行直滑降衔接；用小、中、大板型管速度，用立刃大小管咬雪。改错时依次检查弯腰、顶膝、扣膝、后坐、立刃、板型和板尖间距。
+
+\section{总结与延伸}
+
+本章把上一章导入练习里已经出现的「犁式」「滚落线」「立刃」收成完整的直滑降技术。基本姿势是共用底盘：膝前顶、重心不落后、目视前方 $10$--$20$ 米。平行直滑降先解决「沿滚落线、两板平行、动态调整」；犁式直滑降再解决「用板型与立刃控制速度」。下一章将进入犁式急停与斜滑降，直滑降中「同时推开、力度均等，否则就会转弯」这一句，正是后面转弯与急停的伏笔。
+
+口播「梨式／离式」、画面「型式／型状」与课件「犁式」同指；「利刃」即立刃。正文统一为犁式、立刃，不把听写差异写成另一种技术。
+
+\end{document}

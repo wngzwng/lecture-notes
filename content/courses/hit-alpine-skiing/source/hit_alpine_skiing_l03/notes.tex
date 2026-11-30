@@ -1,0 +1,420 @@
+\documentclass[a4paper]{article}
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+\newcommand{\notetitle}{准备活动、辅助练习与摔倒站起}
+\newcommand{\notesubtitle}{哈尔滨工业大学《高山滑雪》第3章（p40--p53合并）}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（源课程：学堂在线 / 哈尔滨工业大学；本讲出镜主讲：关亚军）}
+\newcommand{\videopublishdate}{2022-02-16（Bilibili 上传；原文 2021-12-13）}
+\newcommand{\videoduration}{约26分55秒（p40--p53合并；实测1614.92秒）}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1zL4y137GZ?p=40}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{本章说明}
+
+本章合并 p40 至 p53：专项准备活动、十一项导入练习，以及安全摔倒与快速站起。出镜仍为关亚军。大量示范段落口播很短，节次名称以画面叠字为准；口播与叠字不一致处一并保留。时间戳为拼接时间轴，分 P 对照见 \texttt{parts\_map.tsv}。
+
+\subsection{本章小结}
+
+先把关节和肌群活动开，再用无板到着板的导入练习熟悉长度与刃感，最后把「先安全倒下去、再站起来」练成可执行步骤。
+
+\section{专项准备活动}
+
+讲者先请大家一起做高山滑雪专项准备活动：两脚开立、两手叉腰，按身体各部位做绕环，顺序为颈部、肩关节（单臂再换侧）、腰部和膝关节。
+
+随后画面给出带节次的练习，口播名称偶有省略或误听，\textbf{以下标题以叠字为准}：
+
+\begin{enumerate}
+  \item 第2节双臂交叉扩胸；
+  \item 第3节双杖支撑前后摆腿；
+  \item 第4节双杖支撑大腿提转（口播作「大腿踢转」）；
+  \item 第5节仰式挺腹（口播近「仰视停」，叠字为「仰式挺腹」，并有「交换完成」）；
+  \item 第6节团身拉伸臀肌（口播近「团身拉伸」）；
+  \item 第7节左右转体拉伸腰肌；
+  \item 第8节跪式拉伸双腿。
+\end{enumerate}
+
+画面里可以清楚看到动作规格：绕环时两脚开立、两手叉腰，颈部缓慢环转后接单臂绕肩再换侧，腰部在冠状面画圈，膝关节则在半蹲幅度内环转，避免突然打直。双臂交叉扩胸是在站立位把双臂在胸前交叉后再打开。双杖支撑的前后摆腿和大腿提转，都是把双杖插在身侧作为稳定点，摆腿沿矢状面前后摆，提转则把大腿提起后再做向外或向内的转动。仰式挺腹时人仰卧在雪面上，以腰腹上挺完成左右交换。团身拉伸是双手抱腿向胸部靠拢，针对臀肌。左右转体时躯干在水平面转动以拉腰肌。最后一节跪在雪面上向前送髋，拉长大腿前侧与小腿。这些动作的目的，是把下一阶段着板练习将要反复使用的颈、肩、腰、髋、膝先活动开，并与上一章「准备活动不充分是损伤的首要原因」相呼应。
+
+准备活动在讲者宣布「准备活动完毕」后结束，再转入导入技术练习。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_neck_shoulder.jpg}
+\caption{准备活动：肩关节绕环，画面标注「肩关节」\vtag}
+\end{figure}
+\srcnote{00:00:30--00:00:45}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_knee.jpg}
+\caption{膝关节绕环\vtag}
+\end{figure}
+\srcnote{00:01:15--00:01:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_chest.jpg}
+\caption{第2节双臂交叉扩胸\vtag}
+\end{figure}
+\srcnote{00:01:45--00:02:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_leg_swing.jpg}
+\caption{第3节双杖支撑前后摆腿\vtag}
+\end{figure}
+\srcnote{00:02:15--00:02:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_thigh.jpg}
+\caption{第4节双杖支撑大腿提转\vtag}
+\end{figure}
+\srcnote{00:02:45--00:03:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_ab.jpg}
+\caption{第5节仰式挺腹\vtag}
+\end{figure}
+\srcnote{00:03:30--00:03:45}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_curl.jpg}
+\caption{第6节团身拉伸臀肌\vtag}
+\end{figure}
+\srcnote{00:03:45--00:04:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_twist.jpg}
+\caption{第7节左右转体拉伸腰肌\vtag}
+\end{figure}
+\srcnote{00:04:15--00:04:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_kneel.jpg}
+\caption{第8节跪式拉伸双腿\vtag}
+\end{figure}
+\srcnote{00:04:45--00:05:00}
+
+\subsection{本章小结}
+
+专项准备从站立绕环走到持杖与地面拉伸，覆盖颈、肩、胸、腰、髋、膝与腿后侧；节次名称跟画面走。
+
+\section{导入技术练习}
+
+讲者把随后一组动作称为导入技术练习，作用是帮助滑雪者感悟雪性、适应器材、消除顾虑。口播自动识别把「雪性」听成「血性」、「顾虑」听成「故里」，笔记按课程用词书写，并保留这一听写差异。先不急着下山，而是用行走、变向、倾倒和蹬坡把板的长度、刃和重心交换做熟。
+
+\subsection{徒手与着鞋的过渡}
+
+画面先标出「并步走」，对应口播「穿雪鞋自然行走」，再进入慢跑。画面还有「分并腿跳」。之后是慢跑加犁式急停：叠字作「梨式」，口播听成「离式」，与课程其他处的「犁式」同指。笔记在正文用「犁式」，并同时记下画面与口播用字，不把「梨式」「离式」当成另一种板型。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_walk.jpg}
+\caption{导入练习起始：穿雪鞋行走\vtag}
+\end{figure}
+\srcnote{00:05:45--00:06:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_wedge_stop.jpg}
+\caption{慢跑加犁式急停（画面作「梨式」）\vtag}
+\end{figure}
+\srcnote{00:06:30--00:06:45}
+
+\subsection{着单板的180度变向与蹬滑}
+
+着单板做原地 $180$ 度变向：一只脚穿板，然后依次移动。主要目的是让初学者体验雪板长度、熟悉雪性。随后是着单板做行进间单脚蹬滑：一只脚穿板，另一只脚蹬滑；画面单独标出「反向」，要求左右脚都做一次推进。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_180_one.jpg}
+\caption{穿一只雪板做原地180度变向\vtag}
+\end{figure}
+\srcnote{00:07:00--00:07:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_skate.jpg}
+\caption{着单板做行进间单脚蹬滑\vtag}
+\end{figure}
+\srcnote{00:08:00--00:08:15}
+
+\subsection{双板原地倾倒}
+
+双脚着板，与肩同宽，双手持杖保持平衡，做向前、向后以及左右倾倒。讲者提醒：前后方向可以大胆一些，因为板前后比较长。画面分别标出「左右倾倒练习」和「前后倾倒练习」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_tilt.jpg}
+\caption{双板原地前后、左右倾倒练习\vtag}
+\end{figure}
+\srcnote{00:09:15--00:09:30}
+
+\subsection{犁式分并板跳}
+
+双脚着板成准备姿势，两板先平行，用双手支撑雪杖，再把板尾向外侧分开，同时做分并板跳。分开时，\textbf{板尖始终要保持 $10$ 到 $15$ 厘米的距离}。标题画面同样写作「梨式分并板跳练习」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_wedge_jump.jpg}
+\caption{犁式分并板跳：板尾外分、板尖保持间距\vtag}
+\end{figure}
+\srcnote{00:11:00--00:11:15}
+
+\subsection{双板行走与双杖支撑滑行}
+
+双板行走：穿好双板后依次向下移动，在行进中体会重心交换。双杖支撑滑行：准备姿势为两板平行、双杖支撑，再向前滑。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_walk_skis.jpg}
+\caption{双板行走练习\vtag}
+\end{figure}
+\srcnote{00:12:30--00:12:45}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_pole_glide.jpg}
+\caption{双杖支撑滑行练习\vtag}
+\end{figure}
+\srcnote{00:13:15--00:13:30}
+
+\subsection{双板与立板的180度变向}
+
+双板原地 $180$ 度变向：两板与肩同宽，每次移动的距离约 $30$ 厘米，板头与板尾不得相碰。原地立板 $180$ 度变向：雪杖放在两脚中间，提起一只板，把板尾立在另一只板的板尖处，转体，另一只板跟过来，再立板转体。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_180_two.jpg}
+\caption{双板180度原地变向，移动时板头板尾不相碰\vtag}
+\end{figure}
+\srcnote{00:14:15--00:14:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_upright_180.jpg}
+\caption{原地立板180度变向\vtag}
+\end{figure}
+\srcnote{00:14:45--00:15:00}
+
+\subsection{平行式蹬坡与V字蹬坡}
+
+平行式蹬坡（画面标题作「平行式坡练习」，口播亦作「登坡」）：两板平行，每次移动间距不宜过大，用板刃刻雪上行。V 字形蹬坡：两脚呈 V 字，口播称其「也俗称的 Y 八字」（按动作应即外八字，此处保留原听写），用内侧板刃依次向坡上蹬出；握杖要握到雪杖手柄上面。画面标题作「V字坡练习」，并分开演示第一种与第二种方式。画面还分「V字坡第一种方式」和「第二种方式」，演示路线略有不同，要领仍是 V 字内刃蹬踏。倾倒练习看起来简单，实际是在给后面的立刃和加压做预演：左右倾倒时身体向一侧送，雪板刃开始吃雪；前后倾倒则让人感受到板头、板尾的长度余量，所以讲者说前后可以大胆一些。双板行走时「依次向下移动」是在平缓处做重心左右交换，而不是同时抬双板。双杖支撑滑行则把杖的支撑、加速功能先用在几乎平直的滑行上，为后面点杖技术留出身体记忆。立板 $180$ 度变向比双板依次移动更省空间：一只板尾点在另一只板尖上再转体，要求先把杖放在两脚中间，以免转身时失去支点。
+
+
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_20_side_step.jpg}
+\caption{平行式蹬坡：两板平行，间距不宜过大\vtag}
+\end{figure}
+\srcnote{00:15:15--00:15:30}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_21_v_climb.jpg}
+\caption{V字蹬坡第一种方式：内刃依次向上蹬出\vtag}
+\end{figure}
+\srcnote{00:16:15--00:16:30}
+
+\subsection{本章小结}
+
+导入练习从着鞋走到着单板、再到着双板：先感长度与刃，再练倾倒、犁式开合、行走、杖撑滑行、原地变向和两种蹬坡。记住两个距离：分并板时板尖 $10$--$15$ 厘米；双板原地变向每次约 $30$ 厘米且头尾不相碰。
+
+\section{安全摔倒的方法}
+
+当滑行速度过快、失去重心、即将发生碰撞，或前方道路无法通行时，应使用安全摔倒，以避免更大危险。讲者把方法拆成必须记住的几步：
+
+\begin{importantbox}{安全摔倒的要点}
+\begin{enumerate}
+  \item 迅速下蹲，降低身体重心；即将摔倒时屈膝下蹲，这一点至关重要。
+  \item 后坐侧倒，尽可能向山上的方向倒，避免头朝山下、向山下摔倒。向山下倒容易翻滚，伤害更严重。
+  \item 摔倒后要避免向前滚翻：尽可能把双板举起，让后背着地，双手托扶雪面，等停止后再放下雪板。
+  \item 若仍处于可控状态，要迅速把雪杖扔掉，以免杖尖在摔倒时伤到自己。
+  \item 在滑动尚未停止前，或受伤之后，不要盲目乱动，以免加重伤害；若意识清晰，应举手示意，请求救护。
+\end{enumerate}
+\end{importantbox}
+
+画面叠字把「后坐侧倒」写成「后座侧倒」，并有「朝山上方向倒、避免向山下倒」。口播与叠字一致处还包括「迅速下蹲降低重心」「先扔掉雪杖、双臂外展、双脚举起」以及「没停止前或受伤后不要盲目乱动」。要点讲完后，讲者又做了一次完整示范，把下蹲、向山上倒、举板、扔杖连成连续动作。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_22_fall_squat.jpg}
+\caption{安全摔倒第一步：迅速下蹲降低重心\vtag}
+\end{figure}
+\srcnote{00:18:15--00:18:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_23_fall_uphill.jpg}
+\caption{后坐侧倒，避免头朝山下、向前摔倒\vtag}
+\end{figure}
+\srcnote{00:19:15--00:19:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_24_fall_lift.jpg}
+\caption{先扔杖、双臂外展、双脚举起，防止翻滚\vtag}
+\end{figure}
+\srcnote{00:21:30--00:21:45}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_25_no_move.jpg}
+\caption{未停止或受伤后不要盲目乱动，以免加重伤害\vtag}
+\end{figure}
+\srcnote{00:22:30--00:22:45}
+
+\subsection{本章小结}
+
+安全摔倒不是「随便倒下」，而是下蹲、向山上后坐侧倒、举板防翻滚、该扔杖时扔杖；停稳前或受伤后先制动、必要时举手求救。
+
+\section{快速站起的方法}
+
+\subsection{方法一：先脱掉滑雪板再站起}
+
+第一种方法是将雪板依次脱掉，再站起，把雪板放置成与滚落线垂直的状态，然后重新穿好。画面提示：最好用雪板踏固锁柄的方式，较为简单。慢镜头回放了「先后脱掉滑雪板」和「站起重穿」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_26_stand_unbind.jpg}
+\caption{站起方法一：脱板后重穿；最好用雪板踏固锁柄\vtag}
+\end{figure}
+\srcnote{00:23:30--00:23:45}
+
+\subsection{方法二：不脱滑雪板站起}
+
+第二种方法是不脱雪板：将雪板靠拢，团身，屈膝到臀下，再用双杖把身体支撑起来。画面更细的步骤是：侧坐雪地，双板收拢到臀下并与坡垂直，用双板刃刻雪，双杖在身体上方用力支撑起立，调整成头朝上、脚朝下的体位，再先后站起。讲者说这两种方法都可以，并做了完整示范。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_27_stand_on.jpg}
+\caption{站起方法二：不脱板，侧坐、刃刻雪、杖支撑起立\vtag}
+\end{figure}
+\srcnote{00:26:30--00:26:45}
+
+\subsection{本章小结}
+
+能脱板时，先解板、把板摆到与滚落线垂直再重穿；不脱板时，让板在臀下与坡垂直并刻住雪，用杖撑起来。两种都要先停稳，再决定动。
+
+
+导入练习里还有几处口播虽短、示范却完整的细节。着单板 $180$ 度变向时，穿板的那只脚提供转动支点，未穿板的脚在雪面上依次移动，让初学者先感到「板比腿长」，避免一上双板就互相磕碰。单脚蹬滑则把上一章「前脚承重、后脚蹬雪」的体验放到缓坡上，并要求做反向，使左右脚都会当推进脚。平行式蹬坡强调间距不要一次迈得过大，否则刃刻不住，人会向山下侧滑；V 字蹬坡则把两板尖朝上打开，用内侧刃像外八字那样交替上蹬，第一种与第二种方式的差别主要在步伐节奏与杖的配合，原则不变：内刃咬住、手柄握实。
+
+安全摔倒的完整示范把上述要点连成一条时间线：先在仍可控制时迅速屈膝下蹲；身体后坐并向山上侧倒，不让头部指向山下；倒地过程中尽量把双板举离雪面、后背着地、手扶雪面，等滑动停止再放板；若手中还握着杖，应在可控阶段扔掉。讲者特别警告「向山下倒就容易产生翻滚」。举手求救的前提是意识清晰，它不能代替「先停住、先不要乱动」。
+
+快速站起的两种路线对应不同情况。脱板站起，是把上一章「用板底或杖尖踩固锁柄」用到坐倒之后：先解脱，把板摆到与滚落线垂直，再对准月牙重穿——板如果不垂直于滚落线，一穿上就可能再次滑走。不脱板站起，关键是先调整成「头在上、脚在下」的体位，双板收拢到臀下并与坡垂直，用刃刻住雪面，双杖在身体上方撑起。两种方法都默认先已经停稳；这与「未停止前不要盲目乱动」是同一条纪律。
+
+
+\section{总结与延伸}
+
+准备活动把将要受力的关节打开；导入练习则把上一章的「刃、重心交换、犁式、滚落线」变成可重复的小动作。安全摔倒把危险从「失控滑行」转成「向山上后坐并停住」；站起则把上一章「踏固锁柄卸板」重新用到雪面上。下一章将进入基本姿势与直滑降，这些导入动作是进入坡面滑行前的最后一层过渡。
+
+画面用字「梨式」与课程术语「犁式」同指，正文统一为犁式，不把叠字当成另一种板型。
+
+\end{document}

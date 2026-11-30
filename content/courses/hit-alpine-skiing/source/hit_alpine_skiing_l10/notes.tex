@@ -1,0 +1,420 @@
+\documentclass[a4paper]{article}
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+\newcommand{\notetitle}{竞赛规则}
+\newcommand{\notesubtitle}{哈尔滨工业大学《高山滑雪》第10章（p108--p111合并）}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{爱学习的小刚子（源课程：学堂在线 / 哈尔滨工业大学；本讲出镜主讲：刘志书）}
+\newcommand{\videopublishdate}{2022-02-16（Bilibili 上传；原文 2021-12-13）}
+\newcommand{\videoduration}{约23分44秒（p108--p111合并；实测1424.49秒）}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1zL4y137GZ?p=108}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：\href{\videourl}{\nolinkurl{\videourl}}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{本章说明}
+
+本章合并 p108 至 p111：竞赛规则引言，各项目的特点和区别、装备要求与组委会，线路特点、比赛计时与回转旗门，以及出发程序、出发顺序与通过旗门。本讲出镜为刘志书。规则条目以画面叠字为准；口播与课件不一致处一并保留，不以现行国际雪联规则回改课件。时间戳为拼接时间轴，分 P 对照见 \texttt{parts\_map.tsv}。
+
+正文写「滑降」「旗门」「雪杖」「出发门」时，按该处是口播还是课件来引用。课件在沿革页写「速降」，后文多写「滑降」；叠字常见「雪使」「雪仗」「起发门」「一股」「充许」「置险」；转写常见「奇门」「脐门」「骑门」「血杖」「签锋」。这些只作为源文本变体记下。
+
+须并存的分歧主要有：一九三六年项目名称课件作「速降」，口播作「滑降」；口播说冬奥会已发展成「四个小项」，随即点出回转、大回转、超级大回转、滑降和全能；回转线路坡度课件写 $33\%\text{--}45\%$，口播说「三十三到四十五度」；号码布高度「不能少于 $8$ 厘米」只出现在口播。世界杯与冬奥会、世锦赛里由国际雪联直接任命的官员范围也按口播分记。
+
+\subsection{本章小结}
+
+高山滑雪比赛分为速度系列（滑降、超级大回转）和技术系列（回转、大回转）。各项目的落差、旗门和轮次不同；回转与大回转比两轮，超级大回转与滑降比一轮。装备要求统一号码布，高规格赛事的比赛服装须经检查并带铅封，训练和比赛须戴防撞头盔、使用带制动器的雪板。计时以国际雪联认证的电子系统为主，精确到 $0.001$ 秒。出发禁止外界帮助，通过旗门以两雪板前端和双脚过门为准。
+
+\section{引言}
+
+口播：高山滑雪是一项勇敢者的运动。比赛时可以看到运动员在蜿蜒起伏的赛道上左右盘旋，或急转直下，或腾空飞跃，把速度与技巧融合在一起，动作惊险刺激，极具欣赏性。观看比赛时，人们常被运动员的精彩表现所吸引，也会被那种「挑战极限、超越自我」的拼搏精神所感动。「这就是体育，这就是高山滑雪所带给我们的魅力。」画面先标「勇敢者的运动」，随后打出「挑战极限　超越自我」。转写把「蜿蜒」听成「弯延」，把「或急转直下」听成「或苦急转直下」。
+
+口播接着说，随着项目蓬勃发展和冬奥会的影响力，这项运动越来越受到欢迎。为使同学能够多角度、多层次地欣赏比赛，本章介绍高山滑雪比赛的相关知识。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_intro.jpg}
+\caption{引言：勇敢者的运动\vtag}
+\end{figure}
+\srcnote{00:00:00--00:00:15}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_02_spirit.jpg}
+\caption{画面叠字挑战极限超越自我\vtag}
+\end{figure}
+\srcnote{00:00:40--00:00:50}
+
+\section{项目区别、装备与组委会}
+
+\subsection{各项目的特点和区别}
+
+课件标题为「高山滑雪比赛各项目的特点和区别」，并以「高山滑雪项目的发展」起头。口播：高山滑雪比赛在一九三六年被列入冬奥会，当时只设置了男女滑降和回转障碍两个项目；一九五二年又增加了大回转障碍。直至今天，冬奥会高山滑雪比赛已经发展成为男女回转、大回转、超级大回转、滑降和全能「四个小项」。口播随即补充：全能项目主要包括滑降和回转比赛；通常所说的高山滑雪比赛四个项目，主要是指回转、大回转、超级大回转——这句话在转写里停在超级大回转，后面没有把滑降再报完，这里不臆补。
+
+课件沿革页在 $1936$ 处写的是「速降、回转障碍」，在 $1952$ 处写「大回转障碍」，其后列出「回转、大回转、超级大回转、滑降、全能」。同一页后半把比赛分成速度系列（滑降、超级大回转）和技术系列（回转、大回转），与口播一致。一九三六年的项目名称，课件用「速降」，口播用「滑降」；口播「四个小项」与随口列出的五项并存，不以其中一方改写另一方。后文课件与口播都改称「滑降」，不再回写成「速降」。
+
+\Needspace{12\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_03_history.jpg}
+\caption{高山滑雪项目的发展，以及速度系列与技术系列\vtag}
+\end{figure}
+\srcnote{00:04:15--00:04:30}
+
+口播说，各项目经过多年发展，形成了自己的特点和风格，也有很大差别，例如赛道的落差、赛道的长度、滑行的速度、旗门的设置等。随后进入「起终点高度差」。口播先读滑降赛道落差：男子 $800$ 到 $1100$ 米；并指黄色赛道是超级大回转，红色是大回转，绿色是回转。其余三项的数字以画面为准。$15$ 秒网格上的高度表有几帧把大回转数字截残，补抽的较清晰帧写为：
+
+\begin{importantbox}{起终点高度差（课件）}
+滑降：男 $800\text{--}1100$ 米，女 $500\text{--}800$ 米。\\
+超级大回转：男 $500\text{--}650$ 米，女 $400\text{--}600$ 米。\\
+大回转：男 $250\text{--}450$ 米，女 $250\text{--}400$ 米。\\
+回转：男 $180\text{--}220$ 米，女 $140\text{--}200$ 米。
+\end{importantbox}
+
+口播据此总结：滑降是四个项目里落差最大、线路最长的，也是最精彩的；大回转和回转赛道相对较短、落差较低，突出的是技巧。
+
+\Needspace{12\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_04_drop.jpg}
+\caption{起终点高度差（本帧大回转数字较完整：男 $250\text{--}450$ 米，女 $250\text{--}400$ 米）\vtag}
+\end{figure}
+\srcnote{00:05:30--00:05:45}
+
+旗门差别。课件写：回转是 $2$ 个回转杆，红蓝交替设置；大回转、超级大回转是 $4$ 个回转杆、$2$ 面门旗，红蓝交替设置；滑降是 $4$ 个回转杆、$2$ 面门旗，红或蓝标明。口播：四个项目里只有回转由单杆旗门组成，比较好辨认，旗杆红蓝交替；其他三个项目由两个双杆及门旗组成。大回转和超级大回转的旗门红蓝交替，滑降用红色或蓝色标明。转写把「旗门」听成「奇门」「骑门」。
+
+成绩计算。课件：回转、大回转是 $2$ 轮比赛；超级大回转、滑降是 $1$ 轮比赛。口播补充：回转和大回转的总成绩由两轮相加来排定，比赛时间越短越优胜；若第一轮失误，不能参加第二轮，整个成绩也就没有。超级大回转和滑降只进行一轮。
+
+\Needspace{20\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_05_gates.jpg}
+\caption{各项目旗门构成\vtag}
+\end{figure}
+\srcnote{00:05:45--00:06:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_scoring.jpg}
+\caption{成绩计算：回转、大回转两轮；超级大回转、滑降一轮\vtag}
+\end{figure}
+\srcnote{00:07:00--00:07:15}
+
+\subsection{装备要求}
+
+口播设问「运动员的装备有哪些要求」，并称国际高山滑雪竞赛规则对装备有严格要求。
+
+号码布：运动员必须佩戴统一的号码布，形状、尺寸、佩戴方式都不得改变；口播还规定号码布的高度不能少于 $8$ 厘米。这条高度要求只出现在口播，课件标题停在「号码布」，二者并存。
+
+比赛服装：口播列举冬奥会、国际雪联世锦赛、国际雪联世界杯、国际雪联洲际杯和国际雪联世界青年锦标赛中的滑降、超级大回转和大回转，运动员的比赛服装必须经过赛会检查，合格之后带有铅封标志。课件写「比赛服装带有铅封标志」；转写把「铅封」听成「签锋」，并把「滑降」听成「划桨」。
+
+头盔与雪板：在比赛和正式训练中，规则要求运动员必须佩戴防撞头盔，并使用带有制动器的雪板，否则不准参加比赛。课件在同一页叠出「防撞头盔、带有制动器的雪板」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_bib.jpg}
+\caption{运动员的装备要求：号码布\vtag}
+\end{figure}
+\srcnote{00:07:45--00:08:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_gear.jpg}
+\caption{比赛服装须带铅封标志；须佩戴防撞头盔、使用带制动器的雪板\vtag}
+\end{figure}
+\srcnote{00:08:30--00:08:45}
+
+\subsection{组委会}
+
+课件设问「高山滑雪比赛组委会成员包括哪些」，并画出组委会结构。较完整的一帧列出：竞赛长，技术代表，裁判长、副裁判长，线路长，起点、终点裁判员，旗门裁判长，计时计算长，竞赛秘书，场地主管，医务及营救主管，线路设备与技术设备主管，新闻主管，以及「其它官员」。图上还标出「国际雪联任命」和「组织者任命」两条线。$15$ 秒网格有的帧只叠出「旗门」而没有「旗门裁判长」，补抽帧把「旗门裁判长」写全。个别帧把「新闻主管」写成「新闻主营」，「竞赛秘书」写成「竟赛秘书」。
+
+口播先总说成员主要包括技术代表、裁判长、副裁判长等。随后按赛事级别给出任命范围，比结构图更具体，须与画面分记：在世界杯比赛中，技术代表、裁判长，以及滑降和超级大回转的副裁判长，由国际雪联直接任命（转写把「国际雪联」听成「go 廉」）；在冬奥会和世锦赛中，技术代表、裁判长、副裁判长，以及起点裁判员和终点裁判员，由国际雪联直接任命（转写把「终点」听成「重点」），其他成员由组织者任命。
+
+\Needspace{12\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_09_committee.jpg}
+\caption{组委会成员；图中标出国际雪联任命与组织者任命\vtag}
+\end{figure}
+\srcnote{00:09:00--00:09:15}
+
+\section{线路特点、计时与回转旗门}
+
+\subsection{线路特点}
+
+回转。课件用较长的一段说明，口播基本按画面朗读，但有一处关键用词不同。课件写：在冬奥会和国际雪联世锦赛上，回转比赛线路须建在坡度为 $33\%\text{--}45\%$ 的坡地上；口播则说「坡度为三十三到四十五度」。百分数与「度」并存，不以口播改课件，也不把课件改成度。其余与画面一致：理想的线路应随地势巧妙安排一些转弯，并有单个或多个旗门相连，保证运动员能流畅滑行，又可最大限度地检验滑行技巧，包括滑行中进行半径范围不等的方向变化，使运动员以最快的速度干净利落、准确地完成动作。回转比赛的旗门设置较为密集和复杂，以充分体现滑行转弯技巧。个别帧把「包括」写成「示包括」。
+
+\Needspace{14\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_10_sl_course.jpg}
+\caption{回转线路特点（课件坡度为 $33\%\text{--}45\%$，口播作「三十三到四十五度」）\vtag}
+\end{figure}
+\srcnote{00:10:15--00:10:30}
+
+大回转。课件：比赛在多坡并呈波浪形的地势上进行，设置大、中、小转弯处。由于旗门宽度和旗门间距较大，一般主要设置单个旗门，不设旗门组。通常旗门 $4\text{--}8$ 米，相邻两旗门杆的最小距离不少于 $10$ 米，线路宽度为 $40$ 米。口播把「多坡并呈波浪形」说成「多坡或呈波浪形」。课件有一帧把「一般」写成「一股」。
+
+\Needspace{12\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_11_gs_course.jpg}
+\caption{大回转线路特点\vtag}
+\end{figure}
+\srcnote{00:11:00--00:11:15}
+
+超级大回转。课件给出三条原则：尽量利用地形来设置旗门，设置旗门数量不应多；设置各种大中型转弯，使运动员能绝对自由地在旗门间选择自己的路线；只要地势允许，可设置跳跃动作。部分帧把「允许」写成「充许」，把原则第 $2$ 条的序号写丢。口播按这三条朗读。
+
+\Needspace{12\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_12_sg_course.jpg}
+\caption{超级大回转线路设置的三条原则\vtag}
+\end{figure}
+\srcnote{00:12:00--00:12:15}
+
+滑降。课件：滑降比赛要体现五个方面特征，即勇气、技术、速度、冒险和身体条件。线路设置除了有较高的落差外，在保证运动员从起点到终点完全可能以不同的速度滑行的前提下，还要选择一些跳跃坡，以提高比赛难度和惊险性。滑降比赛赛道宽度不少于 $30$ 米，旗门宽不少于 $8$ 米。个别帧把「冒险」写成「置险」。口播把「滑降比赛赛道」听成「滑向比赛赛道」，数字仍是三十米和八米。
+
+\Needspace{12\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_13_dh_course.jpg}
+\caption{滑降线路特点：赛道宽不少于 $30$ 米，旗门宽不少于 $8$ 米\vtag}
+\end{figure}
+\srcnote{00:13:15--00:13:30}
+
+\subsection{比赛计时}
+
+课件设问「高山滑雪比赛是怎样计时的」，并逐步叠出「电子计时」「必须由国际雪联认证」「电子定时器」「出发门」「切光器」，以及「电子计时与人工计时同时使用，独立工作」。示意图还把起点写成「起发门」，把显示屏写成「星示屏」。
+
+口播比画面更细。国际高山滑雪竞赛规则规定，对于所有国际雪联竞赛日程的比赛，必须使用国际雪联认证的电子定时器、触发门和切光器；若未使用这些经认证的电子计时仪器，所有比赛成绩将不被计入国际雪联积分。为了保险起见，电子计时与人工计时一般同时使用并独立工作。电子计时系统主要包括主系统和备用系统，时间精确到 $0.001$ 秒（口播「零点零零一秒」）。运动员触发时，出发门的电子转换接触器把信息传递给电子计时系统，同时开始计时；快到终点时，运动员的身体或随身器材的任何部分切断光电计时器的光束，此时间被记录为比赛时间，并在显示器上显示。转写把「任何部分切断……光束」听成「任何怯断……光速」。成绩由电子计时主系统确定；主系统失灵则启用备用系统；备用系统也失灵，则人工计时有效。
+
+口播「触发门」与课件「出发门／起发门」并存。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_timing_cert.jpg}
+\caption{电子计时必须由国际雪联认证\vtag}
+\end{figure}
+\srcnote{00:13:45--00:14:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_timing_dual.jpg}
+\caption{电子计时与人工计时同时使用，独立工作\vtag}
+\end{figure}
+\srcnote{00:14:15--00:14:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_timing_ends.jpg}
+\caption{起点为起发门，终点为切光器（画面用「起发门」「星示屏」）\vtag}
+\end{figure}
+\srcnote{00:15:00--00:15:15}
+
+\subsection{回转旗门设置}
+
+口播先概括：回转是所有项目里线路最短、穿越旗门最为频繁的，旗门设置比较密集和复杂，对回转技术要求比较高。回转旗门主要由两个回转杆组成，在赛道上红蓝交替设置。
+
+尺寸与数量。口播：每个回转门之间的宽度是 $4$ 到 $6$ 米，相邻两个旗门的距离最小 $0.75$ 米；在国际比赛中，男子项目一般设置 $55$ 到 $75$ 个旗门，由单个旗门和旗门组构成。课件叠字与口播一致，写「$4\text{--}6$ 米」「最小 $0.75$ 米」「国际比赛　男：$55\text{--}75$ 个旗门」。个别补抽帧把「$4\text{--}6$ 米」识别成「$4.6$ 米」，按口播「四到六米」和较清晰的「$4\text{--}6$ 米」记录，不改成 $4.6$。画面和口播都没有给出女子旗门数，这里不臆补。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_sl_dims.jpg}
+\caption{回转旗门宽度 $4\text{--}6$ 米，相邻最小 $0.75$ 米；国际比赛男子 $55\text{--}75$ 个旗门\vtag}
+\end{figure}
+\srcnote{00:16:00--00:16:15}
+
+单个旗门与旗门组。口播：单个旗门主要包括开口旗门和闭口旗门。开口旗门是指与滑行方向垂直的旗门；闭口旗门是指与滑行方向平行的旗门。旗门组里，螺旋形旗门由 $2$ 个闭口旗门并列排列；蛇形旗门由 $3$ 个闭口旗门并成一排排列。转写把「旗门」听成「气门」「脐门」「齐门」「辰门」，正文仍写旗门。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_open_gate.jpg}
+\caption{单个旗门：开口旗门（与滑行方向垂直）\vtag}
+\end{figure}
+\srcnote{00:16:30--00:16:45}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_closed_gate.jpg}
+\caption{单个旗门：闭口旗门（与滑行方向平行）\vtag}
+\end{figure}
+\srcnote{00:17:00--00:17:15}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20_spiral.jpg}
+\caption{旗门组：螺旋形旗门（两个闭口旗门并列）\vtag}
+\end{figure}
+\srcnote{00:17:15--00:17:30}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_21_snake.jpg}
+\caption{旗门组：蛇形旗门（三个闭口旗门排成一列）\vtag}
+\end{figure}
+\srcnote{00:17:30--00:17:45}
+
+设置原则。课件列出四条，口播按条转述：避免单调不变的一系列标准化的旗门组；避免设置使运动员在比赛中突然急停的旗门，这种设置将破坏滑行的流畅性，而又不能增加回转赛应有的难度；在有难度的旗门组前面至少应设置一个旗门，可使运动员在良好的控制下滑过这一有难度的旗门组；最后一个旗门不应离终点太近，该旗门应引导运动员滑向终点线的中间。口播把第三条里的「这一有难度的旗门组」说成近「最有难度的旗门组」，并存记下。
+
+\Needspace{14\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_22_principles.jpg}
+\caption{回转旗门设置遵循的四条原则\vtag}
+\end{figure}
+\srcnote{00:18:15--00:18:30}
+
+\section{出发程序、出发顺序与通过旗门}
+
+\subsection{出发程序}
+
+课件以「国际高山滑雪竞赛规则规定」引出全文，口播大体按画面读，但若干关键词被转写打断，须与课件分记。
+
+运动员出发时禁止受任何外界帮助；其身后不允许站有对他可能有所帮助或妨碍的任何官员及陪同人员，发令员也不能触碰运动员。口播把「站有」说成近「占有」。运动员可以把雪杖放在起点线前或指定的位置，仅凭借雪杖的支撑力量出发。课件多次把「雪杖」写成「雪使」或「雪仗」，转写还有「血杖」，正文仍写雪杖。
+
+当运动员在 $5$ 秒倒计时听到出发命令后立即出发。出发计时是以运动员小腿通过起点线的准确时间开始计算的。未能及时做好出发准备的运动员将被取消比赛资格。在固定出发间隔的比赛中，运动员如未能在正式出发时间前后 $5$ 秒的限定时间内出发，将被取消资格。口播里「小腿通过起点线」和「前后 $5$ 秒」两句转写残缺，这两条以课件为准，并注明口播对应句被打断。
+
+\Needspace{14\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_23_start_proc.jpg}
+\caption{运动员的出发程序\vtag}
+\end{figure}
+\srcnote{00:18:45--00:19:00}
+
+\subsection{出发顺序}
+
+课件：按照国际雪联积分排名分组抽签，每组 $15$ 名运动员；第一组为第 $1\text{--}15$ 名，第二组为第 $16\text{--}30$ 名。口播补充：以此类推；如果第 $15$ 名运动员的积分相等，第一组的人数可以适当增加。这样安排是为了让优秀运动员在优质的赛道上滑出比较好的成绩。积分相等可扩第一组，这一条出现在口播，画面未见对应叠字，按口播记下。
+
+课件续写：第二次滑行不再抽签，出发顺序根据第一次滑行比赛成绩来决定。口播说明，这里主要指回转和大回转，因为滑降（口播此处作「速降」）和超级大回转只进行一次比赛，只在第一次比赛时抽签。同一讲里，前面项目名称已改称「滑降」，这里口播又回到「速降」，按源保留。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_24_start_order.jpg}
+\caption{出发顺序：按国际雪联积分排名分组抽签，每组 $15$ 人\vtag}
+\end{figure}
+\srcnote{00:21:00--00:21:15}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_25_second_run.jpg}
+\caption{第二次滑行不再抽签，出发顺序根据第一次滑行成绩决定\vtag}
+\end{figure}
+\srcnote{00:22:00--00:22:15}
+
+\subsection{通过旗门}
+
+课件设问「比赛时运动员身体触碰旗门算犯规吗」，并引用规则：运动员两雪板的前端和其双脚都通过旗门，则被视为正确通过旗门。口播在此前提下明确说：运动员的身体触碰旗门不算犯规。如果运动员在比赛过程中漏过旗门或跨过旗门，则不允许通过下一个旗门，将禁止参加比赛。转写把「漏过」听成「露过」。
+
+最短路线。课件：在比赛中，运动员为取得优异成绩，通常选择最短的滑行路线；而最短的滑行路线就是贴近旗门滑行，特别是回转比赛中，运动员采用打杆技术，以保证在最短的时间内完成比赛，提高成绩。口播先把最短路线说成「两个回转杆的直线距离」，再说明很多运动员贴近旗杆来滑行，特别是回转比赛，在不违反规则的前提下采用主动打杆技术来提高成绩；同时又补了一句课件没有写的话：最短的滑行路线也增大了比赛的失误率。课件的「贴近旗门」与口播的「两个回转杆的直线距离」并存，不互相改写。
+
+\Needspace{12\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_26_pass_gate.jpg}
+\caption{正确通过旗门：两雪板前端和双脚都通过旗门\vtag}
+\end{figure}
+\srcnote{00:22:30--00:22:45}
+
+\Needspace{18\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_27_short_line.jpg}
+\caption{最短滑行路线与打杆技术（口播并指出失误率会增大）\vtag}
+\end{figure}
+\srcnote{00:23:00--00:23:15}
+
+\section{总结与延伸}
+
+本章从欣赏的角度进入竞赛规则：先分清速度系列与技术系列，再记住各项目的落差、旗门和轮次，以及装备、组委会、线路、计时、出发和过门的规定。回转与大回转比两轮、成绩相加；超级大回转与滑降比一轮。计时以认证电子系统为主，精确到 $0.001$ 秒，主系统、备用系统和人工计时按顺序接替。通过旗门看的是板尖和双脚，而不是身体有没有碰到旗门。
+
+需要并存的分歧不要在阅读时「订正」：一九三六年课件写「速降」、口播写「滑降」；口播「四个小项」与列出的五项；回转坡度课件 $33\%\text{--}45\%$ 、口播「三十三到四十五度」；号码布不少于 $8$ 厘米只见于口播；世界杯与冬奥会、世锦赛的国际雪联任命范围不同；最短路线课件作「贴近旗门」，口播作「两个回转杆的直线距离」并补记失误率。「雪使／雪仗」「起发门」「一股」「充许」「奇门／脐门」只作为源文本变体，正文仍用雪杖、出发门、一般、允许、旗门。
+
+本课十章到此结束。讲义不把后出的竞赛规则回改到二〇二二年这门课的课件和口播上。
+
+\end{document}
