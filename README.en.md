@@ -7,7 +7,7 @@ A personal Chinese lecture-notes reading site generated with [lecture-to-notes](
 
 [**Read online →**](https://wngzwng.github.io/lecture-notes/) · [中文](README.md)
 
-This catalog contains personal notes, GAMES001 Mathematics in Computer Graphics, MIT Missing Semester 2026, KK's snowboard skill system, Northeastern University's Ice Skating Course, Jimei University's Badminton Course, Harbin Institute of Technology's Alpine Skiing Course, and Yantai Learning Platform's Snowboard Classroom (currently 8 courses and collections, 82 lectures, and 1,883 lecture pages).
+This catalog contains personal notes, GAMES001 Mathematics in Computer Graphics, MIT Missing Semester 2026, KK's snowboard skill system, Northeastern University's Ice Skating Course, Jimei University's Badminton Course, Harbin Institute of Technology's Alpine Skiing Course, and Yantai Learning Platform's Snowboard Classroom (currently 8 courses and collections, 83 lectures, and 1,895 lecture pages).
 
 - Course: 个人笔记
 - Course: GAMES001 图形学中的数学 (16 lectures, [Bilibili BV1MF4m1V7e3](https://www.bilibili.com/video/BV1MF4m1V7e3/))

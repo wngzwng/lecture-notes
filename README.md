@@ -7,7 +7,7 @@
 
 [**在线阅读 →**](https://wngzwng.github.io/lecture-notes/) · [English](README.en.md)
 
-当前目录收录个人笔记、GAMES001 图形学中的数学、MIT Missing Semester 2026、KK的单板技能体系、东北大学《滑冰教程》、集美大学《羽毛球精品课》、哈尔滨工业大学《高山滑雪》与烟台学习平台《单板滑雪课堂》（当前共 8 门课程与专题、82 讲、1,883 页正课讲义）。
+当前目录收录个人笔记、GAMES001 图形学中的数学、MIT Missing Semester 2026、KK的单板技能体系、东北大学《滑冰教程》、集美大学《羽毛球精品课》、哈尔滨工业大学《高山滑雪》与烟台学习平台《单板滑雪课堂》（当前共 8 门课程与专题、83 讲、1,895 页正课讲义）。
 
 - 课程：个人笔记
 - 课程：GAMES001 图形学中的数学（16 讲，[哔哩哔哩 BV1MF4m1V7e3](https://www.bilibili.com/video/BV1MF4m1V7e3/)）

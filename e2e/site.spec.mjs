@@ -25,8 +25,8 @@ test('catalog contains the personal notes, GAMES001, Missing Semester 2026, KK s
   const data = await catalog(request);
   expect(data.courses).toHaveLength(8);
   expect(data.courses.map(course => course.id).sort()).toEqual(['games001', 'hit-alpine-skiing', 'jmu-badminton', 'kk-snowboard', 'missing-semester-2026', 'my-notes', 'neu-skating', 'yantai-snowboard']);
-  expect(data.items).toHaveLength(82);
-  expect(data.items.filter(item => item.course_id === 'my-notes')).toHaveLength(2);
+  expect(data.items).toHaveLength(83);
+  expect(data.items.filter(item => item.course_id === 'my-notes')).toHaveLength(3);
   expect(data.items.filter(item => item.course_id === 'games001')).toHaveLength(16);
   expect(data.items.filter(item => item.course_id === 'missing-semester-2026')).toHaveLength(9);
   expect(data.items.filter(item => item.course_id === 'kk-snowboard')).toHaveLength(1);

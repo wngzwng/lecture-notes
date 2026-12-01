@@ -1,0 +1,404 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false,
+    showstringspaces=false,
+    columns=fullflexible,
+    keepspaces=true
+}
+\renewcommand{\lstlistingname}{代码}
+
+% ===== Figure provenance and unit macros =====
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+\newcommand{\notetitle}{把执行逻辑和执行时机分开}
+\newcommand{\notesubtitle}{从协程比较到控制流地图}
+\newcommand{\noteauthors}{根据一次对话整理}
+\newcommand{\notedate}{2026年12月1日}
+\newcommand{\videochannel}{ChatGPT 分享对话}
+\newcommand{\videopublishdate}{原标题：协程控制流对比}
+\newcommand{\videoduration}{公开分享，非视频课程}
+\newcommand{\videourl}{https://chatgpt.com/share/6b0d44d5-f17c-83ec-bdab-c897d48a41db}
+\newcommand{\videocoverpath}{}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.2cm}
+
+\begin{minipage}{0.88\textwidth}
+\raggedright
+这次整理的来源不是一堂课，而是一次围绕协程与控制流的对话。提问先把协程从异步和高并发里抽出来，只看产出和让步；随后问这些高级概念能不能用 C 自己造一遍，并要求把控制流展开成一张地图。本讲义保留这三条主线，删去了为了显得完整而铺开的目录和过细分类。
+\end{minipage}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{来源类型}：\videochannel\par
+\textbf{原对话标题}：协程控制流对比\par
+\textbf{整理日期}：\notedate\par
+\textbf{分享链接}：\\[0.3em]
+\ifdefempty{\videourl}{
+未填写
+}{
+{\small\url{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+这次笔记整理自一次公开的 ChatGPT 对话，原标题是「协程控制流对比」。提问分三步推进：先把协程从异步和高并发里抽出来，只看产出和让步，并比较 C/C++、C\#、Java、Lua、Rust 与 JS/TS；再问这些高级概念能不能用 C 自己造一遍；最后要求把控制流方式完整展开。对话的回答很长，后半部分几乎写成了一份分层百科。本讲义保留三条主线，删去了为完整而铺开的目录树和过细说明。
+
+整理后的判断可以先说在前面：协程只是把执行逻辑和执行时机分开的一种方式；好的设计，是让表达方式和问题本身的执行结构相称，而不是堆上更高级的机制。下文会区分三类表述：提问本身、对话中的主张，以及本讲义的压缩和判断。没有在对话里出现的接口、例子或结论，这里不会补写进去。
+
+\section{为什么要把协程从异步里抽出来}
+
+提问一开始就把问题抬高了一层：不要把协程先看成异步编程或高并发的工具，而要把它看成一种控制流程的方式，核心只看两件事——产出和让步。这一问很关键。若从异步 IO 或吞吐入手，后面看到的往往是运行时、调度器和语法糖；若从控制权如何交出、如何收回入手，语言差异才会落到同一套问题上。
+
+\subsection{传统函数只有进入和退出}
+
+对话里的回答先把普通函数的控制权转移写成两种操作：\texttt{call} 进入函数，\texttt{return} 结束函数并归还控制权。协程在此之外增加了新的语义：\texttt{yield} 暂停执行、交出控制权，并可以同时产出数据；\texttt{resume} 从上次暂停的位置继续。普通函数一次进入、一次退出；协程可以多次暂停、多次恢复，并保留执行上下文。
+
+从这个角度看，协程被归纳为三种能力。挂起（Suspend）是暂停当前执行并保留状态；产出与让步（Yield）是交出控制权，也可以向外传递数据；恢复（Resume）是重新获得控制权，从挂起处继续。对话特别强调：产出不是必需的，让步才是核心。一个协程可以不产出任何数据，仅仅让其他执行流程获得运行机会。生成器、异步任务、协作式调度都可以建立在这一思想之上，但对这套能力的开放程度并不相同。
+
+\begin{importantbox}{执行逻辑与执行时机}
+对话最后把协程凝练成一句：普通函数封装的是一段计算，协程封装的是一个可以被分阶段驱动的执行过程。普通函数把执行逻辑封装起来；协程进一步把执行逻辑和执行时机分开。产出使执行过程能够被观察，让步使执行过程能够被控制，恢复使执行过程能够保持连续性。这是协程作为一种控制流方式、独立于异步和并发之外的价值。本讲义把这句话当作贯穿全文的脊梁。
+\end{importantbox}
+
+对话还补了一句更具体的适用条件：协程尤其适合「一个逻辑上连续的过程，在时间上或控制权上却是不连续的」。游戏动画等待下一帧、工作流等待外部处理、调试器等待用户指令、模拟推演等待观察或决策，都属于这类结构。后面的 Tile 例子，就是把这句话落到一个具体过程上。
+
+\subsection{本章小结}
+
+把协程从异步里抽出来，是为了先看控制权如何暂停和恢复，而不是先看如何把 IO 做快。对话给出的工作定义是：协程扩展了 \texttt{call}/\texttt{return}，用让步和恢复把一段连续逻辑拆成可分阶段驱动的过程；产出只是可选的观察接口。下一节用这个尺度去看各语言实际提供了什么——有的是原语，有的是模式，有的只是把续体藏进了线程抽象。
+
+\section{各语言提供的，并不都是同一种协程}
+
+提问要求比较 C/C++、C\#、Java、Lua、Rust 和 JS/TS：哪些有明确的协程支持，各自有何特点。对话先做了一个区分：一种是语言明确提供通用的暂停与恢复接口，另一种只是在内部用协程机制去支撑某种编程模型。这个区分比一张「有没有协程」的是否表更有用。
+
+\subsection{总览只用来定向，不必当成完整规格}
+
+下表是对话给出的总览，这里只保留定向所需的几列。它反映的是对话当时的概括，而不是各语言标准的完整条款；尤其 Rust 的通用协程接口，对话明确要求按实验性特性看待，不要和稳定版 \texttt{async}/\texttt{await} 混为一谈。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{2.0cm}p{4.1cm}p{2.6cm}p{3.0cm}}
+\toprule
+语言 & 对话中的支持程度 & 产出与恢复 & 实现模型 \\
+\midrule
+C & 无原生支持，需自行实现 & 取决于实现 & 取决于实现 \\
+C++20 & 原生通用协程 & \texttt{co\_yield}，\texttt{resume()} & 无栈 \\
+C\# & 受约束的协程，无统一类型 & \texttt{yield return}，\texttt{MoveNext()} & 无栈 \\
+Java & 无公开通用协程接口 & 虚拟线程由运行时调度 & 有栈式续体机制 \\
+Lua & 原生通用协程 & \texttt{yield()}，\texttt{resume()} & 有栈 \\
+Rust & 稳定版以异步协程为主 & 实验性 \texttt{yield}，\texttt{poll()} & 无栈 \\
+JS/TS & 原生生成器与异步协程 & \texttt{yield}，\texttt{next()} & 无栈 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+若特别关注「产出与让步」这种控制流表达，而不是异步 IO，对话认为最值得研究的是 Lua、JavaScript、C\# 和 C++，因为它们代表了四种不同的设计思路。学习顺序上，对话建议不必从复杂的异步运行时入手，而按 Lua、JS/TS、C\#、C、C++、Rust 推进：先理解纯粹的暂停与恢复，再看双向交互与组合，然后看如何把协程收敛成使用契约，最后才进入状态保存、底层协议和类型安全的执行器。这是对话给出的阅读建议，不是唯一路径。
+
+\subsection{Lua：最接近经典原语}
+
+在这组语言里，对话把 Lua 说成最适合用来理解经典协程概念的一种。它甚至不需要专门的协程函数语法：普通函数交给 \texttt{coroutine.create}，再用 \texttt{resume} 与 \texttt{yield} 驱动即可。配套原语也很精简：\texttt{create}、\texttt{resume}、\texttt{yield}、\texttt{status}、\texttt{running}、\texttt{wrap}，以及 Lua 5.4 的 \texttt{close}。
+
+Lua 还有两个对话特别标出的能力。其一是双向数据传递：\texttt{yield} 不仅可以产出，还能在恢复时接收数据，因而协程不必只是数据生成器，也可以成为交互式的执行过程。其二是跨函数层级让步：即使 \texttt{yield} 写在嵌套调用的普通 Lua 函数里，整个协程也可以暂停；对话同时注明，跨越某些 C 调用边界存在限制。这一点与 C\#、JS 的生成器有本质差异——后两者通常不能在任意普通函数里直接让整个执行过程停住。
+
+对话对 Lua 的概括是：协程本身就是一种基础控制流原语。生成器、任务调度器、游戏行为流程、管道、生产者与消费者，都可以建在这套原语之上。
+
+\subsection{C++ 提供机制，语义交给库}
+
+C++20 明确提供了 \texttt{co\_yield}、\texttt{co\_await} 和 \texttt{co\_return}。对话用 C++23 的 \texttt{std::generator} 演示了最直观的产出循环，但真正强调的不是生成器本身，而是语言把底层控制机制暴露了出来：语言层负责生成可暂停、可恢复的执行过程；Promise、Awaiter 与 Coroutine Handle 构成协程协议；生成器、任务或自定义流程，则由库来定义具体行为。
+
+开发者可以自行决定：协程创建后立即执行还是等待恢复；遇到 \texttt{co\_yield} 时如何处理产出；遇到 \texttt{co\_await} 时是否真正暂停；完成后将控制权交给谁；以及如何分配和销毁协程状态。对话还提到，C++ 甚至可以通过 \texttt{await\_suspend} 实现协程之间的对称转移。它把这种设计概括为：语言提供机制，库定义策略。优点是自由度高，适合写调度器、任务系统或游戏框架；缺点是底层协议复杂，生命周期管理容易出错。
+
+\subsection{C\# 把协程收成几种契约，Java 则把它藏进线程}
+
+C\# 没有统一的 \texttt{Coroutine} 类型，而是提供三种基于协程思想的编程模型。\texttt{IEnumerable} 配合 \texttt{yield return}，由调用者通过 \texttt{MoveNext()} 拉取下一步，这时 \texttt{yield return} 同时完成产出、保存状态和让出控制权。\texttt{async}/\texttt{await} 的重点不再是产出，而是让步：恢复时机通常由被等待对象及其 continuation 决定，而不是调用者主动推进；对话还提醒，若等待对象已经完成，\texttt{await} 不一定真的发生挂起。C\# 8 的 \texttt{IAsyncEnumerable} 则把多次产出和 \texttt{await} 结合在一起。对话对 C\# 的概括是：不直接暴露通用协程，而是把它封装为具有明确使用契约的编程模型。例如 Unity 的 Coroutine，就是利用 \texttt{IEnumerator} 配合游戏循环，额外赋予了 \texttt{yield return} 调度语义。
+
+Java 的情况正好反向。标准语言没有公开的 \texttt{yield value} / \texttt{resume coroutine} 这类通用接口；语言里虽然有 \texttt{yield} 关键字，但用于 \texttt{switch} 表达式，并不是协程让步。Java 21 正式引入虚拟线程后，用户仍以传统同步代码的方式编写，由 JVM 在阻塞点挂起并恢复执行过程。对话认为，其底层利用了 Continuation 等机制，但重点是维持线程编程模型，而不是把暂停、产出、恢复交给用户直接操作。
+
+\begin{warningbox}{虚拟线程不是通用的 yield/resume}
+按照对话的划分，Java 并没有提供一套可被调用者直接驱动的通用协程 API。虚拟线程把续体藏进了线程抽象：它可能在运行时使用协程式机制，但不能因此写成「Java 已经有了和 Lua 同类的协程原语」。本讲义保留这一界限，不把隐藏机制写成公开接口。
+\end{warningbox}
+
+\subsection{Rust 与 JS/TS：可驱动的状态机，和可交互的对象}
+
+Rust 稳定版的核心能力体现在 \texttt{async}、\texttt{await} 和 \texttt{Future}。对话把 \texttt{Future} 写成可被外部驱动的状态机：执行器调用 \texttt{poll()}，结果不是 \texttt{Ready} 就是 \texttt{Pending}；尚未完成时返回 \texttt{Pending}，再由唤醒机制通知执行器继续驱动。它与 C\# 的一个明显区别是：调用 \texttt{async fn} 创建 Future 时，函数体并不会立即开始执行，而是等待第一次 \texttt{poll()}。Rust 还存在实验性的通用 Coroutine 接口，并在类型上区分恢复时输入、暂停时产出和最终返回值；对话要求把这一部分严格视为实验性特性。它对 Rust 的概括是：将协程建模为安全、可组合、可由外部驱动的状态机。
+
+JavaScript 在 ES2015 引入生成器，TypeScript 则补上类型。生成器对象用 \texttt{next()} 恢复，并直接支持双向数据传递；类型 \texttt{Generator}$\langle$\texttt{TYield, TReturn, TNext}$\rangle$ 分别表示中间产出、最终结果和恢复时输入，对话认为这与 Rust 实验性 Coroutine 的类型设计非常接近。除了 \texttt{next(value)}，生成器还提供 \texttt{throw} 向挂起位置注入异常，以及 \texttt{return} 请求提前结束（仍可执行 \texttt{finally} 清理）。\texttt{yield*} 用于把控制权委托给另一个可迭代对象；\texttt{async function*} 则把异步等待与多次产出结合起来。对话对 JS/TS 的概括是：将可暂停的执行过程封装为一个可交互、可组合的对象。
+
+C 语言标准没有提供协程语义。最简单的办法是用状态机模拟执行位置；若要更完整，对话列举了宏封装的 Protothreads、\texttt{setjmp}/\texttt{longjmp}、部分 Unix 平台的 \texttt{ucontext}、汇编或 Fiber，以及库级实现如 libco。它的特点是：协程是一种需要自行实现的机制，而不是语言提供的表达能力。从学习角度看，对话认为 C 很适合用来理解背后的运行原理——这一点直接引出了后面「用 C 当实验室」的讨论。
+
+\subsection{比较时更值得看的四个维度}
+
+若暂时放下语法，对话建议从四个维度理解协程，而不是只问「有没有关键字」。
+
+第一是有栈还是无栈。有栈协程保存整个逻辑调用栈，深层函数里的让步可以相对自然地暂停整个协程，代表是 Lua，内存开销通常较高，依赖运行时栈管理。无栈协程只保存必要的执行状态，嵌套让步通常需要通过 \texttt{await}、\texttt{yield*} 或其他组合机制显式传播，代表是 C++、C\#、Rust 和 JS，优化更多发生在编译器的状态转换里。
+
+第二是单向产出还是双向交互。单向产出时，调用者恢复协程，协程产出值；双向交互则允许恢复时再传入数据。后者让协程可以组织流程，由外部提供交互和执行能力：界面可以更换，执行器可以更换，流程本身依然成立。
+
+第三是谁决定恢复的时机。这个维度直接决定协程被怎样使用。对话列了六种策略：C\# 迭代器由使用者拉取下一步；Lua 与 JS 生成器由外部主动恢复并可传递数据；C\# 与 JS 的异步通常在等待的事件完成后恢复；Rust 的 Future 由执行器轮询驱动；C++ 允许开发者自定义恢复策略；Java 虚拟线程则由运行时透明调度。
+
+第四是非对称还是对称。非对称模型里，\texttt{resume} 进入协程，\texttt{yield} 返回恢复者，Lua 和 JS 属于这类；对称模型里，协程之间可以直接转移控制权，对话认为 C++ 提供了实现此类转移的机制。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{2.4cm}p{9.8cm}}
+\toprule
+语言 & 对话中的设计哲学 \\
+\midrule
+C & 协程是一种可以实现的运行机制 \\
+C++ & 协程是一种可定制的语言机制 \\
+C\# & 协程是一组具有明确契约的编程模式 \\
+Java & 协程式机制是运行时实现线程抽象的基础设施 \\
+Lua & 协程是一种基础控制流原语 \\
+Rust & 协程是一种安全、可驱动的状态机 \\
+JS/TS & 协程是一种可交互的执行对象 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{本章小结}
+
+各语言所说的「协程」，并不是同一种对外接口。Lua 最接近经典的 \texttt{yield}/\texttt{resume} 原语，并且支持双向传递和跨 Lua 函数让步；C++ 把机制留给语言、把语义交给库；C\# 不暴露通用协程，而把它收成迭代器、异步任务和异步迭代器；Java 的虚拟线程维持的是线程模型，并不能当成通用的让步接口；Rust 稳定版的核心是可 \texttt{poll} 的状态机；JS/TS 则把可暂停过程做成可交互的对象。比较这些设计时，有栈或无栈、单向或双向、谁决定恢复、是否对称，比「有没有协程」四个字更说明问题。下一节用一个具体过程说明：为什么把逻辑和时机分开，会比继续追加分类更有用。
+
+\section{同一套推演，为什么能服务批处理、逐步调试和动画}
+
+对话在比较之后，把问题转回提问者自己的 Tile 推理与模拟：这本质上是一个具有连续执行语义的过程，但又常常希望逐步观察、暂停和恢复。这个例子比后面许多分类更实在，因为它直接展示了「同一段逻辑、多种执行时机」。
+
+\subsection{先写出连续的模拟过程}
+
+对话用 C\# 迭代器把模拟写成一个可以逐步产出的过程：每一轮寻找候选、选择动作、应用动作，然后把动作、结果和盘面快照作为一个步骤交出去。
+
+\begin{lstlisting}[language=C++,caption={对话中的 Tile 模拟：连续逻辑按步产出}]
+IEnumerable<SimulationStep> Simulate(Board board)
+{
+    while (!board.IsFinished)
+    {
+        var candidates = FindCandidates(board);
+        var action = SelectAction(candidates);
+        var result = ApplyAction(board, action);
+        yield return new SimulationStep(
+            action, result, board.Snapshot());
+    }
+}
+\end{lstlisting}
+
+这里的业务顺序仍然是清楚的：只要盘面尚未结束，就继续推演。\texttt{yield return} 并不结束这次模拟，而只是把当前步骤交给外部，并保存继续推演所需的状态。模拟过程仍然是一段连续逻辑；它不再自己决定要以多快的速度、为了谁而跑完。
+
+\subsection{换使用方式，不必改模拟过程}
+
+同一个 \texttt{Simulate(board)}，对话写了四种用法。批量模拟时，用 \texttt{foreach} 走完所有步骤并收集指标。逐步推演时，先取出枚举器，用户每点击一次「下一步」就调用一次 \texttt{MoveNext()}，再渲染当前步骤。动画播放时，仍然遍历这些步骤，但每一步等待动画播完再继续。调试观察时，遍历过程中一旦步骤命中断点就停住。
+
+这四种用法消费的是同一段推演，差别只在谁来决定下一步何时发生，以及中途是否要渲染、等待或中断。对话把它的价值写成一句：
+
+\begin{importantbox}{模拟不必知道自己在为谁服务}
+模拟过程不需要知道自己正在服务于批处理、游戏画布、动画播放器还是调试器。执行逻辑写在 \texttt{Simulate} 里；执行时机留给调用方。这正是上一节那句「把执行逻辑和执行时机分开」在具体项目里的样子。
+\end{importantbox}
+
+对话同时也提醒成本：大量批量模拟时，每一步都创建 Snapshot 和产出对象可能影响性能，不能为了协程带来的表达便利而无条件增加开销。这不是对协程本身的否定，而是提醒：控制流模型选对了，仍要为使用方式支付相应的对象和拷贝代价。若批处理并不需要逐步观察，完全可以走另一条不产出快照的路径；那是使用方式的选择，不必倒回去把模拟重新写成四套互不相干的代码，除非性能边界已经要求如此。
+
+\subsection{同一问题，还可以换成别的控制流模型}
+
+在后文展开控制流地图时，对话又回到类似的关卡模拟，列出了六种表达，用来说明：业务算法不必不同，不同的是控制权、时机、观察方式和组合方式。普通函数 \texttt{Simulate(level)} 适合一次性算完。状态机用反复调用 \texttt{Step()} 显式控制进度。生成器适合逐步产出结果，也就是上面 Tile 的写法。异步迭代器适合模拟自身存在异步等待、又需要逐步产出的场景；对话特别指出，若模拟本身完全同步，就不必为了异步渲染而把它改造成异步迭代器。双向协程可以把候选动作 \texttt{yield} 出去，由外部决定采用哪一步，从而把执行过程与决策过程分开。任务依赖图则适合先并行推演多种策略，再汇总比较。
+
+这六种方案不必同时上。它们说明的是同一件事：面对一个软件设计问题，除了数据结构与模块划分，还应该问这个问题天然具有怎样的执行结构，以及该用什么控制流模型来表达它。选择合适之后，往往可以少写大量原本需要手动协调的状态和接口。
+
+\subsection{本章小结}
+
+Tile 模拟把「逻辑连续、时机不连续」写进了一个具体过程：\texttt{Simulate} 只负责推演，批处理、逐步调试和动画各自决定何时索取下一步。这比继续给语言分类更能说明协程的用处。对话同时给出边界：同步模拟不必仅仅为了渲染而改成异步迭代器；逐步产出带来的快照和对象开销，在大规模批处理里可能不可接受。下一节转向提问的第二步：既然 C 适合用来看清这些机制，值不值得用它把高级概念再造一遍，以及应从哪里走。
+
+\section{用 C 当实验室，但不要一次铺开}
+
+提问的第二步接过对话前半部分的一句评论——C 非常适合用来理解协程背后的运行原理——并把它推得更远：能否用 C 实现协程、异步 IO 一类高级概念。提问自己也说，这个想法比较天马行空。对话的态度是肯定的，但把目标从「学会 C」改成了「通过构造来理解概念」。
+
+\subsection{C 是拆解工具，不是终点}
+
+对话的观察是：我们平时接触的大量概念，已经被语言、编译器、运行时和框架封装好了。使用 C\# 的 \texttt{async}/\texttt{await}、Lua 的 \texttt{coroutine}、Rust 的 \texttt{Future}，往往知道它们是什么、怎么用，却不一定清楚它为何出现、没有它会遇到什么问题、实现需要哪些基础能力、哪些复杂性来自问题本身、哪些来自实现方式，以及为什么不同语言会给出不同设计。C 提供的基础能力相对有限，但足够接近计算机的运行模型，因而适合把概念拆开再组装。对话的定位很明确：C 不是研究这些概念的最终目的，而是用来拆解它们的实验工具。有些能力属于 C 语言本身，有些则需要操作系统、CPU 或 ABI 的支持，这个边界本身也值得弄清。
+
+\begin{knowledgebox}{从问题里重新发现，而不是从定义出发}
+对话认为，更重要的不是列出几十个概念再逐一实现——那样很容易变成另一套练习题——而是让前一个问题的解决方案自然产生下一个问题。例如：普通函数执行到一半不能停，于是写出状态机；每次手动记录执行位置太繁琐，于是抽出生成器；嵌套函数也想暂停整个过程，于是走向有栈协程；多个协程该由谁恢复，于是出现调度器；等待时间或网络数据，再逐步引出定时器、IO 轮询、Future，直到异步运行时。调度器不再是预先记忆的知识点，而是实现多个协程之后自己碰到的需求。
+\end{knowledgebox}
+
+对话甚至不建议一开始就去阅读协程的定义，而示范了一条很短的发现路径。希望 \texttt{prepare()}、\texttt{execute()}、\texttt{finish()} 每完成一个阶段就能停下来，由外部决定是否继续；普通函数一旦调用就会跑完，于是把进度写成 \texttt{switch} 状态。问题解决了，但业务逻辑里混进了大量与业务无关的状态编号和提前返回。若再加入循环、局部变量和分支，手动管理会迅速失控。于是把「保存执行位置、下次从这里继续」抽成一套宏，业务代码重新看起来像顺序书写，却能在阶段边界让步。对话用这一步说明：先碰到限制，再抽出机制，概念才会显得必要。本讲义保留这条思路，但不把那组宏展开成一份可直接开工的实现指南——这里的任务是把问题说清楚，而不是开始建实验室。
+
+\subsection{只走一条控制流主线}
+
+对话随后把「值得用 C 重新实现的概念」划成八个探索领域，并给出了一份从跳转、调用栈一直排到效应处理器的长目录，还附上了对照项目清单。作为开阔视野的地图，这些内容并非没有用处；若当成开工计划，却已经是好几年的工作量。本讲义不把那份目录树抄进来，也不把内存管理、类型系统、表达式引擎、存储引擎和架构模式一并铺开。提问从协程出发，真正衔接得上的，是控制流这一条。
+
+对话自己在「最值得优先探索的路线」里，也把控制流主线写成：状态机、生成器、协程、调度器、异步运行时。这与前面「由问题演进」的顺序一致，也是本讲义建议实际采取的路径。走完这一条，已经能把 Tile 例子里的逐步驱动、以及各语言在让步和恢复上的差异，放回可以亲手构造的机制上看一遍。至于语言与表达式、响应式、存储或插件系统，它们可以在控制流走通之后再决定要不要进入，而不应和协程问题同时开工。
+
+对话还把对一个概念的理解分成五层：会使用，知道它如何工作，能够亲手实现，能从问题中发现它，以及面对新问题能够设计出新的概念。用 C 实现表面上是在训练第三层；若始终从问题出发，而不是从已有定义出发，训练的其实是后两层。最终目的也不是手写一个协程库或运行时，而是学会：发现问题，识别本质，构造机制，建立契约，形成抽象。这个目标可以保留；它并不要求现在就把实验室建起来。
+
+\begin{warningbox}{先不要按目录树开工}
+对话列出的完整实验树覆盖跳转、闭包、续体、纤程、事件循环、通道、Actor、DAG、响应式、CPS、Monad 和效应处理器等二十余项，并声明不要求全部用纯标准 C 完成。本讲义把这份清单视为视野，而不是计划。若真要做，就先走控制流主线：状态机，再到生成器、协程、调度器和异步；不要一开头把内存、语言和响应式全铺开。
+\end{warningbox}
+
+\subsection{本章小结}
+
+用 C 重新实现高级概念，对话给的定位是实验室，不是终点：为的是看清概念为何出现、实现依赖什么、复杂性从哪里来。真正有价值的学法，是让前一个问题带出下一个概念。本讲义接受这个方向，但把范围收回到一条可走的路径：状态机到生成器，再到协程、调度器和异步。完整目录树和跨领域对照项目被去掉，以免把视野误写成开工计划。下一节处理提问的第三步：控制流地图该怎么读，才不会重新膨胀成百科。
+
+\section{控制流地图该怎么读}
+
+提问的第三步很短：「谈到控制流方式，正好详细展开谈谈。」对话于是从指令执行出发，一路写到续体、协程、调度、数据流和代数效应，并把它们排成八层。作为地图，这张表有用；作为一套锋利的层级，它容易把边界说得过硬。
+
+\subsection{控制流回答的是执行如何组织}
+
+对话先把问题和数据结构对称起来：数据结构研究数据如何组织，控制流研究执行如何组织。\texttt{if}、\texttt{for}、\texttt{return}、\texttt{yield}、\texttt{await}、\texttt{throw} 并不是孤立的关键字，而是为了表达不同执行需求逐渐形成的机制。哪怕一段只有赋值、加法和输出的程序，也同时包含计算本身，以及「先做什么、再做什么」的组织方式。
+
+控制流需要回答的问题，也比「下一步是什么」更多：在什么条件下执行、执行多少次、执行权交给谁、何时交出、交出后还能不能回来、回来时要保留哪些状态、多个执行过程如何协调。前几个问题催生了传统控制流；后几个问题才逐渐催生协程、续体、异步、调度和事件驱动。若从机器上看，许多高级机制都可以先粗看成：改变执行位置，并保存、恢复与该位置相关的状态。但对话立刻补充，只改变程序计数器是不够的，函数调用、异常和协程还涉及调用栈、局部变量、寄存器和资源生命周期。
+
+\subsection{分层是地图，不是台阶}
+
+对话把控制流分成八层，并预先说明：这不是计算机科学中的唯一标准分类，只是为了从问题演进的角度建立一张便于探索的知识地图；层次也不是技术先进程度的排名，更不是严格的依赖关系。有些是语言原语，有些是运行时机制，有些是建立在基础控制流之上的执行模型。本讲义保留这张地图，但把后半段收紧，不按八层逐条重写。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{1.3cm}p{3.2cm}p{7.2cm}}
+\toprule
+分层 & 对话中的名称 & 主要落点 \\
+\midrule
+L1 & 基础控制流 & 顺序、分支、循环、跳转 \\
+L2 & 结构化控制流 & 函数、递归、提前退出 \\
+L3 & 非局部控制流 & 异常、非局部跳转、续体 \\
+L4 & 可暂停控制流 & 状态机、生成器、协程、纤程 \\
+L5 & 延迟控制流 & 回调、惰性求值、Future / Promise \\
+L6 & 调度控制流 & 调度器、事件循环、异步、线程 \\
+L7 & 关系驱动控制流 & 数据流、依赖图、响应式、消息驱动 \\
+L8 & 可编程控制流 & CPS、Monad、代数效应 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{warningbox}{L5 到 L7 的边界本来就糊}
+把控制流切成八层，会显得完整，洞察密度却容易下降。L1 到 L4 还比较按「执行位置和调用边界」推进：从顺序跳转到可暂停的执行过程。从 L5 起，分层依据转向延迟、调度和关系约束，三者经常叠在同一个系统里。事件循环既在调度任务，也在等待尚未完成的结果；响应式和依赖图都在用数据关系约束执行顺序；异步既像延迟计算，也像被调度器驱动的可暂停过程。本讲义把 L5 到 L7 读作一片交叠的区域，而不是三级台阶。对话自己也说，这些并不是严格依赖，本讲义把这句话认真对待。
+\end{warningbox}
+
+前四层可以用较少的话抓住要点。基础控制流回答接下来做什么、根据什么决定、什么情况下重复，以及必要时直接改变执行位置。结构化控制流用函数封装过程，用递归表达子问题，用提前返回离开当前过程。非局部控制流开始跨越普通返回边界：错误是一种事实，异常是处理这种事实的控制流；在 C 里可以用 \texttt{setjmp}/\texttt{longjmp} 探索非局部跳转，但它并不等同于完整的异常系统，资源清理、异常类型和栈展开还需要额外设计，而且不能跳回已经结束的函数栈帧。续体则提出另一个问题：能不能把「接下来要执行的部分」也表示成一个对象。对话用显式续体传递来说明这一点，并写明它还不是完整的第一类续体捕获。普通函数封装一段计算，续体描述的是从当前时刻起，剩下的计算应如何继续；回调、异步后续、编译器的状态机转换、协程的暂停与恢复，都可以从这个角度去看。
+
+可暂停控制流是这张地图与前两节直接相接的一层。传统函数一旦返回，当前调用就结束了；若希望暂时停止又不结束，最直接的办法是把执行进度变成数据，也就是状态机。生成器进一步问：如何在保持自然代码结构的同时多次产出结果，并让计算的展开速度由消费者控制。协程再问：为什么暂停一定要为了产出，能否单纯为了让步、等待或切换执行权。纤程通常拥有独立的逻辑执行栈，可做用户态上下文切换；对话提醒，它与协程的术语在不同语言和库里并不完全一致，而在 C 中研究纤程，就需要接触寄存器、栈指针、调用约定、ABI 和平台上下文切换。
+
+L5 到 L7 只需记住各自追问的问题，而不必再记一套完整清单。延迟控制流问：能否先描述一个计算，而不立即执行它。回调把未来要执行的行为交给其他模块，它本身不一定是异步的；惰性求值改变的是计算发生的时机；Future 通常表示尚未完成的结果，Promise 在不少模型里代表交付的一方，但具体语义因语言而异，它也不必然意味着多线程或异步 IO。调度控制流问：当存在多个可独立推进的过程时，谁来决定下一个是什么。关系驱动控制流问：能否让数据依赖、任务依赖或消息，而不是手工排列的指令顺序，来约束执行。可编程控制流则把「如何组合这些执行关系」本身变成可复用的抽象，对话举了 CPS、Monad 和代数效应，并把它们放到地图的最外圈。这些名字知道所指即可；没有必要在一份协程笔记里把它们重新讲成小百科。
+
+\subsection{六个共同问题，比八层分类更耐用}
+
+讲了许多控制流方式之后，对话问：能否找到一些共同的研究维度？它给出六个问题。控制权去哪里：下一条指令、被调用者、异常处理者、恢复者，或下一个就绪任务。什么时候执行：立即、条件满足时、被请求时、被恢复时、事件发生时、依赖就绪时，或数据变化时。需要保留什么：跳转目标、返回位置、捕获的环境、当前状态，或可恢复的执行上下文；闭包并不直接等于控制流原语，但是表达回调、续体和延迟计算的重要基础。谁决定执行：调用者、消费者、恢复者、调度器、事件、数据依赖，或效应处理器——对话认为，许多架构差异其实是控制权归属的差异。离开后还能不能回到原执行位置：普通返回和常见的异常传播通常不能，\texttt{yield}、\texttt{await} 和纤程切换可以，续体与效应则取决于具体模型。多个执行过程如何组合：顺序、条件、重复、嵌套、交错、并行、依赖、竞争、响应式或效应处理，其中像 \texttt{WhenAll}、\texttt{Race}、\texttt{Retry} 这样的组合，本身就是更高级的控制流词汇。
+
+这六个问题可以把前两节的语言差异和 Tile 例子重新放回同一张检查表上。Lua 与 C\# 生成器的差别，有一部分落在谁决定恢复、以及嵌套时能否回到原处；Tile 的四种用法，差别则几乎全在时机和所有权，而不在推演规则本身。
+
+对话还用一张更短的表，说明所谓「演进」其实是在分离不同的东西：函数分离计算逻辑与调用位置，闭包分离行为与定义环境的生命周期，续体分离当前计算与剩余计算，协程分离执行逻辑与执行进度，惰性求值分离计算描述与计算时机，调度器分离任务逻辑与执行顺序，异步分离逻辑等待与线程阻塞，数据流和响应式分离计算关系与具体执行顺序。它写明：这些不是一条严格的历史路线，而是从软件设计视角看到的不同分离方向。本讲义同意这个读法。把它们排成世代，只会重新制造虚假的台阶。
+
+\subsection{本章小结}
+
+控制流研究的是执行如何组织。对话提供的八层地图适合用来找路，不适合当成严格分级：L5 到 L7 尤其交叠。更耐用的是六个问题——控制权去哪里、何时执行、保留什么、由谁决定、能否回来、如何组合——以及「高级控制流在把哪些隐含关系分离出来」。读完地图之后，真正要带回去的不是层号，而是下一节那句关于相称的判断。
+
+\section{总结与延伸}
+
+提问把一次关于协程特性的比较，逐步抬成了控制流如何组织执行的问题。对话给出的实质结论，并不依赖那份最长的分层正文。普通函数封装一段计算；协程封装一个可被分阶段驱动的执行过程，并把执行逻辑与执行时机分开。产出、让步和恢复分别服务于观察、控制和保持连续。Tile 模拟说明，同一套推演可以服务批处理、逐步调试和动画，模拟过程不必知道自己在为谁服务。用 C 重新构造高级概念是有价值的实验室想法，但应当按问题演进，而不是按目录开工。
+
+关于控制流的演进，对话认为有一个共同趋势：让原本隐含、固定的执行关系逐渐变得显式、可分离、可组合、可控制。我们起初直接告诉计算机第一步、第二步、第三步做什么；后来才逐渐能够表达：这段计算要在某个条件下执行，可以暂时停止，需要等待一个结果，可以由别人决定何时执行，计算之间存在依赖，需要一种能力却不关心谁来提供，或者应当按照某种规则组合。本讲义把这段话当作对话最值得保留的收束，同时也保持它的分寸：这是从软件设计视角看到的分离方向，不是唯一的历史叙事。
+
+\begin{importantbox}{让表达方式和问题的执行结构相称}
+对话的收尾是：优秀的软件设计，并不是盲目追求更高级的控制流，而是让控制流的表达方式与问题本身的执行结构相称。有时一个 \texttt{for} 循环就足够；有时一个 \texttt{yield} 可以消除整个手动状态协调模块；有时一张依赖图可以替代大量任务编排代码。真正值得掌握的，不仅是这些控制流方式如何实现，更是面对一个问题时，能否看出它需要怎样的执行方式。
+\end{importantbox}
+
+本讲义的压缩也顺着这一判断进行。语言对照只保留真正改变接口形状的差异，Tile 例子写完整，C 实验室收成「状态机到生成器、协程、调度器、异步」一条路径，八层地图留下而硬切法去掉。这里没有开始实现任何一个 C 实验。若要继续，比较稳妥的是先把一个逻辑连续、又需要分步观察的过程写成状态机，再改写成生成器，看清消除了什么、又引入了什么开销。不必从异步运行时或效应系统起步。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

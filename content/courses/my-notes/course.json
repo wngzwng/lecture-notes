@@ -114,6 +114,31 @@
           "figures/fig_28_bio_analogy.jpg": "6a6fffab0a8e7685f99952968cf82d73d1d871d6126632dcb58efc519ae6c820"
         }
       }
+    },
+    {
+      "file": "control_flow_coroutines_zh.pdf",
+      "title": "把执行逻辑和执行时机分开",
+      "order": 3,
+      "expected_pages": 12,
+      "instructor": "ChatGPT 分享",
+      "source_url": "https://chatgpt.com/share/6b0d44d5-f17c-83ec-bdab-c897d48a41db",
+      "source_label": "ChatGPT",
+      "meta": "ChatGPT 分享 · 12页",
+      "web_source": {
+        "tex": "source/control_flow_coroutines/notes.tex",
+        "sha256": "222c50f4c0a95cc08da6203e7389ce6c94cbf0ba0106bc2f9664a7f78e1d6daf",
+        "pdf_sha256": "f79d040f34331b79c4a91dd0523221685d8f3ff0335804821a40cdc3e8b97eec",
+        "expected": {
+          "chapters": 6,
+          "figures": 0,
+          "images": 0,
+          "callouts": 7,
+          "tables": 3,
+          "math": 2,
+          "time_tokens": 0
+        },
+        "resources": {}
+      }
     }
   ]
 }
