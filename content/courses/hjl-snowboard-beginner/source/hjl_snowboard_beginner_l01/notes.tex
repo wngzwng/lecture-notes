@@ -1,0 +1,587 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+\newcommand{\notetitle}{课程笔记：黄嘉蓝《单板初级教程》}
+\newcommand{\notesubtitle}{零基础起步系列全10讲合并}
+\newcommand{\noteauthors}{lecture-to-notes}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{黄嘉蓝单板教学（联合雪研社）}
+\newcommand{\videopublishdate}{2022年7月23日（第一集发布）}
+\newcommand{\videoduration}{约30分12秒（10集合并，实测1811.98秒）}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1FN4y177Sm/}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{本讲说明与分集对照}
+
+本笔记对应哔哩哔哩账号「黄嘉蓝单板教学」（与雪研社联合制作）的零基础起步系列中，\textbf{初级教程全10集}。这10集位于合集「单板零基础到精通」前段；本讲义只整理初级部分，不纳入其后的进阶篇与自由式入门。原片每集约两到四分钟，按既有体育短片做法\textbf{全部合并为一份讲义}。下文时间戳一律采用拼接后的时间轴；各集在原视频中的位置可对照下表。
+
+讲者开场自称「黄嘉蓝单板教学基础篇」。画面以雪坡演示为主，左上角常叠章节标题（如「装备介绍」「居中站姿」「J字型转弯」），底部间歇烧录中文字幕。本讲义按口播、硬字幕与演示画面整理，不另补课程未讲的竞技规则或公园花式。
+
+\begin{table}[H]
+\centering
+\caption{初级教程10集与拼接时间轴对照}
+\begin{tabular}{@{}clp{3.4cm}rr@{}}
+\toprule
+集 & 原标题 & 原视频 & 时长(s) & 拼接起点(s) \\
+\midrule
+1 & 入门介绍 & BV1FN4y177Sm & 207.8 & 0.0 \\
+2 & 基础站姿 & BV1KG4y1q7jD & 128.6 & 207.8 \\
+3 & 平地移动能力 & BV1pK411o7b7 & 135.7 & 336.4 \\
+4 & 直线滑行 & BV1rG4y157Sw & 137.5 & 472.1 \\
+5 & J字型转弯 & BV1u24y1D7i7 & 205.8 & 609.6 \\
+6 & 单脚推坡滑行 & BV1DA41197BX & 165.5 & 815.3 \\
+7 & 左右推坡滑行 & BV1VG4y1J7o2 & 202.0 & 980.9 \\
+8 & 钟摆式滑行 & BV1GR4y1r7i1 & 243.2 & 1182.9 \\
+9 & 阶梯式转弯 & BV1N24y1S7S1 & 191.3 & 1426.1 \\
+10 & 换刃 & BV1GM41117bq & 194.6 & 1617.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+这10集的顺序本身就是一条学习路径：先认识装备并判定前脚，再把居中站姿立住；然后用单脚滑板式移动和上下坡走到能出发的位置；接着在缓坡上直线滑行，并用磨雪与J字型转弯把速度收回来；再进入单脚推坡、左右漂移与横贯；随后绑上双脚做钟摆，用静态旋转把转向做大，走成阶梯；最后用走步模拟把换刃的时机练出来，并在板上找到「压背板—放平—压鞋舌」的脚感。讲者在第10集结尾说明，下一期将进入进阶教程。
+
+\subsection{本章小结}
+
+阅读时应按「装备与前脚$\to$居中站姿$\to$平地与上下坡$\to$直线与减速$\to$推坡与漂移$\to$钟摆$\to$阶梯$\to$换刃」推进。时间戳指合并轴，分集身份见上表。
+
+
+\section{入门：装备、前脚与板上的第一感觉}
+
+第一集要回答的问题很具体：滑单板会用到哪些装备、它们怎么用，以及哪一只脚应当走在前面。讲者先把板竖在雪里，指认结构。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_board_nose_tail.jpg}
+\caption{装备介绍：画面标注板头（上方）与板尾（下方）\vtag}
+\end{figure}
+\srcnote{00:00:14--00:00:20}
+
+雪板两端并不对称：指向滑行前方的是\textbf{板头}，另一端是\textbf{板尾}。板翻过来，与雪接触的那一面是\textbf{板底}。两侧的钢边则分成\textbf{前刃}与\textbf{后刃}——讲者称之为「两条钢边」：一条是前刃，另一条是后刃。后文几乎所有控速与转弯，都建立在「立哪一条刃」之上。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_toe_heel_edges.jpg}
+\caption{同一块板上标注前刃与后刃；硬字幕写着「另一条是后刃」\vtag}
+\end{figure}
+\srcnote{00:00:20--00:00:30}
+
+板上通常有\textbf{两个固定器}（2个）。固定器上方有一块可以掰起来使用的\textbf{背板}；此外通常还有\textbf{两条绑带}（2条）：一条是脚踝绑带，一条是脚趾绑带。绑带上有扣子，把扣子与绑带对上再往下扣，就可以收紧；把扣子上的小扣往上提，就可以解绑。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_binding_highback.jpg}
+\caption{固定器特写：讲者扳起背板，硬字幕写「固定器上面会有背板」\vtag}
+\end{figure}
+\srcnote{00:00:33--00:00:40}
+
+前脚怎么判定？讲者给出一个当场能做的办法：先搓一个雪球放在地上，退到离雪球大概\textbf{十步}（约10步）远的地方，慢慢跑过去踢它。\textbf{通常踢雪球的那只脚是后脚}，另一只就是前脚。讲者自己用右脚踢，因此左脚是前脚。他同时强调：左脚在前还是右脚在前，只是个人喜好和习惯，「对于技术是没有影响的」；也可以两边都试试，哪边舒服用哪边。
+
+\begin{knowledgebox}{前脚只是习惯，不是技术分界}
+讲者把「踢雪球」当作判别前脚的常用办法，而不是实验室测试。口播里的「十步」是距离提示。左右脚在前都不改变后面要学的站姿、立刃与换刃逻辑，只是动作的左右镜像会相反。
+\end{knowledgebox}
+
+穿前脚时，先用后脚把板子轻轻踩住，打开固定器，清理余雪，鞋底也清理一下，再把脚放进去。\textbf{脚跟一定要到底}，两条绑带都要扣上。讲者说，理论上鞋子跟固定器「都是越紧越好」，但「千万不要不舒服」。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_strap_front_foot.jpg}
+\caption{穿上前脚：前脚已入槽，后脚仍在雪上；章节标题为「穿上前脚」\vtag}
+\end{figure}
+\srcnote{00:02:00--00:02:05}
+
+穿好以后，先在雪上来回带一下雪板，体会板底与雪之间「滑溜溜的感觉」。接着把脚趾勾起来，去立\textbf{后刃}，立住后左右搓两下；再把后脚迈到前刃一侧，前脚膝盖往雪里跪，去立\textbf{前刃}，同样左右搓两下。最后试着把整块板抬起来，往左边转一圈；可以了再把后脚放到前刃前面，顺着另外一边也转一圈。这些动作不求滑行，只求先把板拿住、把两条刃的压力找到。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_toe_edge_kneel.jpg}
+\caption{熟悉雪板：右上角脚部特写，硬字幕为「前脚的膝盖往雪里跪」\vtag}
+\end{figure}
+\srcnote{00:02:40--00:02:48}
+
+\subsection{本章小结}
+
+入门阶段要记住三件事：板头、板尾、前刃、后刃和固定器（背板与两条绑带）各是什么；用踢雪球的办法判定前脚，并接受左右脚前只是习惯；穿上前脚后，先在平地体会板底、后刃与前刃，再试着把板抬起来转向。下一集就把这些感觉收进一个要反复使用的站姿。
+
+\section{居中站姿：后面所有动作的底板}
+
+第二集把上一集的前脚穿板延续下来，核心是\textbf{居中站姿}。讲者把它说成「我们在单板上最重要的技术」，往后的技术动作都在这一基础上展开。
+
+做法是：前脚已经穿上，后脚挨着后脚的固定器站在板子上。讲者让人幻想自己是一个守门员，把两手放下来——前手放在板头上方，后手放在板尾上方；髋关节、膝盖、脚踝适当弯曲。然后只需把鼻尖转向板头的前进方向并与之对准，居中站姿就完成了。
+
+这里有一个他专门标成「常见错误」的点：转头看向前方时，\textbf{千万不要把肩膀也一起带过来}，那会破坏身体平衡。正确的做法是把脖子单独转过来，鼻尖对准前进方向。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_wrong_shoulder.jpg}
+\caption{常见错误：转头时肩膀跟着转过来，画面以红圈标出\vtag}
+\end{figure}
+\srcnote{00:04:26--00:04:32}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_neck_only.jpg}
+\caption{正确做法：只把脖子转过来，鼻尖对准前进方向，画面打上绿勾\vtag}
+\end{figure}
+\srcnote{00:04:33--00:04:41}
+
+\begin{importantbox}{居中站姿要留下的画面}
+后脚挨着后脚固定器站在板上；髋、膝、踝微屈；鼻尖对准板头前进方向，但肩膀不要被头部的转动带走。后面无论是滑板式移动、直线滑行还是推坡，讲者都会反复要求先回到这个姿势。
+\end{importantbox}
+
+站稳之后，讲者让人在居中站姿上加入一些基本移动：先张开全身的关节，再折叠全身的关节；重心微微移向板头，再移向板尾；以身体中轴旋转，向两边看背后；再试着摸板头、摸板尾，甚至加上自己会的瑜伽动作。这些不是表演，而是先在静止或近静止里，确认人还能在这块板上伸、屈、移、转。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_fold_joints.jpg}
+\caption{基础移动：在板上折叠全身关节，双手接近板面；硬字幕写「然后再试一下折叠我们全身的关节」\vtag}
+\end{figure}
+\srcnote{00:05:00--00:05:08}
+
+\subsection{本章小结}
+
+居中站姿是后续动作的公共底板：后脚贴着后固定器，关节微屈，鼻尖对前进方向，肩膀不跟着转。先在这块底板上把伸屈、前后移动重心和转身做熟，下一集才把后脚拿下来，真正在平地上走起来。
+
+
+\section{平地移动：单脚滑行与上下坡}
+
+第三集要解决的是：前脚穿着板，怎样在平地上走，又怎样在坡上走上、走下。讲者把平地移动的基本方法叫做\textbf{单脚滑板式移动}，并说「我们的平地移动都得靠它」。
+
+在居中站姿的基础上，后脚有两种蹬法：一是放到后刃外侧，从板头往板尾的方向蹬地推动自己；二是放到前刃外侧，同样从板头往板尾方向蹬地。两种都是「往后蹬、让板往前走」。移动时仍要保持居中站姿：肩膀不要被鼻尖的转幅所带动，单独把脖子转过去，鼻尖对着板头前进方向，以便把路线走直。推动雪板时，用\textbf{小而快的步幅}即可。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_skate_push.jpg}
+\caption{单脚滑板式移动：后脚在板外，硬字幕为「从板头往板尾的方向蹬地推动自己」\vtag}
+\end{figure}
+\srcnote{00:06:15--00:06:22}
+
+上、下坡则要先把刃立住，再迈小步。需要上坡时，\textbf{面朝山上}，板子垂直于滚落线，膝盖往雪里跪，小腿的胫骨压着鞋舌，立起前刃，再借助这条前刃一步一步往坡上小幅迈进。
+
+\begin{knowledgebox}{滚落线}
+讲者后文反复使用「滚落线」：它指雪面上最陡、如果把球放下会滚下去的方向。板子「垂直滚落线」或「横切滚落线」，都是让板横在坡上、不要顺着最陡的方向直冲。上坡走要用前刃「顶住」这个方向，下坡走则改用后刃。
+\end{knowledgebox}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_uphill_toe_edge.jpg}
+\caption{单脚上坡：面朝山上，借前刃一步一步迈；硬字幕为「借助这个前刃为基础」\vtag}
+\end{figure}
+\srcnote{00:07:10--00:07:16}
+
+需要下坡时，改为\textbf{面朝山下}，板子同样垂直于滚落线。后脚迈出来踩在后刃外边，做一个类似坐椅子的动作，脚趾微微勾起来，立住后刃，再借助后刃一步一步往山下小幅迈进。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_downhill_heel_edge.jpg}
+\caption{单脚下坡：章节标题为「单脚下坡」，后脚在后刃外侧，板横在坡上\vtag}
+\end{figure}
+\srcnote{00:07:30--00:07:38}
+
+\subsection{本章小结}
+
+平地靠单脚滑板式移动：后脚在后刃外或前刃外，从板头向板尾蹬，步幅小而快，并始终用居中站姿把方向看直。上坡面朝山上、胫骨压鞋舌立前刃；下坡面朝山下、坐椅子立后刃。有了这两步，才能安全走到下一集要用的缓坡起点。
+
+\section{直线滑行：先走得远，再顺着滚落线滑下去}
+
+第四集把上一集的滑板式移动延长成\textbf{单脚助力滑行}：仍是蹬一脚，但随即把后脚迅速站回板子上，找回居中站姿，脖子拧过去看着板头前进方向，让板自己再滑一段。讲者说，这样可以更省力地走更远的路。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_assisted_glide.jpg}
+\caption{单脚助力滑行：后脚刚踏上或即将踏上，硬字幕为「脖子拧过去」\vtag}
+\end{figure}
+\srcnote{00:08:24--00:08:34}
+
+真正的\textbf{直线滑行}要换到小缓坡上。讲者特别叮嘱：小缓坡必须有足够的距离和空间，好让人安全地慢慢停下来。先前脚穿板，适当爬坡；到达适当高度后把板调直，对准滚落线，另一只脚踏到板上，让板子顺着滚落线下滑，再慢慢停住，并保持居中站姿。一开始可以在相对低一点的坡度进行，熟悉了再慢慢增加坡度。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_straight_glide.jpg}
+\caption{直线滑行：后脚已踏上，板对准滚落线；硬字幕为「让我们板子顺着滚落线下滑」\vtag}
+\end{figure}
+\srcnote{00:09:02--00:09:10}
+
+\begin{warningbox}{先选得出能停下来的缓坡}
+直线滑行本身几乎不主动刹车。讲者把「足够的距离和空间、让我们安全地慢慢停下来」放在动作之前：坡度可以以后再加，出发空间不够则不要先冲。
+\end{warningbox}
+
+熟悉之后，再在直线滑行里加入不同身体姿态：在板头与板尾之间微微调动重心，或在前刃与后刃之间切换重心，或试着去摸板尾、摸板头。这些变化是为了提高滑行中的平衡，不是新的转向技法。转向和主动减速，要等到下一集的磨雪与J字型转弯。
+
+\subsection{本章小结}
+
+助力滑行是「蹬一下、马上站回去」，用居中站姿把滑行段落接起来。直线滑行则是在有足够停走空间的小缓坡上，把板对准滚落线，后脚踏上，顺着滑下并保持站姿。能在直滑里稳住之后，下一集才教怎样主动把速度收回来。
+
+\section{J字型转弯：先磨雪，再把后脚收回板上}
+
+第五集学习\textbf{J字型转弯}。讲者补充了一句：它也是往后乘坐缆车「必会的一个重要技巧」。正式转弯之前，先学\textbf{脚尖和脚跟磨雪减速}——在单脚直线滑行时，用后脚的脚跟或脚前掌在雪上拖拽，达到减速和停止。
+
+先做脚跟磨雪。还是在小缓坡上进入单脚直线滑行，接近平缓处想停时，把后脚跟伸到后刃外面，往下踩雪拖拽，直到慢慢停住。这个过程中，左脚在前的人会往左边稍微转一点，右脚在前的人则会往右边，讲者说这都是正常的：身体跟着它，脚后跟踩紧，等它停下来就好。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_heel_drag.jpg}
+\caption{脚跟磨雪减速：后脚跟已伸到后刃外侧，在雪上拖出痕迹\vtag}
+\end{figure}
+\srcnote{00:10:52--00:11:05}
+
+脚尖磨雪则相反：接近平地时，后脚前掌伸出前刃外，膝盖往雪的方向跪，小腿胫骨压鞋舌，脚尖往下拖拽雪来制造减速。此时左脚在前的人会微微往右旋转，右脚在前的人则往左，同样只需跟随这个旋转慢慢停下来。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_toe_drag.jpg}
+\caption{脚尖磨雪减速：硬字幕为「脚尖往下拖拽雪来制造减速」\vtag}
+\end{figure}
+\srcnote{00:11:49--00:11:54}
+
+J字型转弯与上面的磨雪动作是一样的，差别只有一句：\textbf{后脚完全放在板子内}，不要从前面刃或后刃那边出来，两只脚做一样的动作。后刃J字型转弯时，动作「稍微有点像要往后坐椅子一样」，脚尖抬起来，脚跟往后刃踩下去。前刃J字型转弯略有不同：两只脚都在板子正上方，同样不从刃边探出；但要通过膝盖往雪的方向跪、小腿胫骨压鞋舌，脚踝稍微保持住角度，\textbf{不用踮脚尖}，这样把前刃立起来，慢慢减速。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_heel_j_turn.jpg}
+\caption{后刃J字型转弯：两脚都在板上，硬字幕为「要往后坐椅子一样的感觉」\vtag}
+\end{figure}
+\srcnote{00:12:34--00:12:41}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_toe_j_turn.jpg}
+\caption{前刃J字型转弯：身体前压，硬字幕为「我们要通过膝盖往雪的方向跪」\vtag}
+\end{figure}
+\srcnote{00:13:05--00:13:15}
+
+\begin{warningbox}{前刃不要靠踮脚尖来立刃}
+从这一集的前刃J字开始，到后面的前刃推坡，讲者多次强调「不用踮脚尖」「千万不能踮脚尖」。前刃的压力来自膝盖往雪里跪、胫骨压鞋舌，而不是把脚尖踮起来。
+\end{warningbox}
+
+\subsection{本章小结}
+
+磨雪是单脚时期的刹车：脚跟在后刃外踩雪，或前掌在前刃外拖雪，身体跟着自然产生的轻微旋转停下来。J字型转弯把同一动作收回到板上，两脚都在刃与刃之间：后刃用坐椅子、脚跟压刃，前刃用跪压鞋舌、不踮脚尖。能在缓坡末端画出一个J并停下，才具备进入推坡滑行的条件。讲者还把这一技指定为日后上下缆车的预备。
+
+
+\section{单脚推坡：用立刃角度决定走还是停}
+
+第六集学习\textbf{单脚推坡滑行}。讲者先安排一个「踩油门」练习，用来熟悉板刃。来到练习道，单脚穿板，\textbf{面朝山下}，板子横切滚落线，用脚掌像踩油门一样控制板子的\textbf{立刃角度}：脚掌往下踩，立刃角度减小，板就开始往前走；脚掌勾起来，立刃角度增加，就能减速或停下。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_gas_pedal.jpg}
+\caption{「踩油门」练习：红圈标出脚掌，右上角为脚部特写，硬字幕为「控制板子的立刃角度」\vtag}
+\end{figure}
+\srcnote{00:14:08--00:14:18}
+
+随后是\textbf{单脚后刃推坡}。面朝山下，居中站姿，板子横切滚落线；后脚放到板上，顶着后脚的固定器站，并记得\textbf{留半个鞋跟}（约1/2只鞋跟露出）\textbf{在后刃外面}，用来减速和保持平衡。下一步，鼻尖正指着滚落线，髋关节略微折叠，两个膝盖顺着固定器的角度打开，顶着固定器站。然后试两个脚尖往下踩，板子就开始走；两个脚尖往上提，板子就停。如此反复。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_heel_sideslip.jpg}
+\caption{单脚后刃推坡：右上角可见鞋跟留在后刃外，硬字幕为「记得要留半个鞋跟在后刃外面」\vtag}
+\end{figure}
+\srcnote{00:14:35--00:14:43}
+
+\textbf{单脚前刃推坡}则改为面朝山上，居中站姿，后脚顶着固定器，板子横切滚落线，并\textbf{留半个脚掌}（约1/2只脚掌露出）\textbf{在前刃外边}，同样为了减速和平衡。鼻尖正指着山上；盆骨稍微往前刃方向平移，小腿胫骨要压着鞋舌，脚还可以稍微用一点力气固定住，但千万不能踮脚尖。在这一身体姿态下，膝盖稍微伸直，板子就会开始走；往斜下方一跪，就会减速或停下来。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20_toe_sideslip.jpg}
+\caption{单脚前刃推坡：面朝山上，板横切滚落线；硬字幕即为「板子横切滚落线」\vtag}
+\end{figure}
+\srcnote{00:15:21--00:15:32}
+
+\begin{importantbox}{推坡的油门在脚掌，刹车在立刃}
+后刃推坡：脚尖下踩就走，脚尖上提就停，并留半个鞋跟在后刃外。前刃推坡：膝盖稍伸就走，斜下方一跪就停，留半个脚掌在前刃外，胫骨压鞋舌，不踮脚尖。两种推坡都先把板横切滚落线，再谈左右移动。
+\end{importantbox}
+
+\subsection{本章小结}
+
+推坡把「走与停」收成可重复的立刃练习。先用踩油门体会角度变化，再分别在后刃（面朝山下）和前刃（面朝山上）上把半个鞋跟或半个脚掌留在刃外。下一集不再只是沿滚落线往下推，而是给这套动作加上往左、往右的方向。
+
+\section{左右推坡与横贯：把方向加进去}
+
+第七集给推坡滑行加上左右移动。先说单脚后刃：想往左边飘时，左脚脚尖踩下去，右脚脚尖保持勾着；想停时回正，两个脚一起勾起来。想往右边，则鼻尖指着右边，右脚踩下来、左脚仍勾着，再双脚勾起回正。讲者为了让人看清，还会让双手跟着脚尖一起抬起、放下。口诀可以记成：\textbf{鼻尖指向想去的地方，去哪边就踩哪边的脚尖，另一边保持勾着}。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_21_heel_drift.jpg}
+\caption{后刃左右漂移：黄色箭头标出移动方向，硬字幕为「鼻尖指向我们想去的地方」\vtag}
+\end{figure}
+\srcnote{00:17:08--00:17:16}
+
+前刃左右漂移的逻辑对称，但换到了脚跟：想往左边走时，左脚脚跟稍微往下踩，鼻尖指向要去的方向；回正时看回山上，两个膝盖往斜下方一跪就停住。另一边一样，鼻尖对斜下方，对应那边的脚跟往下踩。讲者同样用双臂同步演示脚下动作。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_22_toe_drift.jpg}
+\caption{前刃左右漂移：黄色箭头标出路径，硬字幕为「鼻尖对斜下方」\vtag}
+\end{figure}
+\srcnote{00:18:05--00:18:11}
+
+最后再加上往前进方向放重心，好在横贯雪坡时走得更远、更稳。后刃往左横贯时，把头放到「想走的那一边」所对应的板头上方；往右则把头放到板尾上。前刃左右横贯雪道也一样：把头放到板头上，或放到板尾上，就能压到相应的重心点。先进入前刃双脚推坡（这里的「双脚」仍是单脚穿板、后脚踏在板上的推坡姿势），再按「放重心—回正」反复练习。
+
+\subsection{本章小结}
+
+左右推坡是在已经会走、会停的推坡上，用鼻尖指定方向，并用「一边踩、一边勾」（后刃用脚尖，前刃用脚跟）把板带向那一边；回正就回到横切、立刃刹车。再把头和重心放到前进一侧的板头或板尾上，横贯才会又远又稳。把这套「加强型」单脚推坡做熟，下一集就可以绑上双脚，开始画钟摆。
+
+\section{钟摆式滑行：绑上双脚，画出钟摆}
+
+第八集进入\textbf{钟摆式滑行}。讲者把它说成往后学会换刃「一个非常重要的组成部分」。结合上一集加强型单脚推坡，这一集可以到练习道上\textbf{穿上双脚}，先做回一样的练习：从双脚后刃推坡开始，加一点点往左飘、往右飘，再加入重心，稳稳地横贯雪道。讲者说，之前训练得当的人，甚至会觉得绑上双脚比较简单；不知不觉就已经进到钟摆的内容里了。
+
+顾名思义，钟摆式滑行就是用前刃或后刃，在雪道上来回滑出像钟摆一样的形状。以后刃往左为例，讲者要求先做到\textbf{三个点}（3个点）：第一，鼻尖指着想去的地方，头要压到板头这边，让重心略多地压到前进方向；第二，左脚脚尖稍微往下踩，给板子往左走的讯号；第三，旋转盆骨，让盆骨两边的小骨头指向想去的方向。三者合在一起，才能在雪道上更好地左右横切。想停时，只需把视线轻轻往山上带，两个脚尖勾起来做立刃刹车。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_23_pendulum_heel_signal.jpg}
+\caption{后刃钟摆式滑行：红圈标出左脚尖，硬字幕为「给板子往左走的讯号」\vtag}
+\end{figure}
+\srcnote{00:21:04--00:21:10}
+
+\begin{importantbox}{后刃钟摆的三个点}
+鼻尖与头先指向并压向要去的一侧，重心略多落在前进方向；对应一侧的脚尖轻轻下踩发出导向讯号；再旋转盆骨，让盆骨两侧的骨点指向目标。停的时候把视线带向山上，双脚尖勾起立刃刹车。
+\end{importantbox}
+
+前刃钟摆是同样的三个注意点。第一，鼻尖指向想去的地方，头也微微往这边探，把重心稍微压到领先脚；第二，想去哪个方向，哪边的脚跟就轻轻往下踩，给板子导向；第三，稍微旋转盆骨，让盆骨侧面的小骨头指着前进方向。想停时与后刃一样，视线轻轻往山上带，两腿立刃刹车。熟悉之后，再慢慢把钟摆的速度、动作幅度和稳定性提高，做到视频后段展示的那种更完整的来回。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_24_pendulum_toe_heel.jpg}
+\caption{前刃钟摆式滑行：红圈标出侧向那只脚的脚跟，作为导向点\vtag}
+\end{figure}
+\srcnote{00:22:19--00:22:26}
+
+\subsection{本章小结}
+
+钟摆是双脚上的加强型推坡：先能左右微飘并横贯，再按「视线与头、脚掌或脚跟的讯号、盆骨旋转」三点把轨迹画成钟摆，用把视线带向山上的立刃刹车收住。它被讲者明确标为换刃的组成部分。下一集不再只是横切来回，而是把板头更多地转向山下，为换刃把旋转做大。
+
+\section{阶梯式转弯：把旋转做大，为换刃做准备}
+
+第九集学习\textbf{静态旋转练习}和\textbf{阶梯式滑行}，目的是提高换刃的成功率。静态旋转在平缓的雪地上进行，\textbf{不需要穿板}，先取居中站姿，旋转盆骨，从而带动两个膝盖以及脚踝同时旋转。如果做对了，雪鞋会在雪地上留下两个像雨刷刷过一样的扇形。讲者解释：以下半身关节为主导带动的旋转，能让雪板形变，最直接地把想要的讯号给到雪板。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_25_static_rotation_wiper.jpg}
+\caption{静态旋转练习：未穿板，雪地上可见扇形刮痕；硬字幕为「留下两个像雨刷刷过一样的扇形」\vtag}
+\end{figure}
+\srcnote{00:24:28--00:24:37}
+
+带着这个收获再练阶梯式转弯。它与前面的钟摆式滑行非常相似，只不过阶梯式转弯时要\textbf{更多、更有效地旋转雪板}，让板头指向山下，然后再转回来，横过来，停下来。\textbf{两边刃分别做3--5次的重复练习}，雪上走出来的痕迹就会像一个阶梯，所以叫做阶梯式滑行。
+
+上场时，先到练习坡，头先看往想去的方向，头跟肩稍微把重心放向前进方向，再用与静态旋转一样的方法，用盆骨的旋转带动全身关节，让板子走起来。对到山下了，就转回来。尽量往左右两边都做；前刃也要做一样的练习：头指向想去的地方，头跟肩放重心，旋转盆骨带动全身，另外一边也要练。讲者在这一集结尾说：到这里，换刃所需要的技巧已经学会，身体也已经准备好了，下一集就来学习如何换刃。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_26_stair_turn.jpg}
+\caption{后刃阶梯式转弯：在练习坡上转动身体，硬字幕为「用盆骨的旋转带动我们全身的关节」\vtag}
+\end{figure}
+\srcnote{00:25:31--00:25:45}
+
+\subsection{本章小结}
+
+静态旋转先在不穿板的雪地上，用盆骨带动膝、踝一起转，以「雨刷扇形」判断是否做对。阶梯式转弯把同样的旋转用到钟摆的轨迹上，让板头对到山下再转回横切停下；两边刃各重复3--5次，痕迹如阶梯。讲者把这一步视为换刃前的最后一块准备。
+
+\section{换刃：时机、幅度，以及鞋子里的三种感觉}
+
+第十期（第10期）是初级教程的最后一期，内容是\textbf{换刃}。讲者把它称作单板学习过程中「一个非常重要的里程碑」。真正上场前，先做\textbf{走步模拟转弯}，为的是让身体提前适应换刃时动作的时机和幅度。
+
+模拟从后刃换到前刃时：先把头往想去的方向探出去并指着那个方向，人就会开始斜切坡，重心略微压于领先的脚上；然后头、两个肩、盆骨、膝盖、脚踝同时往想去的方向旋转，到达前刃后，重心回到中间，完成这一次后刃到前刃的转弯。从前刃换到后刃也一样：头指向并探出，重心略微压于领先脚，开始斜切坡，上述关节同时旋转，来到后刃后重心回到中间。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_27_walk_sim_edge_change.jpg}
+\caption{走步模拟后刃换前刃：未穿板在坡上走出换刃轨迹，硬字幕为「重心略微压于领先的脚上」\vtag}
+\end{figure}
+\srcnote{00:27:34--00:27:40}
+
+到练习道上实践时，步骤被收成更短的口令：先往一边探重心、斜切坡，全身关节以髋关节为主导带动去旋转，重心回中完成换刃；另外一边一样，压重心、旋转、回到中间。反复「探重心、旋转、回到中间」。
+
+最理想的情况下，讲者希望人在鞋子和雪板之间找到三种对应感觉：\textbf{后刃时}，前脚雪鞋感觉是靠着前脚固定器背板的；\textbf{换刃过程中走平板时}，前脚脚底觉得踩平了固定器；\textbf{前刃时}，前脚在雪鞋里是小腿胫骨压着鞋舌的感觉。熟悉换刃以后，不妨去找上面提到的这些感觉，并按「压背板、放平、压鞋舌」循环体会。讲者最后预告：下一期将进入进阶教程。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_28_flat_binding_feel.jpg}
+\caption{换刃过程中的平板阶段：红线标出脚底与固定器的接触，硬字幕为「踩平了固定器」\vtag}
+\end{figure}
+\srcnote{00:29:16--00:29:24}
+
+\begin{importantbox}{换刃时要找的三种脚感}
+后刃：前脚靠着前脚固定器的背板。走平板：前脚脚底踩平固定器。前刃：小腿胫骨压着鞋舌。这三种感觉把前面学过的立刃、不踮脚尖和盆骨旋转，收成可以在一只前脚里检查的反馈。
+\end{importantbox}
+
+\subsection{本章小结}
+
+换刃先在走步里把「探头与指向、重心略压领先脚、全身以髋为主导旋转、到达新刃后重心回中」的时机走顺，再回到练习道上左右重复。理想反馈是后刃靠背板、平板踩平、前刃压鞋舌。初级教程至此结束，讲者把下一阶段交给进阶篇。
+
+\section{总结与延伸}
+
+讲者在第十期把换刃称作初级教程的里程碑，并在片尾明确预告「下一期会进入到我们的进阶教程」。就这10集本身而言，他给出的不是分散技巧，而是一条必须按依赖关系走完的路径。
+
+本讲义据此压缩为下面这条主线。先认识板头、板尾、前刃、后刃与固定器，用踢雪球判定前脚，在板上找到刃感；再把居中站姿立成底板，并守住「只转脖子、不转肩膀」。然后用单脚滑板式移动和前、后刃上下坡走到能出发的位置；在有足够停走空间的缓坡上直线滑行，再用磨雪与J字型转弯把速度收回来。推坡把走与停收成立刃油门，左右漂移和横贯加上方向与放重心；绑上双脚后，用鼻尖、脚部讯号和盆骨旋转画出钟摆。静态旋转把「下半身主导的旋转」单独练出来，阶梯式转弯再把旋转做大，让板头对到山下。最后，走步模拟解决换刃的时机与幅度，鞋子里的三种感觉用来检查有没有真正换过去。
+
+若干边界需要单独记住，以免把口播推得过满。「十步」「半个鞋跟」「半个脚掌」「3--5次」都是讲者给出的练习尺度，不是实验室读数；左右脚在前「对技术没有影响」，是讲者的判断；J字型转弯「也是往后乘坐缆车必会的技巧」，是他给出的应用指向，本讲义未展开缆车操作。前刃一再禁止踮脚尖，后刃则反复出现「坐椅子」和勾脚尖。本笔记不包含进阶篇与自由式入门；若要继续，应按讲者自己的预告进入后续系列，而不是在初级换刃上自行加难。
+
+\begin{table}[H]
+\centering
+\caption{初级10集的技能依赖（据口播顺序整理）}
+\begin{tabular}{@{}clp{7.2cm}@{}}
+\toprule
+集 & 主题 & 这一集给下一集准备了什么 \\
+\midrule
+1 & 装备与前脚 & 认识刃与固定器，前脚能穿上并找到刃感 \\
+2 & 居中站姿 & 为所有滑行提供可重复的底板 \\
+3 & 平地移动 & 能在平地和坡上单脚走到出发点 \\
+4 & 直线滑行 & 能顺着滚落线滑一段并保持站姿 \\
+5 & J字型转弯 & 能主动减速、停住，并作为缆车预备 \\
+6 & 单脚推坡 & 用立刃角度控制走与停 \\
+7 & 左右推坡 & 加上方向与横贯时的放重心 \\
+8 & 钟摆式滑行 & 双脚上画出可重复的左右摆动 \\
+9 & 阶梯式转弯 & 把旋转做大，让板头对到山下 \\
+10 & 换刃 & 在时机、幅度与三种脚感里完成里程碑 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

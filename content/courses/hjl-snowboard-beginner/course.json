@@ -1,0 +1,72 @@
+{
+  "id": "hjl-snowboard-beginner",
+  "title": "黄嘉蓝《单板初级教程》",
+  "institution": "黄嘉蓝单板教学",
+  "term": "2022",
+  "description": "黄嘉蓝单板教学与雪研社联合制作的零基础起步系列。根据哔哩哔哩初级教程全 10 集（合集「单板零基础到精通」前段，自 BV1FN4y177Sm 起）合并整理。",
+  "tags": [
+    "滑雪",
+    "单板",
+    "体育",
+    "Bilibili"
+  ],
+  "featured": false,
+  "source_url": "https://www.bilibili.com/video/BV1FN4y177Sm/",
+  "items": [
+    {
+      "file": "hjl_snowboard_beginner_l01_zh.pdf",
+      "title": "黄嘉蓝《单板初级教程》",
+      "order": 1,
+      "expected_pages": 26,
+      "duration_minutes": 30,
+      "instructor": "黄嘉蓝",
+      "source_url": "https://www.bilibili.com/video/BV1FN4y177Sm/",
+      "source_label": "哔哩哔哩",
+      "meta": "黄嘉蓝 · 30min · 26页",
+      "web_source": {
+        "tex": "source/hjl_snowboard_beginner_l01/notes.tex",
+        "sha256": "27275d6c808d5c0f3b6f7962490e1cd6d75fa89835d45b93a63b85735d4e7344",
+        "pdf_sha256": "9b230344062bcc47ca4d4653916caa7bc0aa0c956603cec043464e6b2c16cb71",
+        "expected": {
+          "chapters": 12,
+          "figures": 28,
+          "images": 28,
+          "callouts": 8,
+          "tables": 2,
+          "math": 7,
+          "time_tokens": 56
+        },
+        "resources": {
+          "figures/fig_01_board_nose_tail.jpg": "026e78bb6446405b15acf93fe8cf1f4a66a710425659d3b570e7c99c57fef21a",
+          "figures/fig_02_toe_heel_edges.jpg": "07bd326f77acd8dbfc6e2e8af8b64161a452135dd67305a2477ff7190ba306b8",
+          "figures/fig_03_binding_highback.jpg": "8031d85b9acfa4ed662042571e277bfb9876f6ae32ef7515340eb7cf3990b298",
+          "figures/fig_04_strap_front_foot.jpg": "0e7194c068018aaa592dad487af64729c0aa5b81c24150e611a75faf9558fca6",
+          "figures/fig_05_toe_edge_kneel.jpg": "0e39f969565a0750656258e1ffbe588cccc278b28a7e67076caaf1f6cd30910c",
+          "figures/fig_06_wrong_shoulder.jpg": "158c49473c21ceb809c773b10536a305dcb0bbf0036f07ea0bc72a91f349de23",
+          "figures/fig_07_neck_only.jpg": "6ea5d34b2eba31a9a42a2fd3e6b63f3a45bbd2277bebd68aa70aa99eadae23a5",
+          "figures/fig_08_fold_joints.jpg": "47519268ccbb711ee8f14583c17a847149f7124688ccb6f6c0a89bc6935cb6d3",
+          "figures/fig_09_skate_push.jpg": "938df2d948a68a05522585b74fe78402c13da0dcf8262670672ceddc58e3909b",
+          "figures/fig_10_uphill_toe_edge.jpg": "66c96237b70609cffef6230b3017d6752f2283f1a5423498d9b0dff3ba2ddac2",
+          "figures/fig_11_downhill_heel_edge.jpg": "57ee6d43a2296eb85651c91b46670d3fb7abb9ee237bade01a90eea52b53ccb7",
+          "figures/fig_12_assisted_glide.jpg": "996401e9957f9275e7b12a4742766f958eaa77974ea3e8dde4635623437c9c23",
+          "figures/fig_13_straight_glide.jpg": "f394834ad9184c25b33821ca73d0c6358d857eb779cc4be330812d7891cb19e4",
+          "figures/fig_14_heel_drag.jpg": "1426a5866c0450ad40f566ef1e9c2d8c12b4b173786d386906c562046e111c53",
+          "figures/fig_15_toe_drag.jpg": "86f82105b93798de813b1d55571b81eb910d90d68b7d18999be32c28b7fe2051",
+          "figures/fig_16_heel_j_turn.jpg": "64f3f7c5f3d1a825d0ced472f29ebc0fe4de5f1bb99ba8e35e8bf4b05163deea",
+          "figures/fig_17_toe_j_turn.jpg": "d5b21213a6bea7ef934d112716b0afde294942777eabcd11943ac5a8940e7433",
+          "figures/fig_18_gas_pedal.jpg": "22121e0283758e8dfc2f27ab1b542a2d7c8052fbb83dda10c8a6b76306f64cc6",
+          "figures/fig_19_heel_sideslip.jpg": "59823a866b30368ea9d7141adc97fa0ea0f412aa5e1ae2063725e74793256640",
+          "figures/fig_20_toe_sideslip.jpg": "ea742e044545b5890f47683250e2ac7848546fa8dbd982f01e6c0f96062ab589",
+          "figures/fig_21_heel_drift.jpg": "1cd1c999bdb80ec94823bf87b7166531637884d4fe8bd70b0046d908c2dbe88e",
+          "figures/fig_22_toe_drift.jpg": "7e11a47a921671e029401235c3824a77660e1973bddf5380efef5a3a4b339cbd",
+          "figures/fig_23_pendulum_heel_signal.jpg": "4a7bfcdd479d5001a058b97a3b7f1b1bc3b699c0aff9cdf11c1b400ceb0e4e5d",
+          "figures/fig_24_pendulum_toe_heel.jpg": "a549a4bb8cc4ae7653afd97cca5ce5f91e6fb407487d0f22e242aa709bcf2e10",
+          "figures/fig_25_static_rotation_wiper.jpg": "8c29bfeffdc5173adce1b75b6fa846b2ce948d9bc7e1152f74a3c0a6efe3fa62",
+          "figures/fig_26_stair_turn.jpg": "7882c5329e110e176e2b4595af1f4cbce0497c9258e6321e98d4c48ef46037db",
+          "figures/fig_27_walk_sim_edge_change.jpg": "5fa6dacc7cde8d24116b62275a6c4bea9b7e957640853364b3545967c5e76fec",
+          "figures/fig_28_flat_binding_feel.jpg": "0fb19982efad3bea7a868095f94b5851b2d5573d9c713e483e3a5e11b468cf2d"
+        }
+      }
+    }
+  ]
+}
