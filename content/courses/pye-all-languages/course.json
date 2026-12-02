@@ -1,0 +1,71 @@
+{
+  "id": "pye-all-languages",
+  "title": "长路Pye《如何一次性掌握所有编程语言》",
+  "institution": "长路Pye",
+  "term": "2025",
+  "description": "根据哔哩哔哩长路Pye讲座「如何一次性掌握所有编程语言」（BV1Fpgbz4EvN，约 3 小时 37 分钟）整理的一份讲义，用语言模型树把声明式、并发、显式状态、模块与对象、纯函数式、逻辑与约束以及元编程串起来。",
+  "tags": [
+    "编程语言",
+    "计算机",
+    "Bilibili"
+  ],
+  "featured": false,
+  "source_url": "https://www.bilibili.com/video/BV1Fpgbz4EvN/",
+  "items": [
+    {
+      "file": "pye_all_languages_zh.pdf",
+      "title": "长路Pye《如何一次性掌握所有编程语言》",
+      "order": 1,
+      "expected_pages": 31,
+      "duration_minutes": 217,
+      "instructor": "长路Pye",
+      "source_url": "https://www.bilibili.com/video/BV1Fpgbz4EvN/",
+      "source_label": "哔哩哔哩",
+      "meta": "长路Pye · 217min · 31页",
+      "web_source": {
+        "tex": "source/pye_all_languages/notes.tex",
+        "sha256": "d7c9cca592080e3b4a70fc6673a1a395a5ba3652a1a4cc1b6b69554fb066b62c",
+        "pdf_sha256": "561cb5405ee58c8f281dde9f148eda0fde3d81e9e4a2e414f17829a4d1fc3aae",
+        "expected": {
+          "chapters": 11,
+          "figures": 28,
+          "images": 28,
+          "callouts": 6,
+          "tables": 2,
+          "math": 39,
+          "time_tokens": 56
+        },
+        "resources": {
+          "figures/fig_01_language_model_tree.jpg": "e7338356237125bbf90e63110df6ad30895efedd78324cc3fdc561eb51f57d7b",
+          "figures/fig_02_pragmatism_vs_reductionism.jpg": "5d60200cb97109e213681cbd8f9274fd46d6f61a478a546ad031c8249bcc7072",
+          "figures/fig_22_sqrt_iterative_declarative.jpg": "7c096f4f4444e6611c867612a954e85c67256704955b6ff5b753b30a92a813fa",
+          "figures/fig_03_mergesort_declarative.jpg": "5093f352e852a950d0b43a34ba65cce5bf89f0bb40415c28928935b16136f2a3",
+          "figures/fig_23_reverse_linked_list.jpg": "e23421aec281e8632478468978d412d56c6015d87ecc94aa2561622a5db66a2b",
+          "figures/fig_26_iterate_higher_order.jpg": "db77834ca6e6aac5b01dd5139beb1b7802b4131a3c171a2e25781b5b1b11b6d9",
+          "figures/fig_04_system_process_thread.jpg": "9fe6f259857248b55b70405546119deebe0a96b9b00e0104c8dae7f3a7c2c39a",
+          "figures/fig_16_java_thread_vs_seq.jpg": "9d38f3404c6f48677c25ecf2c99f8a5721b288c0c2310f9ec794c2d2c941bfec",
+          "figures/fig_05_thread_implementations.jpg": "c9a32a61f6f8a09d79f8f4f099b45df6f505bc82da3684fd372c82183ea3928f",
+          "figures/fig_06_channel_rendezvous.jpg": "d29b0291555351b6902381845f6044799a36de30f5aa9d7320765d443c2a84c8",
+          "figures/fig_17_go_channel_pipeline.jpg": "3e9f90cab3820a139f9e583842471bca555345ec34528388abd178dd836376f6",
+          "figures/fig_07_static_vs_dynamic_typing.jpg": "d949d29ced5188ce83bc2504bb24b64eac3122a7434901d479349ad8e3180690",
+          "figures/fig_08_pass_by_ref_vs_value.jpg": "549d5f247c4a846b1ecf1d750f1e597df3452a4d0c658acaf6019e7bb1128f0d",
+          "figures/fig_09_semaphore.jpg": "c50f9c7ff0421bd8af3106f224da42443d78c2c54ccbe29a7e087f212edf3f99",
+          "figures/fig_10_lockfree_stack.jpg": "81b6b76a5b75c20d68e7f07f250797d1332f370c56c202aeb7d992bc8399e676",
+          "figures/fig_18_condition_variable.jpg": "b0db2b2a798fab351db96ab493ffc484558aab44f9a6d82ff5a7e2b746282acf",
+          "figures/fig_11_module_implicit_explicit.jpg": "338b2d48cf29b9121db6830b02642aa6d79182f320dd7128f803ea60ff57d096",
+          "figures/fig_12_tooling_explicit_implicit.jpg": "7339beb8000aee070f31472f129306b0279429531b4b2a33511d633f3c6d706a",
+          "figures/fig_19_module_api_stability.jpg": "4c05b8967a48be8b81d367e7817e5e8d6166767661d9a01b272cfd11f6fda0a3",
+          "figures/fig_13_prototype_object.jpg": "6883b496bdc308e551a6c88acdcd6a3c889cdde2caa842e6b08c8289562dedac",
+          "figures/fig_25_ddd_player_messages.jpg": "f785ac43e1fbce666b818a848785076808bc77a549f77dc5bfa152a82fc4aee3",
+          "figures/fig_24_haskell_eq_typeclass.jpg": "68f6b8d98d076b3ec4cfbfe828419f9435cc031e3ab30f56bb5c62f4cf997401",
+          "figures/fig_27_maybe_monad.jpg": "46fb6537356cf71031214f59c9d14905fe99a29c444a5b7b749bcd0051790552",
+          "figures/fig_28_constraint_search_space.jpg": "f7acfd7a5c5d4db28b8611c8bbc414369f6412f356c9b47acb285845c9a3f2c6",
+          "figures/fig_14_logic_search_tree.jpg": "47ec7011c704149125743f593482599fee0cc5b4fbe4c227328ec4c44d3bcb2a",
+          "figures/fig_20_prolog_grandparent.jpg": "583893e2c9ff474dbe2b0270a67a79fabe49b890779ba3371959209f1e289b1f",
+          "figures/fig_15_logic_vs_constraint.jpg": "f53ec9b921ebf37698473b7ed4fa6883f9097aa39a0c2773079c5cac903b6cdb",
+          "figures/fig_21_metaprogramming_taxonomy.jpg": "12b2c50b2b2cba7da63b2fc476af21f3d7798331e18705947916fb70dcc148e1"
+        }
+      }
+    }
+  ]
+}

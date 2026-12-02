@@ -1,0 +1,612 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{needspace}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+\newcommand{\notetitle}{长路Pye《如何一次性掌握所有编程语言》}
+\newcommand{\notesubtitle}{用少数计算模型理解并学会使用多种编程语言}
+\newcommand{\noteauthors}{根据长路Pye视频整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{长路Pye}
+\newcommand{\videopublishdate}{2025年7月20日}
+\newcommand{\videoduration}{3小时37分钟}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1Fpgbz4EvN/}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{为什么用模型而不是用语言清单来学习？}
+
+一门新语言最显眼的是关键词和语法，但真正决定它能表达什么、默认保证什么的，是它提供了哪些计算模型。讲者开篇就把问题反过来问：如果你真正理解了支撑各种语言的核心模型，而不只是记住语法细节，收益会是什么？答案不是再多背一份清单，而是获得一张可以反复使用的地图：遇到新语言或看起来很「突破性」的特性时，你能迅速判断它落在哪个模型上、补的是哪一块能力。
+
+这门课的主干框架来自 Van Roy 与 Haridi 的《Concepts, Techniques, and Models of Computer Programming》（常简称 CTM）。讲者在原书的模型树上又补了更多分支，并单独加入元编程。需要先说清楚的是：这不是一门从零学会某一门语言的入门课。它假定读者至少学过一门编程语言，最好还有一点并发和实战经验。完全新手若用一串陌生概念去解释另一串陌生概念，负担会很重。讲者借用语言学家 Krashen 的观点，强调学习需要「可理解的输入」；对尚未入门的人，他另推荐从《笨办法学 Python~3》这类教材起步。本笔记面向已经写过程序、希望一次建立跨语言地图的读者。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_language_model_tree.jpg}
+\caption{语言模型树：核心概念之上先是声明式模型，再分出并发、显式状态、纯函数式、逻辑与约束等分支，元编程相对独立\vtag}
+\end{figure}
+\srcnote{00:00:30--00:01:15}
+
+树的根部并不是某一种「完整语言」。Core 只代表几乎所有语言共有的元素：类型、数据、变量、函数、操作符、表达式，以及与外界通信的输入输出。真正作为编程起点的是声明式模型（Declarative Model）。从它伸出四条主分支：逻辑编程（也称关系式编程），主要处理搜索与规划；纯函数式编程，作为一种通用写法存在；并发声明式模型，继续走向面向并发乃至分布式；以及日常最常见的显式状态模型，再由此长出带状态的并发和面向对象。元编程独立于这棵主干，它模糊的是「设计语言」和「使用语言」的边界。
+
+掌握各分支的用处也不一样。声明式模型用来锻炼写算法的能力；并发相关模型帮助理解面向并发编程的模式，并窥见分布式系统的常见设计；显式状态让人写出带可变状态的算法；有了可变状态之后的并发，则用来理解锁、条件变量、协程和异步；模块、基于对象与面向对象模型帮助组织项目；纯函数式模型用来解开高阶函数、柯里化、Monad 等概念；逻辑与约束提供搜索和规划问题的一般解法；元编程则覆盖宏、编译期计算、反射和元数据等技巧。
+
+语言模型整体上有两个自然趋势。其一是从顺序走向并发：顺序执行贴合早期计算机的结构，但真实世界中的事件本来就是并发的，现代语言几乎都在不同程度上支持并发。其二是从「瘦」到「肥」：语言里的特性、关键词和范式越来越多，同一门语言的新版本也往往比早年更复杂。讲者用 C 语言早期与 C99 的对比说明这一点。表现力是双刃剑：特性越多，复杂算法可以写得更短，但理解和滥用的成本也越高；表现力弱则代码更冗长，却往往更好懂。后面讨论声明式模型何时该用时，这条准则还会再出现。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_pragmatism_vs_reductionism.jpg}
+\caption{实用主义与还原论：先把概念用起来，再决定是否下探到实现细节\vtag}
+\end{figure}
+\srcnote{00:03:45--00:04:00}
+
+因为视频篇幅有限，讲者采取实用主义态度：优先说明一个模型是什么、能解决什么、怎么用，而不去追每一条学术定义，也不展开某门语言独有的冷门特性。Anderson 那句「More Is Different」被用来提醒：把一个概念还原到更底层的实现，并不总是理解它的最佳路径。对读者更有用的顺序常常是：先会用这个概念去解决问题，再决定有没有必要下探。
+
+了解更多语言，本质上是扩大创造的范围。语言还可以作为桥梁，把计算机科学不同分支里的抽象连起来；求职时可选的技术栈也会更宽。但这些收益都建立在「用模型定位语言」而不是「收集语法」之上。
+
+\subsection{本章小结}
+
+语法是表层，模型决定一种语言默认能表达什么、保证什么。先抓住以声明式模型为起点的那棵模型树，再按需进入并发、显式状态、对象、函数式、逻辑与元编程，就能把新语言映射到已经理解的能力上，而不必从零背一份新的清单。
+
+\section{声明式核心模型能单独完成什么？}
+
+Core 里的概念几乎在任何一门语言里都会再遇到，因此也是学习新语言时最稳妥的起点。类型可分为基础类型和组合类型。基础类型里，数字（整数与浮点数，不同语言还会再分范围和精度）、字符串、符号（有的语言称作 atom，作用接近枚举）和函数类型最为常见；此外还有布尔以及用于位运算和内存操作的字节类型。符号既可以像 C++ 的枚举那样先定义再使用，也可以在某些语言里随时直接写出。函数类型由参数类型和返回类型组合而成，具体函数是该类型的实例。
+
+组合类型里最重要的是广义的元组：数组、列表、映射在理论上都可以由元组构造出来。更复杂的数据容器通常称为抽象数据类型（ADT）。特定领域还会引入复数、矩阵等类型，这里不必穷举。有类型就有值，也就需要变量来承载。不同语言声明变量的方式不同，有的赋值即声明，有的把声明和赋值分开；但最关键的性质是可变性：变量的值能不能被改写，会把后续模型分成两条完全不同的路。函数也可以看成一种变量；操作符则是函数调用的语法糖，例如 \texttt{Add(a,b)} 与 \texttt{a+b} 等价，只是后者更直观。变量、函数和操作符组成表达式，表达式求出值。多数语言还会在表达式之上用关键词构成语句，再把表达式和语句嵌套成函数。几乎所有语言还需要输入输出：读写文件、打印、收发网络请求。若一个程序静默运行完毕却没有任何可观察的反馈，外面就无法知道它曾经运行过。
+
+声明式模型建立在这些共有概念之上，关注 What 而不是 How：说明要得到什么，而不是逐步下达机器指令。声明式语言本身还可以再分：像 HTML 这样偏描述性的语言；像 Protocol Buffers 这样主要用于定义和暴露接口的语言；以及真正可编写程序的声明式语言。后者里又有声明式核心、函数式和逻辑式编程等风格。本节目集中在第一种。
+
+声明式核心在 Core 之外主要增加三件事：变量、函数和分支判定。这里的变量一旦绑定就不能再改，也就是说模型里只有不可变变量。把「赋值」推广之后，左右两边通过多次对应而变得相等，就是更广义的绑定：在 JavaScript 里常称为解构（destructuring），在 Prolog 里则是合一（unification）。于是不仅可以写平凡的相等，还可以把列表拆成头元素和尾列表，或把一个结构里的字段分别绑定到变量。变量的可见性也常被代码块限制，形成局部变量。函数的定义几乎在所有语言里都要给出名字、参数列表和函数体，类型往往可以推断；Haskell 把类型写在单独一行，要求参数属于某种类型类（例如必须是数），风格不同，元素仍然齐全。函数可以嵌套定义。分支方面，最通用的是根据布尔值选择的 \texttt{if}/\texttt{else}；\texttt{switch} 按值分流；更进一步的 \texttt{match}/\texttt{case} 则按模式解剖数据再进入相应分支。
+
+这样一个「瘦」模型能不能写程序？讲者用 Mozart/Oz 给出了几组例子。第一组是牛顿迭代求平方根。函数体几乎只有一句：从初始猜测出发，调用迭代函数。猜测一律从 $1.0$ 开始。若当前猜测还不够好，就先改进再递归；够好了就把猜测当作平方根返回。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_22_sqrt_iterative_declarative.jpg}
+\caption{声明式牛顿迭代求平方根：用递归代替循环，幻灯给出的精度阈值为 $0.00001$\vtag}
+\end{figure}
+\srcnote{00:15:15--00:16:00}
+
+改进与「足够好」的判据可以写成：
+\[
+\mathrm{Improve}(G,X)=\frac{G+X/G}{2}
+\]
+\[
+\mathrm{GoodEnough}(G,X)\iff\frac{\lvert X-G^{2}\rvert}{X}<0.00001
+\]
+其中 $G$ 是当前猜测，$X$ 是要求平方根的那个数。第一次式把猜测更新为 $G$ 与 $X/G$ 的平均值；第二次式用相对误差衡量 $G^{2}$ 是否已经足够接近 $X$。若干次迭代之后，$G$ 会逼近真实平方根。整个过程没有改写任何一个已绑定的变量，状态的变化只出现在下一次递归的参数里。
+
+第二组例子是归并排序。先定义 \texttt{Split} 和 \texttt{Merge}，再写 \texttt{MergeSort}：空表或单元素表直接返回；更长的表则切成两段，分别排序，再把两段相对有序的列表归并。Oz 的语法对许多读者会显得陌生，\texttt{Split} 的 \texttt{Ys}、\texttt{Zs} 看起来像参数，实际是用来传出结果的。切分方式是按位置把元素交替分给两段。归并则匹配两个列表的组合状态：一边为空就返回另一边；两边都有元素时比较队头，把较小者接到结果前面，再对剩余部分递归。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_mergesort_declarative.jpg}
+\caption{声明式归并排序：用模式匹配写出 Split 与 Merge，再递归组合成 MergeSort\vtag}
+\end{figure}
+\srcnote{00:17:45--00:18:30}
+
+同一模型也可以实现抽象数据类型。讲者用四个函数给出栈：创建、压入、弹出和判空，底层仍是列表。这说明声明式模型足以定义算法和数据结构，只是时间复杂度未必最出色。声明式程序看起来就是函数的组合，包括递归以及高阶函数。高阶函数把函数当作参数或返回值，\texttt{map}、\texttt{filter}、\texttt{reduce}/\texttt{fold} 是典型例子：对列表求和或求积、把每个元素乘二、滤出大于某阈值的元素，都可以由这些组合得到。写出像样的算法，靠的不只是语言多给一点语法，更靠算法本身的想法、对递归的熟练，以及对计算过程中状态的准确感知。
+
+写递归有一套很朴素的步骤：先严格定义函数的用途和接口，暂不管实现；在函数体里假定「这个函数已经能用」，去组合出更大问题的解，这很像数学归纳法；最后检查停止条件，确保递归会停，并且停止分支里不再递归。另一种视角（讲者提到 Lisp 传统里的说法）是：把原问题拆成同类但规模更小的问题，用小问题的解拼回原问题，并单独定义最小规模时该怎么答。翻转链表就是按这个思路写的。节点包含值和指向下一节点的 \texttt{next}（可能为空）。先写一个由普通列表生成链表的递归函数，停止条件是列表为空；再写翻转函数：对更短的后缀递归，得到新的头尾，把原来的头接到新尾后面，并断开原头的 \texttt{next}。若当前节点已经没有后继，它既是头也是尾，递归停止。测试生成 \texttt{1-2-3} 再翻转，可以核对实现。还要注意：数据结构本身往往也是递归定义的，处理它的函数至少要覆盖空结构与非空节点两个分支。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_23_reverse_linked_list.jpg}
+\caption{递归翻转链表：补上停止条件，并图示把头节点接到新尾之后\vtag}
+\end{figure}
+\srcnote{00:22:45--00:23:30}
+
+声明式模型通常不提供 \texttt{for}/\texttt{while} 那样的循环关键词，但循环可以用递归自己做出来。讲者给出一个通用的 \texttt{Iterate}：参数是当前状态 \texttt{state}、判断是否该停的 \texttt{IsDone}，以及从当前状态算出下一状态的 \texttt{Transform}。若尚未结束，就对变换后的状态继续迭代。先前的平方根过程可以改写成对这个高阶循环的一次调用。这样的 \texttt{Iterate} 未必比普通循环更灵活，但它让人看清循环与状态的关系：声明式模型并不在函数体里改状态，而是创造一个新状态交给下一次递归；状态可以变，变化发生在参数列表里。尾递归在许多语言里会被优化，因此与循环的运行效率往往相差不大。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_26_iterate_higher_order.jpg}
+\caption{高阶 Iterate：把平方根迭代抽象成 IsDone 与 Transform 两个参数\vtag}
+\end{figure}
+\srcnote{00:25:45--00:26:15}
+
+声明式模型与函数式编程关系密切，在不少人看来前者就是「不那么纯」的函数式写法。两者在如何对待副作用和输入输出上差别很大，代码风格也不完全一样；纯函数式模型后面会单独讨论。实战中，讲者主要在实现与具体业务无关的通用算法或工具函数时使用声明式写法。模型表现力弱，应付多变业务会偏冗长，但在问题规模不大、正确性与可读性更要紧的场合，短小清晰的声明式代码反而能发挥优势。是否采用，可以按三条标准衡量：正确性、执行效率和可读性。若缺少异常处理之类能力导致无法写出正确程序，就不要用；若必须对核心代码做极致的持续优化，声明式风格通常会有性能损失——不过这类热点往往只占系统中很小一块。可读性可以粗略看成代码长度与理解难度的乘积：若声明式写法显著降低难度又不过分拉长代码，就值得采用。实践里人们很少先立志「写一篇声明式代码」，而常常是写完之后才发现自己用了这种风格。几乎所有现代语言都包含一个声明式的子集；用刚刚好、足够的特性把算法写清楚，本身就是一种纪律。
+
+\subsection{本章小结}
+
+声明式核心只用不可变绑定、函数和分支，就足以写出平方根迭代、归并排序、栈和链表翻转，也可以用高阶函数把循环抽象出来。它是几种更丰富模型的汇聚点，也是练习递归、类型与状态抽象的「大脑体操」。选择它不是为了纯洁，而是在正确、效率与可读性之间做一个具体判断。
+
+\section{不引入可变状态时，并发有哪三条路？}
+
+声明式模型聊完之后，讲者先不引入可修改变量，而是加入并发。系统、进程与线程构成一层套一层的关系：操作系统创建进程，进程里再运行线程；创建和维护线程的开销通常比进程小得多。并发声明式模型在原有写法上几乎只多了一个概念：线程。不同语言启动线程的表面语法不同：Java 里常常隐式把 \texttt{run} 作为线程主体；Go 用 \texttt{go} 关键字启动一个函数；Rust 可以启动一个匿名函数；Elixir 里 \texttt{spawn} 出的对象虽常被叫做「进程」，在这套分类里仍被看作一种线程。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_system_process_thread.jpg}
+\caption{系统、进程与线程的嵌套关系：线程是更轻的调度单位\vtag}
+\end{figure}
+\srcnote{00:30:30--00:31:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_java_thread_vs_seq.jpg}
+\caption{Java 线程类与普通顺序程序对照：启动后控制流分叉，而不再只有一条顺序执行的路径\vtag}
+\end{figure}
+\srcnote{00:32:00--00:32:30}
+
+若用一个表达式直接作为线程主体，主线程还需要知道它何时算完、结果何时能取到。Oz 提供过数据流变量这类机制来同步结果，但做法比较小众，主流仍是以函数为入口启动线程。只创建若干互不协作、甚至互不知晓的线程，用处有限：它们往往只能各自与系统做输入输出，程序也难以干净地退出。所以在「能启动线程」之上，还需要更多的协作机制。即便如此，线程本身的实现已经会造成能力上的本质差别。同一台机器上，若能顺畅开启10万级线程，与只能启动几千个线程，不是量的差异而是质的差异。许多语言提供的是系统级线程：创建需要系统调用，调度也交给操作系统，能力上限就是操作系统的上限。面向并发设计的语言则常提供绿色线程、纤程（Fiber）或类似 Go 里那种轻量线程：概念上仍是线程，底层最终还是要落到系统线程上执行，但创建、切换和调度由语言运行时管理，开销更小。对使用者来说，两类线程的用法往往非常接近，等于「白赚」了更高的并发容量。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_thread_implementations.jpg}
+\caption{POSIX 线程、绿色线程、Fiber 与轻量进程：轻量线程由运行时管理，再映射到系统线程上执行\vtag}
+\end{figure}
+\srcnote{00:34:30--00:35:00}
+
+为什么在模型还很瘦的时候就要引入并发？讲者强调，这里看重的首先不是多核加速或输入输出多路复用带来的吞吐量，那些只是副产品。并发首先是一种更接近真实世界的编程范式：人不会做完所有工作之后才感到饥饿，哪一件事先发生并不预先排好。采用并发范式，是为了让程序结构更贴近现实系统。并发（concurrency）与并行（parallelism）也要分开：后者是机器同时执行多条线程的行为和结果；并发则是一种组织计算的方式，即使在单核上交错执行也可以成立。
+
+第一条路就此结束：并发声明式模型很瘦，本身几乎只提供线程。第二条路是消息传递，也就是霍尔在1978年论文中提出的 CSP 模型。它靠线程之间传递消息来协作，今天最流行的形态是通道（channel），讲者以 Go 的通道为范本。CSP 在并发声明式模型之上主要增加两个概念：通道和 \texttt{select}。通道在行为上像一个原子队列，可以设定容量，容量表示能缓存多少条消息。Go 里通道的默认容量是 $0$，此时一次传递只有在双方都就绪时才能完成，也就是会合（rendezvous）。关闭通道表示通信结束。通道通常是有类型的。从空通道读取、向已满通道写入都会挂起线程，数据到来或空位出现后再恢复，从而同步读写双方。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_channel_rendezvous.jpg}
+\caption{通道会合：双方就绪后完成一次同步传递，无需事先缓存消息\vtag}
+\end{figure}
+\srcnote{00:39:15--00:39:45}
+
+\texttt{select} 则可以同时等待若干通道上的操作：哪一条就绪就走哪一条；若暂时都不可操作，就挂起或走默认分支。于是每个线程都可以像一个迷你服务，承担监听、管理和流水线聚合。实践中有一些稳定的用法：谁向通道提供数据，通常就由谁管理并在结束时关闭通道，因此创建通道和创建工作线程往往封装在一起；除了传输数据，也可以另设控制通道，配合 \texttt{select} 做取消或超时——一旦超时，就关掉旧的工作线程并启动新的；还可以把多个阶段用通道串成流水线，或把多路输入汇合到一条输出上。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_go_channel_pipeline.jpg}
+\caption{Go 的 channel 与 select：用通道把计算串成流水线，并在多路通信中做选择\vtag}
+\end{figure}
+\srcnote{00:45:30--00:46:00}
+
+把线程写成服务、用消息使用这些服务，是面向并发编程的一种常见组织方式：在系统中启动若干线程，线程之间通信，其他线程发送请求以使用某个服务线程的能力。也可以为名字到进程标识的映射做成单独的名字服务，供其他线程查询，这个想法在网络服务里同样常见。
+
+第三条路是 Actor 模型，由 Carl Hewitt 提出。与 CSP 的关键差别是：不再显式创建和传递通道；每个线程启动后都会隐式拥有一个专有邮箱，专门接收发给自己的消息。其他线程只需向这个标识（PID）发消息。收取消息时也不再组合 \texttt{select} 与通道，而是从自己的邮箱里取。Actor 还引入线程管理机制，例如用链接（如 \texttt{spawn\_link}）把两个线程连在一起，并在收到退出消息时决定是否跟随退出。这是一种比低层 CSP 或共享内存更高的组织范式。常见写法是 \texttt{spawn} 加接收，或向已有服务发送再接收；任务参数可以放在消息体里。需要注意，发出去的消息不一定按发送顺序到达。PID 既难记，线程重启后还会变，因此常给它一个稳定别名；分布式系统里类似的角色会由协调服务承担（讲者提到了 ZooKeeper 这类组件）。Actor 适合用异步消息把计算编织起来，尤其是分布式场景；若问题本身更适合共享结构或严密的通道协议，就不一定非用它。
+
+\begin{knowledgebox}{三条并发路径的分工}
+并发声明式模型只解决「如何启动线程」；CSP 用显式通道和选择来同步与组流水线；Actor 用隐式邮箱和标识寻址，并把监管、重启纳入模型。它们都可以在不引入可修改共享变量的前提下组织并发。
+\end{knowledgebox}
+
+\subsection{本章小结}
+
+不引入可变状态时，并发有三条逐步加厚的路：先能创建线程（并理解系统线程与轻量线程的容量差别），再用通道与选择做消息传递，必要时进入带邮箱和监管的 Actor。并发首先是一种更贴近现实的组织方式，性能提升是它的副产品而不是唯一理由。
+
+\section{为什么还需要显式状态？边界在哪？}
+
+声明式模型里的变量不可修改，这称为不变性。它有代价：要改一个很长的数组的最后一个元素，往往只能重新构造整个数组；没有循环关键词时，有些程序只能靠复杂递归完成，连高效地原地翻转数组都会变得困难。显式状态模型在声明式模型的基础上增加了可修改变量这一重量级能力，于是既可以继续写声明式代码，也可以写通过逐步操作来推进的命令式代码。这正是许多主流语言最常见的面貌。
+
+「变量」这个看起来简单的概念，在不同语言里被切开成好几组对立。一组是强类型与弱类型：弱类型允许类型之间隐式转换，一个类型的值可以被当作另一个类型使用。例如在 C 里，用 \texttt{void*} 指针指向任意值，就可以把类型抹掉再赋给其他类型的指针。弱类型常被当作缺点批评，目前大部分主流语言更偏向强类型。另一组是静态与动态：静态语言在声明时指定类型，值可以变，类型保持不变；动态语言里，同一变量可以被赋予完全不同类型的值。再一组是传值与传引用：除基础类型外，传值会复制一份作为实参，函数体内的修改不影响调用方；传引用则把对象本身传入，函数里的修改会反映到原来的对象上。讲者用给杯子注水这类例子对照两种传递方式。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_static_vs_dynamic_typing.jpg}
+\caption{静态类型与动态类型：变量是否在声明时带上类型，以及随后能否改成另一种类型\vtag}
+\end{figure}
+\srcnote{01:05:30--01:06:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_pass_by_ref_vs_value.jpg}
+\caption{按引用传递与按值传递：函数里「给杯子倒水」会不会改到原来的那只杯子\vtag}
+\end{figure}
+\srcnote{01:06:00--01:06:30}
+
+还有一组更隐蔽的区分：变量的值与标识符是否分离。多数语言里，把变量名放进表达式就等于把值放进去，用起来符合直觉。但在 Oz 里，新建变量往往是新建一个单元（cell），取值和赋值要通过专门的操作去读写这个容器；单元本身不是可以直接放入表达式的值。把值放进可替换的容器，是为了在容器上叠加额外能力。类似的例子包括：Java 的原子整数，让读写原子化；Clojure 的 agent（接近其他语言里的 future）以及带校验函数的 atom，只有通过校验的值才能写入；Rust 的 \texttt{box}、C++ 的智能指针，用于管理堆内存；Python 的弱引用，避免循环引用妨碍回收。C 的指针也可以看成值与标识符的一种分离：它能改写所指向的地址，并避免复制带来的开销。合在一起用很简单，分开则能在容器上做策略。
+
+有了可修改变量，\texttt{for}/\texttt{while} 这类循环关键词随之出现，随后是 \texttt{continue}、\texttt{break}，以及处理意外或外部失败的 \texttt{try}/\texttt{catch}/\texttt{finally}。这些语法只在状态可修改时才真正有意义。什么时候需要改变量？一般是在写复杂、尤其是与业务相关的算法，需要多层嵌套循环、甚至循环中再递归的时候；或在性能要求很高、必须快速改对象内部数据的时候。更强的表现力在这里是有理由的。
+
+这并不等于把声明式风格整份丢掉。表面上代码放弃了不变性，实质上是把不变性从语言强制挪到了编程纪律里：语言给了锤子，还要靠纪律避免砸到手指。不变式就是很强的一种纪律。Dijkstra 很早就讨论过这个概念，算法书里也反复出现。它指的是在算法执行过程中始终保持成立的条件。与循环相关的典型用法是：循环开始前条件成立，一次迭代结束、下一次开始前它仍然成立。插入排序里，进入以 $i$ 为界的那一轮之前，$0$ 到 $i-1$ 已经有序；这一轮结束时，$0$ 到 $i$ 有序。二分查找里，目标若存在，则始终落在不断收缩的区间中。另一种保留不变性的办法是把模块入口做成声明式 API：内部实现可以有状态，对外却只根据当前状态和动作返回下一个状态。讲者对照了交通灯的两种设计：一种把状态藏在对象里，用更新方法改它；另一种写一个纯函数，同时传入状态和动作，按分支返回新状态，再在外层把新状态赋回。处理简单问题时，后一种往往更灵活。
+
+\begin{importantbox}{显式状态补的是什么}
+可修改变量让高效更新、嵌套循环和命令式控制流成为可能，同时也逼出类型强弱、传值与传引用、值与标识是否分离等问题。真正要守住的，是用不变式和声明式接口把可变性关在局部，而不是假装变量从来不能改。
+\end{importantbox}
+
+\subsection{本章小结}
+
+显式状态不是对声明式模型的否定，而是承认：复杂算法和高性能更新需要可改的变量，以及随之而来的循环与异常处理。代价是必须重新理解类型、传参和标识。纪律（不变式、声明式 API）用来在语言已经允许修改之后，仍然把修改限制在可推理的范围内。
+
+\section{有了显式状态之后，并发怎样被约束？}
+
+一旦多个线程都能看见并修改同一组变量，模型就变成共享内存模型。它的主要目标是：在同类线程竞争操作同一组状态时保持正确。这个模型主要引入锁和条件变量；有的语言只提供其中一种，有的把互斥量（mutex）用作系统级的互斥设施。信号量可以同时起到锁和条件等待的作用，并允许最多 $N$ 个线程同时进入临界区，但讲者把它更多视为学术概念，建议把注意力放在锁与条件变量上。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_semaphore.jpg}
+\caption{信号量保护共享资源：线程在进入临界区前等待，用完后释放名额\vtag}
+\end{figure}
+\srcnote{01:15:45--01:16:15}
+
+锁是为了防止竞争读写同一块内存造成错误。加锁与解锁必须成对出现，并且通常是原子操作。若临界区可能抛错，需要在收尾路径里解锁；Go 提供 \texttt{defer}，可以在函数正常或异常退出时执行解锁。普通锁被同一线程再次获取会形成死锁，因此有可重入锁（ReentrantLock 或 Recursive Mutex）：同一持有者可以多次进入。防止死锁还有更一般的办法：按固定顺序获取多把锁；或一次性尝试拿齐所有锁，失败就全部放下重来。补救已经发生的死锁，则可以给锁设过期时间，或允许高优先级线程抢占。实现层面，系统常用比较并交换等原子操作来构造互斥。再往前走，就是所谓无锁（lock-free）算法：例如用比较并交换更新栈顶指针。讲者展示的是一次「第一次尝试」的无锁栈，来自常见的课程材料；正确的无锁结构还要处理更多并发交错，不能只看成功更新顶指针这一步。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_lockfree_stack.jpg}
+\caption{无锁栈的第一次尝试：用比较并交换更新栈顶，仍需处理并发交错中的其他情形\vtag}
+\end{figure}
+\srcnote{01:24:00--01:24:30}
+
+条件变量用来在共享内存里实现「等到某个条件成立再继续」，也可以据此拼出生产者—消费者那样的流水线。它总是和一把具体的锁关联：要么创建时传入这把锁，要么由锁来创建条件变量。等待（await）会在挂起当前线程的同时隐式释放锁；被唤醒后要重新获取锁，并从等待点之后继续。通知（signal 或 signalAll）则唤醒一个或全部等待者。典型的有界队列需要两把条件：队列空时消费者等待，队列满时生产者等待；对方完成入队或出队后再通知。醒来之后不能假定条件一定已经成立，通常要用循环再次检查，不满足就继续等待，以免遭遇虚假唤醒或错过的通知。不同语言的细节不同，有的标准库会在条件仍不满足时自动再次等待。讲者也提到，像等待组（wait group）、读写锁等是在同一模型上的常用变体。共享内存模型还可以继续走到协程和异步：用 \texttt{async}/\texttt{await} 等关键词，在等待任务完成时让出当前执行，任务结束后再恢复。这并没有取消「谁在改共享状态、用什么协议同步」这个问题，只是把等待点写得更像顺序代码。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_condition_variable.jpg}
+\caption{条件变量即线程队列：生产者与消费者在队列满或空时等待，并用通知唤醒对方\vtag}
+\end{figure}
+\srcnote{01:28:00--01:28:45}
+
+\begin{warningbox}{锁不是写完就忘}
+加锁与解锁必须成对；同一线程重复进入普通锁会自己卡死，需要可重入锁或避免重入；多把锁要规定获取顺序或一次性尝试。条件变量必须和锁一起用，唤醒后还要重新检查条件。无锁算法用原子操作换掉锁，推理负担往往更高，而不是更低。
+\end{warningbox}
+
+\subsection{本章小结}
+
+有了显式状态，并发的核心就变成：如何把对共享数据的更新变成可推理的同步协议。锁保护临界区，条件变量表达「等到条件成立」，信号量是更早的统一抽象，无锁结构把同步下沉到原子操作，异步与协程则改变等待的写法。选择哪一种，仍然取决于要约束的那份可变状态。
+
+\section{模块、基于对象的程序如何走到 OOP？}
+
+关于对象的理论在1960年之后的30年间被持续研究，并一直流行到今天。但大多数教材一上来就讲类、封装、继承和多态，容易让人以为「带 class 的面向对象」是唯一的对象模型。讲者主张把这条路看成逐步加厚的过程：先有模块模型，再进入基于对象（object-based）的编程，然后才是通常所说的面向对象（OOP）。有些语言甚至并不采用基于类的 OOP，但仍然认真对待模块。
+
+模块是一个容器，用来放置一组相关的常量、函数、类型定义、枚举，以及后面会提到的类。取用时要写出模块名，以避免名字在整个程序里任意碰撞；大模块还可以再拆成小模块，叶子模块只保留必要的一小部分。另一个关键特性是封装：可以指定哪些元素对外可见。使用模块之后，一个模块往往只暴露必要的函数作为接口，其他模块只能通过这些接口交互。只要接口保持稳定，模块内部的实现可以替换。系统的复杂度在很大程度上取决于模块之间交互的复杂度，而每个模块对外的复杂度又取决于其接口。把整个系统写成一个「没有交互」的大模块并不会让复杂度消失，只是把若干未加约束的子职责混在内部。因此更合理的做法是按职责切开，并用接口把交互收窄。
+
+不同语言对模块的叫法不同，定义和引用的方式也不同，但尽早搞清「如何定义模块、如何引用另一个模块」，会明显加快上手速度。这件事和编译器或解释器如何寻找源文件、如何组织编译产物、如何解析引用直接相关。风格大体分成两种。隐式定义把每个源文件当作一个模块，例如 Rust 里 \texttt{user.rs} 对应 \texttt{User} 模块，\texttt{mod.rs} 对应该目录的模块，并可以在文件内继续声明子模块。显式定义则要在代码里写出模块包裹或标记：一种是 wrapper 风格，用代码块把内容包起来；一种是 tag 风格，在源文件头部声明它属于哪个包。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_module_implicit_explicit.jpg}
+\caption{模块与路径：隐式约定把源文件当作模块，显式定义则使用包裹块或包标记\vtag}
+\end{figure}
+\srcnote{01:48:15--01:49:15}
+
+构建方式往往跟着定义风格走。隐式风格的语言（许多脚本语言属于此类）通常指定一个入口文件即可，解释器顺着 \texttt{import} 去找其余源文件。显式风格里，编译器并不自动知道源文件在哪里，往往要手动列出文件，或依靠构建工具把路径下的源文件收集起来，再按模块定义组织字节码。这也是为什么 Java、Scala 等生态常搭配 Maven、Gradle、sbt 之类工具，而 Python、Ruby、Rust 等更依赖约定。有的显式语言用了一条巧计：引用模块时直接写文件路径，例如 Go 的 \texttt{import} 使用项目路径，于是编译器又能自己解析依赖，构建重新变简单。上手一门语言时，可以先从语法判断它属于哪种模块风格；若是显式风格，就去了解对应的工具链如何创建和构建项目。无论哪种风格，项目都有根目录，构建工具通常从根目录下的约定位置开始工作。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_tooling_explicit_implicit.jpg}
+\caption{显式构建工具与隐式模块约定：工具链的复杂度往往和模块是否需要手工声明绑在一起\vtag}
+\end{figure}
+\srcnote{01:51:30--01:52:00}
+
+模块不仅用来切分自己的代码，也用来隔离对第三方库的依赖。若某个库会被到处引用（讲者用「可能每个模块都要引用很多次」来形容这种强度），例如数据库访问，就需要做一个选择：是直接使用它的 API，还是自己写一个模块，对外暴露一套稳定接口，再把调用代理给第三方？如果该库的接口和性能已经绝对稳定，自己的需求也不再扩展，直接用是合理的。若接口还在变、性能不稳、存在不适合自己的边角情况，或你仍打算不断扩展 API，就更应该收口到自己的模块里。这样替换底层实现时，调用方不必改。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_module_api_stability.jpg}
+\caption{用模块收口数据库 API：调用方只依赖自己的稳定接口，底层实现可以替换\vtag}
+\end{figure}
+\srcnote{02:03:15--02:04:00}
+
+在模块把代码边界立住之后，对象才大行其道，并分成两条路径。基于对象的模型不一定先有「类」这个语法。对象可以有方法，也可以通过原型链共享行为。原型的作用相当于对象模板：先创建一个空对象，把它的原型设成模板，再把新的属性和方法挂到空对象上；同名属性会覆盖原型上的同名成员。讲者用巫师对象作模板，由此做出新的巫师（例如哈利·波特），并在新对象上设置自己的字段或方法。更有意思的是，这里并不区分「对象」和「类型」：同一个 Human 原型，既可以派生出 Wizard 这样的「子类型」，也可以直接做出牛顿这样的实例，操作是一样的。这与典型的基于类的 OOP 非常不同。原型还可以在运行时被修改，既是能力也是风险。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_prototype_object.jpg}
+\caption{原型作为对象模板：空对象挂上新方法，同名属性覆盖模板中的定义\vtag}
+\end{figure}
+\srcnote{02:13:45--02:14:15}
+
+面向对象编程则通常以类为中心，强调封装、继承和多态。它仍然是显式状态加上组织手段的组合，而不是组织代码的唯一方式。讲者还讨论了一种偏领域驱动的设计风格：用对象去刻画业务里相互协同的概念，相当于把语言朝领域专有语言的方向延伸。相关文献里有一种被称为 Language Extension 的模式。这类对象既承载数据，也抽象行为，并与系统中其他类型互动。以足球游戏里的球员为例：球员对象上有标识、姓名、队友列表，也有与其他球员、球或球队互动的方法。设计时要判断一个行为是否为某个概念所独有：传球对球员而言常常是独有的，不必再抽一层接口；若若干不同概念都具有同一行为，才抽象成接口或特质（trait）。幻灯里把球员可执行的动作写成对象上的消息，正是把领域操作显式化的一种方法。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_25_ddd_player_messages.jpg}
+\caption{领域驱动设计：把球员动作建模成对象上的消息，既承载数据也表达协作\vtag}
+\end{figure}
+\srcnote{02:38:55--02:40:00}
+
+\begin{knowledgebox}{对象不是起点，模块才是}
+先用模块管理路径、可见性和 API 稳定性，再决定是否引入对象、原型或类。OOP 提供封装、继承与多态，原型模型则不严格区分实例与类型。选用哪一种，取决于要组织的是文件与接口，还是运行中的实体与消息。
+\end{knowledgebox}
+
+\subsection{本章小结}
+
+从模块到基于对象再到 OOP，是一条加厚封装与抽象的路，而不是必须一次学完的教条。先搞清一门语言如何定义和引用模块、构建工具怎样找到源文件，再理解它用类还是原型来安放状态与行为。稳定的接口比「把一切都写成类」更重要。
+
+\section{纯函数式模型补上了什么？}
+
+纯函数式模型把不变性和「表达式没有副作用」推到更彻底的位置：同样的输入总得到同样的输出，不修改全局变量，也不在计算中夹带输入输出。这样的表达式可以自由组合、调换次序，推理负担更低。可是程序终究要和外界打交道。纯函数式模型用 Monad 等结构，把输入输出、异常以及其他不可避免的副作用关在边界上，而不是假装它们不存在。有的语言也用类似的手法处理空值或把效果显式化。
+
+高阶函数和不可变数据在声明式核心里已经出现；纯函数式模型进一步依赖类型类（type class）来为不同数据类型共享同一套操作。讲者用 Haskell 的 \texttt{Eq} 说明：一旦为树写出相等实例，判断两棵树是否相等就可以复用已经为元素定义好的 \texttt{==}，而不必每次手写遍历。类型类描述的是「这类值支持哪些操作」，具体类型再给出实例。它既是一种代码复用，也是一种在类型层面作出的承诺。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_24_haskell_eq_typeclass.jpg}
+\caption{Haskell 类型类 Eq：为树实现相等之后，就可以复用通用的相等操作\vtag}
+\end{figure}
+\srcnote{03:00:30--03:01:00}
+
+Monad 要解决的问题，可以通过 \texttt{Maybe} 看得更具体。若计算链条中某一步没有值，后续步骤不应再盲目进行。把值包进 \texttt{Maybe} 之后，一旦内部是空，后面的组合会自动停在空结果上，从而避免到处手写空值判断。类似地，还可以定义用于表示失败原因的 \texttt{Either}：某一侧代表已经出错，计算不再沿成功路径继续。讲者随后把人们口头上的「Monad」拆成三个层层加强的类型类：\texttt{Functor} 提供映射，用来改容器里的值；\texttt{Applicative} 提供把已经包在容器里的函数应用到另一个容器上的操作；\texttt{Monad} 则提供类似平坦映射的组合，使一步计算可以返回下一个容器。幻灯上为 \texttt{Maybe} 分别写出了这三类实例。Haskell 里的 \texttt{do} 记法把若干可能带效果的步骤写成看似顺序的表达式，每一步的结果仍是一个 Monad，\texttt{return} 则把普通值重新包回去。对这些概念想往下读的读者，讲者推荐 \emph{Programming in Haskell}；他也指出，同样的组合想法在 JavaScript 等语言里并没有本质不同。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_27_maybe_monad.jpg}
+\caption{Haskell 的 Maybe：分别给出 Functor、Applicative 与 Monad 实例，用来组合可能失败的计算\vtag}
+\end{figure}
+\srcnote{03:05:25--03:07:00}
+
+实践中，可以用纯函数式的写法去重构一部分命令式代码：把核心计算保持为无副作用的表达式，把输入输出、日志和状态更新留在边界上，从而保护业务数据不被随处修改。它补上的不是「更多语法」，而是一套把效果显式化、把不可变数据与类型类组合起来的纪律。声明式核心已经能写算法；纯函数式模型则进一步回答：在坚持不改值和没有隐式副作用的前提下，怎样仍然组织起有用的程序。
+
+\subsection{本章小结}
+
+纯函数式模型把不变性推到极致，并用类型类共享操作，用 Functor、Applicative 与 Monad 组合可能失败或带效果的计算。副作用并未消失，只是被关在可标记的边界上。适合用来澄清核心逻辑，而不是要求所有代码都写成某一种 Haskell 风格。
+
+\section{逻辑编程与约束编程如何求解而不是逐步计算？}
+
+逻辑编程同样是声明式的，但编码方式与前面的核心模型不同。它的目标不是一步步算出一个值，而是在搜索空间里找出满足约束的一组数据。讲者用穿搭配色作比喻：有若干上衣、裤子和饰品，要搜索它们的组合，约束是不能出现某些冲突搭配，目标是得到全部可行方案。程序员指定搜索空间、约束和目标，具体的搜索与回溯交给内置的推理引擎。关系模型与它共享「给定约束在空间中搜索」这一内核，但更关注数据的管理与检索，常见于数据库；逻辑编程更关注推理，也更通用。讲者不再强行区分二者。
+
+这一模型要回答三个问题：如何描述搜索空间，如何设定约束，以及如何求解。在 Oz 里，可以用 \texttt{choice} 声明一个变量能取哪些值，从而列出搜索空间；再用 \texttt{fail} 写出必须排除的情况，例如上衣与袜子不能同色、上衣与裤子、裤子与袜子必须属于不同类颜色；最后请求求解，得到所有满足约束的数据。执行过程会形成一棵搜索树：从根出发依次尝试可能的赋值，遇到失败就回溯，直到遍历整棵树。建模方式和搜索顺序会影响效率，但不影响正确性。同一问题也可以用更偏向结构化数据检索的写法来表达：同样是指定空间、约束和求解，只是更适合大量数据的查询，而 Oz 更适于组合问题的建模。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_28_constraint_search_space.jpg}
+\caption{约束把搜索空间收窄到通向目标的可行区域，不必枚举全部组合后再筛选\vtag}
+\end{figure}
+\srcnote{03:11:00--03:12:00}
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_logic_search_tree.jpg}
+\caption{逻辑编程的选择树：约束失败则回溯，成功则得到一组赋值\vtag}
+\end{figure}
+\srcnote{03:13:00--03:13:30}
+
+最有名的逻辑式语言是 Prolog，诞生于20世纪70年代，长期作为逻辑编程与关系模型的代表。和其他声明式语言一样，它描述要什么，而不是怎么做。基本元素有三种。事实给出已知关系，例如谁是谁的父母，每条以句号结束。规则给出由已有关系推出新关系的办法，例如祖父母：若 $X$ 是 $Y$ 的父母且 $Y$ 是 $Z$ 的父母，则 $X$ 是 $Z$ 的祖父母；逗号表示合取，分号表示析取。查询则在交互环境中提问。讲者演示：询问 Alice 是否是 Bob 的祖父母，结果为真；询问 Alice 是否是 Tom 的祖父母，结果为假；也可以反过来问谁是 Bob 的祖父母，系统会给出 Alice。这种既能判定又能求解的能力，来自合一（unification）。列表拼接同理：同一关系既可以判断两段列表拼起来是否等于第三段，也可以在只给出结果时反求可能的前段，甚至枚举全部拆分方式。穿搭配色同样可以先写颜色类别的事实，再写「不同类」「不同色」的谓词，最后用一个组合谓词列出搜索空间并加上约束，打印全部解。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20_prolog_grandparent.jpg}
+\caption{Prolog 的事实、规则与查询：祖父母关系既能判定真假，也能求出满足关系的人\vtag}
+\end{figure}
+\srcnote{03:15:15--03:15:45}
+若要深入学习逻辑编程，Prolog 是自然的入口。它在专家系统、自然语言处理、数据库查询乃至符号推理里都有过出色表现。何时使用这一模型？搜索问题是最合适的场景。它也能写通用代码，但那不是设计初衷。直接把逻辑式编程做成语言特性的并不多，不过主流语言往往有相关程序库；若业务中出现组合搜索，值得尝试。大量结构化数据的查询，则更应回到数据库及其查询语言。
+
+约束编程可以看成一类特殊的逻辑编程：搜索空间变成连续或数值区间，约束是一组公式，目标常常是求出最优解或全部可行解。它同样需要三种能力：描述数值范围、给出约束、调用求解器。讲者用 Oz 求回文数：找到一个数 $A$，它等于两个小于 $1000$ 的数 $B$、$C$ 的乘积，并且 $A$ 本身是回文。例子里 $123321$ 就是这样的回文数。程序里 $A$ 的范围取 $0$ 到 $999999$，$B$ 与 $C$ 都在 $1000$ 以内，并规定 $A$ 在十进制下呈 $XYZZYX$ 的形状，然后交给求解器列出全部 $A$。与逻辑模型相比，约束模型通常还带有更丰富的求解策略，甚至能由已有约束推导出新约束。它适合各类规划问题。语言往往不以内置语法支持，而以程序库或扩展提供，例如 Python 中面向规划的 Pyomo。最困难的通常不是调用求解器，而是建模与随后的耐心调优；不同业务的分析角度不同，模型也不容易一次做对。这类方法有时计算很久，因此不太适合必须实时响应的系统。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_logic_vs_constraint.jpg}
+\caption{逻辑编程与约束编程：前者多在离散空间中搜索，后者则在数值或连续空间中求满足或最优\vtag}
+\end{figure}
+\srcnote{03:18:30--03:19:00}
+
+\begin{center}
+\begin{tabular}{p{0.24\textwidth}p{0.35\textwidth}p{0.33\textwidth}}
+\toprule
+比较项 & 逻辑编程 & 约束编程 \\
+\midrule
+空间 & 离散的符号与组合 & 数值区间或连续空间 \\
+约束 & 谓词、失败与回溯 & 公式，并可推导新约束 \\
+目标 & 满足条件的赋值（可全部列出） & 可行解或最优解 \\
+典型工具 & Prolog、Oz 中的选择与失败 & 求解器及规划库（如 Pyomo） \\
+适用 & 搜索、推理、关系查询 & 规划、配置与数值约束 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\subsection{本章小结}
+
+逻辑编程让人描述空间、约束和目标，把搜索与回溯交给引擎；合一使同一段关系既能判定也能求解。约束编程把这一想法推到数值与规划，求解策略更丰富，但建模和耗时是主要代价。遇到的若是离散搜索，先想逻辑式；若是连续规划，再考虑约束求解器。
+
+\section{元编程把程序本身变成了什么？}
+
+元编程的核心理念是「代码即数据」。冯·诺依曼早在1946年就提出了这一想法，并据此设计计算机，因此相关应用出现得很早。含义却很多。讲者依据元编程与模型驱动开发方面的文献，从几个方向来展开，幻灯上也给出了一张分类表：结构上包括元程序、抽象层次、关注点分离和元数据，过程上包括变换、生成、反射和泛化。
+
+\Needspace{8\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_21_metaprogramming_taxonomy.jpg}
+\caption{元编程分类：结构一侧是元程序、抽象层次、关注点分离与元数据，过程一侧是变换、生成、反射与泛化\vtag}
+\end{figure}
+\srcnote{03:21:30--03:22:30}
+
+变换是指程序接受一种语言的源码，改写成另一种语言，例如把 TypeScript 写成 JavaScript、把 Python~2 写成 Python~3，或把早期「带类的 C」改写成 C（这是 C++ 前身的工作方式）。生成则是根据说明或规范产生程序：编译器把代码变为机器码，或根据语法描述生成分析器。以上往往是异质元编程：元程序与目标程序不是同一种语言。同质元编程则用同一种语言书写二者，有时甚至写在同一个源文件里。其中一类方向是泛化，让代码更通用，例如 C++ 的类模板，用类型参数让栈可以存放整数或浮点数。
+
+编写元程序的一个重要分支是宏。宏是代码模板，用来按需生成更多代码。讲者演示用宏根据属性名定义取值和赋值操作：给定用户名，便生成对应的读取与写入函数，内部会把名字拼成符号再插入模板。宏的威力很大，问题也很典型：很难调试，也很难预先想象使用者会怎样「狂野」地调用它。一条重要的经验法则是：只要还有其他办法能实现需求，就不要用宏；只有在清楚自己在做什么、并且别无出路时才使用。
+
+另一类是在编译期运行的程序：根据逻辑在编译时改写代码结构。模板元编程是其中的著名技巧。讲者认为，在 C++20 引入 concept、能够更好地刻画类型应具有的行为之后，一些复杂的模板元编程可能会逐渐不再必要。关注点分离是又一种常见用法：把横切的逻辑从主流程里抽出来。反射和元数据则让程序在运行时观察甚至构造自身的结构，例如判断某个对象具有哪些方法、动态构造类。讲者指出，反射最常见的用途仍是判断，构造是更进一步的能力。
+
+\begin{warningbox}{元编程要配上测试}
+只要代码库引入了元编程技巧，就需要进行大量测试。升级编译器或解释器之后，更要做全量测试，确认系统行为没有悄悄改变。宏尤其难以调试，能不用就不用。
+\end{warningbox}
+
+\subsection{本章小结}
+
+元编程把程序当作可以变换、生成、观察和泛化的数据，从而模糊设计语言与使用语言的边界。分类可以帮助定位一种技巧到底在做变换、生成、反射还是宏，但真正要用时，优先选择更普通的抽象，并把测试视为这项能力的一部分。
+
+\section{学新语言时该抓住什么？}
+
+学完上述模型之后，再学一门新语言，不必从零堆积语法。任何一门现代语言通常都会覆盖其中的一个或多个模型。可以按从简到繁的顺序前进，并与模型树上的顺序对应：先从核心概念和声明式模型起步，再按需要引入状态、并发、对象、函数式以及更高级的特性。讲者认为这一顺序对自己清晰有效，但明确说它不是教条，读者完全可以找到更适合自己的路径并编排材料。
+
+比记住语法更重要的，是用语言去解决实际问题。人造练习可以巩固技巧，但通常不如真实问题更有动力。最好的情况是先有一个问题，再为它学习相应的语言。长期不用的模型会慢慢变得不顺手，不必过分焦虑：很多时候忘记的是如何把知识提取出来，而不是知识本身被擦掉。下次真正需要时，往往可以较快恢复。与其把精力花在害怕遗忘上，不如把脑力留给新的问题。
+
+\subsection{本章小结}
+
+学习新语言时，先在模型树上给它定位，再按从核心到状态、并发、对象与函数式的顺序抓住它提供的模型。语法服务于问题，而不是收藏的对象。遗忘并不可怕，用得上的时候可以再捡起来。
+
+\section{总结与延伸}
+
+这条约三个半小时的路径，可以收成一张对照表：先问问题属于哪一类，再看该用哪一层模型。
+
+\begin{center}
+\begin{tabular}{p{0.28\textwidth}p{0.32\textwidth}p{0.32\textwidth}}
+\toprule
+若你面对的是 & 优先想到的模型 & 它主要保证或提供什么 \\
+\midrule
+写清一个与业务无关的算法 & 声明式核心 & 不可变绑定、递归与高阶组合 \\
+要同时推进多件互不共享内存的事 & 并发声明式、CSP 或 Actor & 线程、通道或邮箱与监管 \\
+必须高效更新或写复杂循环 & 显式状态 & 可修改变量，并用不变式约束 \\
+多线程竞争同一份数据 & 共享内存并发 & 锁、条件变量或无锁协议 \\
+组织项目并稳定对外接口 & 模块，再视需要引入对象 & 可见性、路径与 API 边界 \\
+把副作用关在核心逻辑之外 & 纯函数式 & 不可变数据、类型类与 Monad \\
+在离散空间中搜索或推理 & 逻辑编程 & 事实、规则、合一与回溯 \\
+在数值约束下做规划 & 约束编程 & 范围、公式与求解器 \\
+要生成、变换或观察程序自身 & 元编程 & 宏、编译期计算、反射与元数据 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+讲者把模型树比作黑暗中的火把：有了它，面对全新语言或看起来很「突破性」的特性时，也可以迅速判断它落在哪一块、补的是哪一种能力。语言的复杂性于是不再是障碍，思考可以更直接地对准问题本身。主干来自 CTM，细节和应用则参考了其他材料；元编程是讲者额外并入树中的一支。全程采取实用主义：先说明能解决什么、怎么用，而不是穷尽学术定义。
+
+看完模型之后做什么？讲者把后续工作收成四件更「喧嚣」、也更接近真实生产的事：发现正确的问题，寻找正确的解法，做成人们能够理解并接受的功能，以及构建稳定高效的系统。发现问题最难，需要长时间观察，并对人的需求和产业有深入了解，累人且没有稳定回报，但最有价值。寻找解法需要不断积累算法，往往只能从已知方法出发去逼近，甚至永远走在接近正确解的路上。把正确的问题和解法变成可被接受的功能，还要理解人、产品节奏、组织政策与行业发展，广泛试用各类产品（软件、实物或服务）会有帮助。日常最容易积累的，其实是最后一项：跟随业务扩展架构、把系统做稳定——那是技术问题，也是最常见的知识来源。每一项都值得单独深挖。
+
+\begin{practicebox}{用模型树做一次定位练习}
+任选你正在使用或准备学习的一门语言，对照上面的表写下：它默认提供哪些模型，哪些能力要靠程序库补齐，以及你当前这个项目真正用到了哪一层。若发现自己只在收集语法，就回到那个具体问题，再决定下一层模型是否真的需要。
+\end{practicebox}
+
+对本视频仍不清楚的地方，讲者欢迎在评论区留言，补充内容也可能出现在简介或置顶评论中。模型是为了减少盲目，不是为了代替实践。地图已经摊开，下一步是带着它回到问题里去。
+
+
+%% --- 正文内容结束 --- %%
+
+\end{document}
