@@ -7,7 +7,7 @@
 
 [**在线阅读 →**](https://wngzwng.github.io/lecture-notes/) · [English](README.en.md)
 
-当前目录收录个人笔记、GAMES001 图形学中的数学、MIT Missing Semester 2026、KK的单板技能体系、东北大学《滑冰教程》、集美大学《羽毛球精品课》、哈尔滨工业大学《高山滑雪》、烟台学习平台《单板滑雪课堂》、黄嘉蓝《单板初级教程》与长路Pye《如何一次性掌握所有编程语言》（当前共 10 门课程与专题、85 讲、1,952 页正课讲义）。
+当前目录收录个人笔记、GAMES001 图形学中的数学、MIT Missing Semester 2026、KK的单板技能体系、东北大学《滑冰教程》、集美大学《羽毛球精品课》、哈尔滨工业大学《高山滑雪》、烟台学习平台《单板滑雪课堂》、黄嘉蓝《单板初级教程》、长路Pye《如何一次性掌握所有编程语言》与Hermes的知识库《词根地图系列》（当前共 11 门课程与专题、89 讲、2,073 页正课讲义）。
 
 - 课程：个人笔记
 - 课程：GAMES001 图形学中的数学（16 讲，[哔哩哔哩 BV1MF4m1V7e3](https://www.bilibili.com/video/BV1MF4m1V7e3/)）
@@ -19,6 +19,7 @@
 - 课程：单板滑雪课堂（1 讲，[哔哩哔哩 BV1iS4y1C7Qq](https://www.bilibili.com/video/BV1iS4y1C7Qq/)）
 - 课程：黄嘉蓝《单板初级教程》（1 讲，[哔哩哔哩 BV1FN4y177Sm](https://www.bilibili.com/video/BV1FN4y177Sm/)）
 - 课程：长路Pye《如何一次性掌握所有编程语言》（1 讲，[哔哩哔哩 BV1Fpgbz4EvN](https://www.bilibili.com/video/BV1Fpgbz4EvN/)）
+- 课程：Hermes的知识库《词根地图系列》（4 讲，[哔哩哔哩 BV1zXsp6aEmp](https://www.bilibili.com/video/BV1zXsp6aEmp/)）
 - 讲义：[The Rubik's cube is secretly linear algebra](https://wngzwng.github.io/lecture-notes/reader.html?id=my-notes-the-rubik-s-cube-is-secretly-linear-algebra-167bbe2c)（[YouTube 来源](https://www.youtube.com/watch?v=kRrK4VJBf2s)）
 
 ## 本地预览

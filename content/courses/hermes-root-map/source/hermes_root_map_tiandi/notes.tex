@@ -1,0 +1,546 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+\newcommand{\notetitle}{Hermes的知识库《词根地图：天地篇》}
+\newcommand{\notesubtitle}{七十五个词，一张图拆开}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{Hermes的知识库}
+\newcommand{\videopublishdate}{2026年11月23日}
+\newcommand{\videoduration}{7分44秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1tByjz4EUg/}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{这张天地地图在教什么}
+
+开场字幕说：七十五个词，一张图拆开。结尾处又收成一句：二十五样东西，七十五个词。本片是《词根地图系列》的天地篇，用星、光、日、海、水、土、山、岛、田、根、花果、重力、火与举起这些“天地间的事物”，带出对应的词根。标题写着花了68.6小时画成这张地图；片中口播与硬字幕强调的是75个词和25样东西，本讲义把68.6小时记为标题信息，不以口播数字引用。
+
+\begin{importantbox}{读图顺序}
+先认出那“一样东西”（词根），再看前缀给出的方向。同一自然现象可以连出一组词，不必把75个词形分开死记。
+\end{importantbox}
+
+本讲义只整理这一支约7分44秒的视频，不把动作篇或国家篇的词根预支进来。下面按讲者的行走顺序展开，例词以画面或口播实际出现者为准。
+
+讲者在这一张图里反复使用的方向并不新：	exttt{dis}离开、	exttt{in}向里或往上、	exttt{e}/	exttt{ex}向外、	exttt{ab}往外漫、	exttt{re}往回、	exttt{sub}到下面、	exttt{extra}在外面、	exttt{sur}在上面、	exttt{ac}朝着。认的仍是方向，不是某一串固定字母。把这些方向安在“星、光、水、土、火”上，75个词才从同一张地图里长出来。
+
+\begin{knowledgebox}{同一方向，换一样东西}
+	exttt{dis}离开星的位置是 	exttt{disaster}，离开东方是 	exttt{disoriented}。	exttt{e}从水里出来是 	exttt{emerge}，把根拔出来是 	exttt{eradicate}，把人举上去是 	exttt{elevate}。方向不变，动作随词根换。这和动作篇的法则一致，只是这张图的词根来自天地间的事物，而不是“扔、搬、走、看”那些人身动作。
+\end{knowledgebox}
+
+
+\section{天上：星、秩序、光、东方与日子}
+
+\subsection{astr：星}
+
+第一个词根是 \texttt{astr}，星。\texttt{dis}离开：一颗星离开了自己的位置，古人觉得要出大事，就是 \texttt{disaster}，灾难。\texttt{astro}是星，\texttt{naut}是水手：在星星之间航行的水手，就是 \texttt{astronaut}，宇航员。小星星，是 \texttt{asterisk}，星号。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_disaster_star.jpg}
+\caption{开场把 	exttt{dis}（离开）画成一颗星偏离轨道，对应 	exttt{disaster}\vtag}
+\end{figure}
+\srcnote{00:00:07--00:00:15}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_asterisk.jpg}
+\caption{星图中央标出 	exttt{asterisk}：小星星、星号\vtag}
+\end{figure}
+\srcnote{00:00:21--00:00:28}
+
+\subsection{cosm：秩序}
+
+整片星空井井有条。\texttt{cosm}本来是秩序，有秩序的整体就是 \texttt{cosmos}，宇宙；它的对面是 \texttt{chaos}，混沌。用来整理仪容、让外表有秩序的东西，是 \texttt{cosmetic}，化妆品。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_cosmos_cosmetic.jpg}
+\caption{	exttt{cosm} 场景连到化妆品 	exttt{cosmetic}：把外表整理出秩序\vtag}
+\end{figure}
+\srcnote{00:00:31--00:00:38}
+
+\subsection{radi：光线}
+
+\texttt{radi}是光线，也是辐条。从圆心到圆周的那一根，是 \texttt{radius}，半径。像光线一样从中间往四面八方射出去，是 \texttt{radiate}。电波像光往外射，是 \texttt{radio}，无线电。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_radio.jpg}
+\caption{灯塔向外射出电波，标出 	exttt{radio}\vtag}
+\end{figure}
+\srcnote{00:00:54--00:01:00}
+
+\subsection{orient：东方}
+
+太阳升起的那个方向，就是 \texttt{orient}，东方；也指确定方向。东西最早冒出来、升起来的地方，被用来理解这个词。找不到东方，是 \texttt{disoriented}，迷失方向。后文还会把太阳落下去的方向叫做 \texttt{Occident}，西方。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_orient.jpg}
+\caption{地平线上的日出标出 	exttt{orient}：东方、确定方向\vtag}
+\end{figure}
+\srcnote{00:01:01--00:01:12}
+
+\subsection{journ：日}
+
+升起又落下，就是一天，词根是 \texttt{journ}，日。一天走的路，是 \texttt{journey}，旅程。记下这一天的，是 \texttt{journal}，日记，后来也是期刊。一天的正中，是 \texttt{meridian}，子午线。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_journal.jpg}
+\caption{打开的日记本标出一天的行程，对应 	exttt{journal}\vtag}
+\end{figure}
+\srcnote{00:01:22--00:01:30}
+
+\subsection{本章小结}
+
+天上这一段从星的位置讲到秩序、光线、日出的方向和一天的路程。可以这样串起来记：星一旦离开原位，古人就看成大灾难（\texttt{disaster}）；整片星空若井井有条，就是有秩序的宇宙（\texttt{cosmos}），它的对面是混沌（\texttt{chaos}）；光线从中心射向四面八方，得到半径、放射和无线电；太阳升起的那边被叫做东方（\texttt{orient}），找不到那边就是迷失方向；把一天走完，路程变成旅程，把一天写下，就变成日记和期刊。这一段已经够用“方向+事物”来拆词，不必先背一张互不相关的单词表。
+
+\section{水上与水下：海、船、流、浪、沉}
+
+\subsection{mar：海}
+
+上岸之前先是海。\texttt{marine}是海洋的，也指海军陆战队。\texttt{ros}是露水：海边石头上长的、挂着露水的草，是 \texttt{rosemary}，迷迭香；讲者特地说明，它跟玫瑰没有关系。本来就是晕船的那种感觉，是 \texttt{nausea}，恶心。把这三个词放在一起看：一个给海洋和海军陆战队命名，一个用海边带露水的草来命名香草，一个把船上的生理反应直接写成词。它们共用“在海上”这条经验，而不是共用同一串字母。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_marine.jpg}
+\caption{锚与海面标出 	exttt{marine}：海洋的，也是海军陆战队\vtag}
+\end{figure}
+\srcnote{00:01:36--00:01:45}
+
+\subsection{nav：船}
+
+海上走的是船，词根是 \texttt{nav}。就是 \texttt{navigate}，导航。一队船，是 \texttt{navy}，海军。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_nav.jpg}
+\caption{灯塔之间的航道标出 	exttt{nav}：船、导航、海军\vtag}
+\end{figure}
+\srcnote{00:02:02--00:02:08}
+
+\subsection{flu：流}
+
+\texttt{in}向里：古人以为星星的力量会流到人身上。得了流感，意大利人也说是星星的影响，所以 \texttt{influenza}就是流感，简称 \texttt{flu}。讲者把这条讲成古人的想像：力量像水一样流进身体。今天的听者不必接受这套病因说，只要记住词是沿着“流进去”这一动作被造出来的。话说出来像水一样一路流下去不卡，是 \texttt{fluent}。一起一伏，是 \texttt{fluctuate}，波动。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_influenza.jpg}
+\caption{温度计与 	exttt{influenza}：把流感说成星星的影响，简称 flu\vtag}
+\end{figure}
+\srcnote{00:02:16--00:02:22}
+
+\subsection{und：浪}
+
+流得太猛，成了 \texttt{und}，浪。\texttt{ab}往外，浪漫出来，是 \texttt{abundant}，丰富。\texttt{re}往回，浪一遍遍涌回来，是 \texttt{redundant}，多余。浪把东西围住，后来成了 \texttt{surround}，包围。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_abundant.jpg}
+\caption{向外漫出的浪标出 	exttt{ab}：对应 	exttt{abundant} 丰富\vtag}
+\end{figure}
+\srcnote{00:02:35--00:02:45}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_surround.jpg}
+\caption{岛屿被水围住，标出 	exttt{surround}（包围）并引出 	exttt{merg}（沉）\vtag}
+\end{figure}
+\srcnote{00:02:48--00:02:55}
+
+\subsection{merg：沉}
+
+浪一拍，东西沉下去，词根是 \texttt{merg}，沉。\texttt{e}向外，从水里冒出来，是 \texttt{emerge}，出现。\texttt{sub}下面，沉到下面，是 \texttt{submerge}，淹没。两股水沉到一起分不开了，是 \texttt{merge}，合并。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_merge.jpg}
+\caption{两股水汇到一处，标出从沉没到合并的 	exttt{merge}\vtag}
+\end{figure}
+\srcnote{00:03:00--00:03:10}
+
+\subsection{本章小结}
+
+海、船、流、浪、沉是同一片水域里的五个动作。\texttt{mar}给海洋命名，\texttt{nav}管船怎么走；水一开始流动，就有流利和波动；流得太猛变成浪，浪可以漫出来成为丰富，也可以一遍遍涌回来成为多余，还可以把东西围住成为包围；最后一拍，东西沉下去——冒出来是出现，沉到底是淹没，两股沉到一起是合并。记住的是这片水上发生了什么，而不是五组互不来往的字母。
+
+\section{土地：土、量、山、岛、田、根}
+
+\subsection{terr：土地}
+
+上岸，脚下是 \texttt{terr}，土地。地中海的英文 \texttt{Mediterranean}，中文名字就是直译：地·中·海。地球之外的，是 \texttt{extraterrestrial}，外星人，缩写就是 E.T.。钻土洞的狗，是 \texttt{terrier}，梗犬。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_et.jpg}
+\caption{地球外的飞碟标出 	exttt{extra} 与 	exttt{extraterrestrial}（E.T.）\vtag}
+\end{figure}
+\srcnote{00:03:22--00:03:30}
+
+\subsection{metry：量}
+
+古埃及人每年河水泛滥以后，要重新量土地，词根是 \texttt{metry}，量。这就是 \texttt{geometry}，几何。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_geometry.jpg}
+\caption{河水退后重新量地，标出 	exttt{metry}，并通向几何 	exttt{geometry}\vtag}
+\end{figure}
+\srcnote{00:03:35--00:03:44}
+
+\subsection{mont：山}
+
+地上最高的是 \texttt{mont}，山。\texttt{a}朝着：东西往山上堆，越堆越高，堆出来一共多少，就是 \texttt{amount}，总数。在山的最上面没有比它更高的；\texttt{surmount}是翻过山顶，也是克服。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_amount.jpg}
+\caption{往山上堆到标出 1000 的土堆，对应 	exttt{amount} 总数\vtag}
+\end{figure}
+\srcnote{00:03:50--00:04:00}
+
+\subsection{insul：岛}
+
+山被海围住，是 \texttt{insul}，岛。把一样东西变成一座孤岛、谁也碰不着它，是 \texttt{isolate}。\texttt{pen}是几乎：几乎是个岛，只有一头连着大陆，就是 \texttt{peninsula}，半岛。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_isolate.jpg}
+\caption{被水围住的孤岛，对应把事物隔开的 	exttt{isolate}\vtag}
+\end{figure}
+\srcnote{00:04:06--00:04:18}
+
+\subsection{camp：田野}
+
+岛外一片平原，是 \texttt{camp}，田野。\texttt{champ}就是 \texttt{camp}，本来指在场地上和人决斗的斗士。军队开到野外的田野上去打仗，是 \texttt{campaign}；视频里接着说明，现在它也指一场运动、竞选活动，场地还在，只是不一定真的动刀枪。平原上出的酒，是 \texttt{champagne}，香槟。田野这一个词根，就连出了斗士、出征、竞选和酒名。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_camp.jpg}
+\caption{平原上标出 	exttt{camp}：田野，并通向战役与香槟\vtag}
+\end{figure}
+\srcnote{00:04:21--00:04:38}
+
+\subsection{rad：根}
+
+\texttt{e}向外：连根拔出来，一点不剩，就是 \texttt{eradicate}，根除。一种根，是 \texttt{radish}，小萝卜。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_eradicate.jpg}
+\caption{整棵根被拔起，标出 	exttt{eradicate} 根除\vtag}
+\end{figure}
+\srcnote{00:04:47--00:04:55}
+
+\subsection{本章小结}
+
+土地这一段沿“土—量地—山—岛—田—根”往下走。脚踩的是土，地中海是把“地的中间”直译出来的海名；土之外是外星人，钻土洞的是梗犬。河水每年一淹，土地要重新量，几何就从量地来。往山上堆得到总数，翻过山顶得到克服。海把山围住就成了岛，几乎是岛却还连着大陆就是半岛；把一样东西变成谁也碰不着的孤岛，就是隔离。出了岛是田野，田野上可以决斗、出征、竞选，也可以出酒。最后把根拔尽，一点不剩，才是根除；小萝卜则提醒你，这个词根首先是根本身。
+
+\section{生长与天地之力：长、花果、耕种、重、落、坐、火、举起}
+
+\subsection{cresc：长}
+
+根扎稳了往上长，词根是 \texttt{cresc}，长。\texttt{in}往上长，是 \texttt{increase}，增加。正在长的月亮，是 \texttt{crescent}，月牙。在法国，月牙形的面包就是 \texttt{croissant}，牛角面包。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_crescent.jpg}
+\caption{正在盈长的月亮标出 	exttt{crescent}，词根 	exttt{cresc} 是长\vtag}
+\end{figure}
+\srcnote{00:04:59--00:05:12}
+
+\subsection{flor / fruct：花与果实}
+
+到处都开满了花，就是 \texttt{flourish}，繁盛、兴旺。卖花的人，是 \texttt{florist}，也指花店。\texttt{fruit}是果实、水果；果实多的，是 \texttt{fruitful}，有成效。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20_florist.jpg}
+\caption{花店招牌标出 	exttt{florist}：卖花的人、花店\vtag}
+\end{figure}
+\srcnote{00:05:23--00:05:32}
+
+\subsection{cult：耕}
+
+先是耕地，后来耕人。讲者把耕作的对象从田地转到人：一代代养出来的东西，就是 \texttt{culture}，文化；到一块新地方去耕种、住下来的一群人，就是 \texttt{colony}，殖民地；耕田本身，是 \texttt{agriculture}，农业。三个词共享“耕、养、住下来”，差别只在被耕的是庄稼、是人，还是一块新地方。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_21_cultivate_map.jpg}
+\caption{花、生长与田野等节点同时出现，对应耕种、文化与农业这一组\vtag}
+\end{figure}
+\srcnote{00:05:38--00:05:50}
+
+\subsection{grav：重}
+
+天地间最大的力：\texttt{grav}，重。让东西往下掉、让月亮绕着地球转的那股重劲，被用来理解重力。\texttt{gravitate}是被重力吸过去，被吸引。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_22_gravitate.jpg}
+\caption{物体被吸向中心，标出 	exttt{gravitate}\vtag}
+\end{figure}
+\srcnote{00:05:58--00:06:16}
+
+\subsection{cad / cid：落}
+
+\texttt{ac}朝着：突然从天上落到你头上、没想到的事，就是 \texttt{accident}，事故、意外。讲者在这里提醒还记得 \texttt{orient}：太阳升起的是东方，太阳落下去的方向是 \texttt{Occident}，西方。一级一级落下，是 \texttt{cascade}，小瀑布。叶子会落的，是 \texttt{deciduous}，落叶的。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_23_orient_occident.jpg}
+\caption{日落对照先前的日出：太阳落下去的方向是 Occident，西方\vtag}
+\end{figure}
+\srcnote{00:06:19--00:06:32}
+
+\subsection{sed：坐}
+
+坐到水底、一层一层积起来的东西，就是 \texttt{sediment}，沉积物。往下坐的不一定是泥沙：坐在前面主持的人，是 \texttt{president}，总统、主席。同一词根既可描述河底一层层积起来的物质，也可描述坐到众人前面的那个位置，靠的仍是“坐下来、停在那里”。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_24_subside.jpg}
+\caption{船体下沉与分层堆积，通向沉积；标题可见 subside（平息、下沉）\vtag}
+\end{figure}
+\srcnote{00:06:37--00:06:50}
+
+\subsection{flam：火焰}
+
+有往下坐的，就有往上窜的：\texttt{flam}，火焰。这里的 \texttt{in}是往里，不是“不”：火能烧进去的，就是 \texttt{inflammable}，易燃的。讲者警告：千万别看成不燃。中文的“炎”也是两个火，\texttt{inflammation}是发炎、炎症。
+
+\begin{warningbox}{inflammable 不是“不燃”}
+词里的 \texttt{in-} 在这里表示“往里烧进去”，与否定前缀不是同一个方向。把 \texttt{inflammable} 读成“不燃”，是讲者特别提醒要躲开的误读。
+\end{warningbox}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_25_inflammation.jpg}
+\caption{牙齿与向里的火标出炎症；	exttt{in-} 是往里，不是否定\vtag}
+\end{figure}
+\srcnote{00:06:56--00:07:10}
+
+\subsection{lev：举起}
+
+重的也能举起来：\texttt{lev}是轻，也是举起。\texttt{e}向上：把人一层层举上去的东西；举东西的棍，是 \texttt{lever}，杠杆。把整张图往上一举，是 \texttt{elevate}。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_26_lever.jpg}
+\caption{杠杆撬起重物，标出 	exttt{lever}\vtag}
+\end{figure}
+\srcnote{00:07:12--00:07:25}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_27_closing_map.jpg}
+\caption{收束地图：二十五样东西，七十五个词\vtag}
+\end{figure}
+\srcnote{00:07:39--00:07:44}
+
+\subsection{本章小结}
+
+生长与力这一段把“往上长、开花结果、耕作、往下坠、往下落、往下坐、往上烧、往上举”收在同一张图里。月亮还在长，就是月牙，月牙形的面包是牛角包；花开到四处是繁盛，卖花的人开花店，果实多就是有成效。重力把东西往下吸，突然落到头上是意外；太阳落下的那边是西方，水一级级落下是小瀑布，叶子会落就是落叶的。坐到水底一层层积起来是沉积，坐在前面主持的是总统。火往里烧不是“不燃”，两个火叠在一起是炎症。最后，重的也能举起来，棍子是杠杆，把整张图往上一举，地图本身也被升起。最需要单独记住的边界，仍是 \texttt{inflammable} 的 \texttt{in-} 不是否定。
+
+\section{总结与延伸}
+
+讲者的收束是：二十五样东西，七十五个词，一张图。本片没有再布置“自己拆没讲过的词”的测验，而是把天地间的事物走完。标题中的68.6小时是制作这张图所花的时间标注；片内反复落实的数字，是75个词与25样东西。
+
+本讲义据此整理为下表。表中只列入视频里讲到或写在画面上的例词，不强行补足75这个总数里未讲解的节点。
+
+\begin{table}[H]
+\centering
+\small
+\caption{天地篇视频中出现的词根与例词}
+\begin{tabular}{llp{0.52\textwidth}}
+\toprule
+词根 & 事物/动作 & 视频中的例词 \\
+\midrule
+astr & 星 & disaster, astronaut, asterisk \\
+cosm & 秩序 & cosmos, chaos, cosmetic \\
+radi & 光线 & radius, radiate, radio \\
+orient & 东方 & orient, disoriented, Occident \\
+journ & 日 & journey, journal, meridian \\
+mar & 海 & marine, rosemary, nausea \\
+nav & 船 & navigate, navy \\
+flu & 流 & influenza (flu), fluent, fluctuate \\
+und & 浪 & abundant, redundant, surround \\
+merg & 沉 & emerge, submerge, merge \\
+terr & 土地 & Mediterranean, extraterrestrial (E.T.), terrier \\
+metry & 量 & geometry \\
+mont & 山 & amount, surmount \\
+insul & 岛 & isolate, peninsula \\
+camp & 田野 & campaign, champagne \\
+rad & 根 & eradicate, radish \\
+cresc & 长 & increase, crescent, croissant \\
+flor/fruct & 花果 & flourish, florist, fruit, fruitful \\
+cult & 耕 & culture, colony, agriculture \\
+grav & 重 & gravitate \\
+cad & 落 & accident, cascade, deciduous \\
+sed & 坐 & sediment, president \\
+flam & 火 & inflammable, inflammation \\
+lev & 举起 & lever, elevate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+对读者最有用的压缩是三步。第一，先问“这是天上还是地上的哪一样东西”，再问“它朝哪个方向发生”。第二，同一方向在不同事物上保持同一意思：离开、向外、向里、往回、在下面，并不因为换了词根就改主意。第三，有两处最容易看反——\texttt{rosemary} 并不来自玫瑰，\texttt{inflammable} 也不是不燃——讲者都在当场拦住了这种望文生义。
+
+本片没有像动作篇那样布置三道未讲过的拆词题，收束只是把二十五样东西和七十五个词重新放回一张图。数字在片尾被再念一遍，提醒读者：要记住的是那二十五样东西，而不是把七十五个词形当作互不相关的条目。读者若要检验自己有没有学会，可以用表里任意一个自己不太熟的词，先遮住中文释义，只看词根和前缀，再对照讲者的句子。同一系列的动作篇和国家篇换了另外一组词根，不在本篇里展开。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

@@ -7,7 +7,7 @@ A personal Chinese lecture-notes reading site generated with [lecture-to-notes](
 
 [**Read online →**](https://wngzwng.github.io/lecture-notes/) · [中文](README.md)
 
-This catalog contains personal notes, GAMES001 Mathematics in Computer Graphics, MIT Missing Semester 2026, KK's snowboard skill system, Northeastern University's Ice Skating Course, Jimei University's Badminton Course, Harbin Institute of Technology's Alpine Skiing Course, Yantai Learning Platform's Snowboard Classroom, Huang Jialan's Beginner Snowboard Course, and 长路Pye's lecture How to Master All Programming Languages at Once (currently 10 courses and collections, 85 lectures, and 1,952 lecture pages).
+This catalog contains personal notes, GAMES001 Mathematics in Computer Graphics, MIT Missing Semester 2026, KK's snowboard skill system, Northeastern University's Ice Skating Course, Jimei University's Badminton Course, Harbin Institute of Technology's Alpine Skiing Course, Yantai Learning Platform's Snowboard Classroom, Huang Jialan's Beginner Snowboard Course, 长路Pye's lecture How to Master All Programming Languages at Once, and Hermes的知识库's Root-Map series 《词根地图系列》 (currently 11 courses and collections, 89 lectures, and 2,073 lecture pages).
 
 - Course: 个人笔记
 - Course: GAMES001 图形学中的数学 (16 lectures, [Bilibili BV1MF4m1V7e3](https://www.bilibili.com/video/BV1MF4m1V7e3/))
@@ -19,6 +19,7 @@ This catalog contains personal notes, GAMES001 Mathematics in Computer Graphics,
 - Course: 单板滑雪课堂 (1 lecture, [Bilibili BV1iS4y1C7Qq](https://www.bilibili.com/video/BV1iS4y1C7Qq/))
 - Course: 黄嘉蓝《单板初级教程》 (1 lecture, [Bilibili BV1FN4y177Sm](https://www.bilibili.com/video/BV1FN4y177Sm/))
 - Course: 长路Pye《如何一次性掌握所有编程语言》 (1 lecture, [Bilibili BV1Fpgbz4EvN](https://www.bilibili.com/video/BV1Fpgbz4EvN/))
+- Course: Hermes的知识库《词根地图系列》 (4 lectures, [Bilibili BV1zXsp6aEmp](https://www.bilibili.com/video/BV1zXsp6aEmp/))
 - Lecture: [The Rubik's cube is secretly linear algebra](https://wngzwng.github.io/lecture-notes/reader.html?id=my-notes-the-rubik-s-cube-is-secretly-linear-algebra-167bbe2c) ([YouTube source](https://www.youtube.com/watch?v=kRrK4VJBf2s))
 
 ## Local preview

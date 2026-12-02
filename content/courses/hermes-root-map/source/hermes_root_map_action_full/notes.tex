@@ -1,0 +1,1278 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+\newcommand{\notetitle}{Hermes的知识库《词根地图：动作篇 正式版》}
+\newcommand{\notesubtitle}{一百九十一个单词，其实只有二十五个动作}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{Hermes的知识库}
+\newcommand{\videopublishdate}{2026年11月25日}
+\newcommand{\videoduration}{2小时40分54秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV1w4yizqExf/}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{二十五条动作，一张地图}
+
+正式版把范围说死：一百九十一个（191个）英语单词，其实只有二十五个（25个）动作。片头是一张五章地图——港口、工坊、机关、掌心、道路——画面下方先用「扔，搬，拉，转，拿，放，走，看」把动作感点出来。讲者建议先收藏、慢慢看。每个词在片里都有拆分、音标、插图和例句，片尾再加总复习和易混词快问快答。简介写明：二十五个（25个）词根、一百九十一个（191个）高频词，画成一张地图。五章各自报了词数：港口三十七个（37个），工坊三十九个（39个），机关三十七个（37个），掌心四十个（40个），道路三十八个（38个）。本讲义按这条路线走，例词以口播或画面实际出现者为准，不另外补出未讲解的条目。同一系列里另有一支约19分钟的动作篇，走的是同一张地图的短述；两支各自成篇，并不互相替代。
+
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_map.jpg}
+\caption{开场地图：五章二十五条词根\vtag}
+\end{figure}
+\srcnote{00:00:00--00:00:15}
+
+方法整片都用得上，叫摘头去尾。一个长单词的开头和结尾常常是前缀、后缀，意思相对固定；把它们摘掉，中间剩下的才是词根，词根才是记忆点。讲者用只差两个字母的 \texttt{reject} 和 \texttt{eject} 开场：摘掉开头的 \texttt{re} 和 \texttt{e}，剩下的都是 \texttt{ject}。先找动作，再看方向——往回扔还是往外扔，词就分开了。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_method.jpg}
+\caption{摘头去尾：reject 与 eject 都剩下 ject\vtag}
+\end{figure}
+\srcnote{00:01:15--00:01:35}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_ch1_roots.jpg}
+\caption{第一章港口的五个词根与词数\vtag}
+\end{figure}
+\srcnote{00:00:30--00:00:50}
+
+\section{第一章　港口：扔、搬、带、送、引}
+
+第一章从港口讲起，五个词根，三十七个（37个）词，讲的是一件事：东西怎么从这儿到那儿。五个动作是 \texttt{ject} 扔、\texttt{port} 搬、\texttt{fer} 带、\texttt{mit}/\texttt{miss} 送、\texttt{duct}/\texttt{duce} 引。中文里这五个字的差别一听就懂，英文里它们就是五个词根。
+
+\subsection{ject：扔}
+
+先从一个问题开始：\texttt{reject} 和 \texttt{eject} 只差两个字母，一个是拒绝，一个是弹出，它们是什么关系？动作都是扔，差在往哪儿扔。要记住这个动作，讲者先找回一个早就见过的词。
+
+\texttt{jet}：喷泉的水一股一股往上喷，这一股水柱就叫它；喷气式飞机把气往后一喷、自己往前飞，也叫它。片中有 water shot out of the pipe in a powerful jet：水从管子里猛地喷出一股。它从法语来，再往上是拉丁语的「扔」。写进长单词里，词根是 ject。记住这个动作：一扔，离手飞出去。
+
+\texttt{reject}：re 是往回。别人递过来一样东西，你接都不接，直接扔回去——不要，就是拒绝。片中例句是 The bank rejected his application，银行拒绝了他的申请。
+
+\texttt{inject}：in 是往里。针头扎进胳膊，把药水一下推进身体里，往里扔就是注射。片中例句是 The nurse injected the vaccine into his arm。往一家公司里投一笔钱，也叫注入资金。
+
+\texttt{eject}：开头的 e 是 ex 的简写，往外。老式光驱上有一个按钮写着它，按一下光盘弹出来；飞行员的弹射座椅也是它：把人从飞机里扔出去。片中有 press the button to eject the disk。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_ject_recap.jpg}
+\caption{回头看：jet、reject、inject、eject 都是扔\vtag}
+\end{figure}
+\srcnote{00:03:45--00:04:15}
+
+再看更远、也更抽象的几个词。
+
+\texttt{trajectory}：tra 是 trans 的简写，跨过；ory 是名词结尾。把一个球扔出去，它在空中划出一条弧线，这条线就是轨迹。
+
+\texttt{project}：pro 是向前。投影仪把光往前扔到幕布上，这个动作就是它，仪器叫 projector。事情还没做，先把计划往前扔出去、摆在所有人面前，这个摆出来的计划就是项目。当「项目」讲，重音在前；当「投射」讲，重音在后。
+
+\texttt{adjective}：ad 是朝着、到旁边，ive 是「……的」。一个名词站在那儿，再往它旁边扔一个词给它加点说明，这个扔到旁边的词就是形容词。
+
+\texttt{object}：有一样东西迎面扔过来、落在你眼前，挡在你面前的是物体；扔过来的是一句话，就是反对。两个意思是同一个动作。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_ject_abstract.jpg}
+\caption{扔得更远：轨迹、投射、形容词、物体与反对\vtag}
+\end{figure}
+\srcnote{00:07:00--00:07:25}
+
+\subsection{port：搬}
+
+港口是干什么的？货物在这儿搬进来、搬出去，一路扛着，到了才放下。\texttt{port} 就是搬。
+
+\texttt{transport}：trans 是跨过：从这头搬到那头，就是运输。
+
+\texttt{portable}：能搬着走的，就是便携的。讲者举充电宝能揣在兜里带着走。
+
+\texttt{export}：往外搬：把货搬上船，运到国外去卖，就是出口。
+
+\texttt{import}：im 就是 in，往里；后面跟着 p，是为了好念。往里搬就是进口。片中说：这个国家的石油，大部分靠进口。
+
+\texttt{important}：和 import 只差几个字母。一件事会给你带进来很重的分量，就是重要的。
+
+\texttt{airport}：飞机起降、货物进出的那座港口，就是机场。它和 import、important 被放在同一组对照里。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_import_important.jpg}
+\caption{import 搬进来，important 搬进来很重的分量\vtag}
+\end{figure}
+\srcnote{00:09:15--00:09:35}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_port_recap.jpg}
+\caption{port 第一页：运输、便携、出口、进口\vtag}
+\end{figure}
+\srcnote{00:09:30--00:10:00}
+\texttt{passport}：通过港口要拿出一张凭证，这张凭证就是护照。这里的 port 当地方讲，是港口。
+
+\texttt{report}：派一个人出去打听，他把看到的、听到的搬回来，就是报告、报道。片中例句：她向警察报告了这起事故。
+
+\texttt{support}：一根柱子从下面扛住屋顶，就是支撑，也是支持。
+
+\texttt{portfolio}：能带着走的一叠纸：里面是他画过的画，这一夹子就是作品集，也可以是文件夹。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_port_more.jpg}
+\caption{从下面扛着、带着走、通过港口：支持、作品集、护照\vtag}
+\end{figure}
+\srcnote{00:12:30--00:13:00}
+
+\subsection{fer：带}
+
+这些词里的 \texttt{fer} 是拉丁语的「带」：带着走，自己也扛着。只差开头两个字母的 \texttt{offer} 和 \texttt{suffer}，一个是给你好处，一个是受苦。
+
+\texttt{transfer}：trans 还是跨过：带到另一边，就是换乘、转账。片中例句：我把钱转到了她的账户。
+
+\texttt{offer}：of 是迎面：把东西带到你面前递给你——你要吗？就是提供、主动给。
+
+\texttt{suffer}：他在下面扛着，一步一步往前挪，就是遭受、受苦。
+
+\texttt{differ}：dif 就是 dis，分开；后面跟着 f，写成了 dif。往两边带开，就是不同。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_fer_recap.jpg}
+\caption{fer 第一页：转账、提供、受苦、不同\vtag}
+\end{figure}
+\srcnote{00:15:15--00:15:45}
+\texttt{refer}：把话带回它的出处，就是参考、查阅、提到。片中有 refer to：你指的是谁？
+
+\texttt{prefer}：先把一样东西带到自己面前，排在前头的那一样，就是更喜欢。讲者用先把茶带到自己面前来记。
+
+\texttt{fertile}：tile 是「能……的」。能带出果实，土地就是肥沃的；用在人和动物身上，是能生育的。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_fer_more.jpg}
+\caption{能带出果实、带回出处、带到前头\vtag}
+\end{figure}
+\srcnote{00:17:45--00:18:15}
+
+\subsection{mit / miss：送}
+
+送的意思是手一松，让它自己去。网页上填完表，最下面那个按钮常写着 \texttt{Submit}。
+
+\texttt{submit}：把自己交到别人底下、听他的，就是服从；把材料送上去，就是提交。
+
+\texttt{emit}：往外送：灯泡往外送光，烟往外送烟，就是发出、排放。
+
+\texttt{permit}：路口有一道栏杆，栏杆抬起来放你穿过去，就是允许；让你通过的那张纸，是许可证。
+
+\texttt{admit}：放进门来，就是准许进入，也是承认。它和 permit 差在方向：一个放你过去，一个放你进来。
+
+\texttt{transmit}：trans 是跨过：送到另一头，就是传送。
+
+\texttt{dismiss}：往四处送走，就是解散、打发走。
+
+\texttt{promise}：pro 是向前，后面的 mise 还是送。话先送出去、事跟在后面，就是承诺。
+
+\texttt{mission}：送出去办的事，就是任务。片中带出电影名 Mission: Impossible；impossible 在这里是片名里的搭配，用来记住 mission。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_promise_mission.jpg}
+\caption{向前送出去的是一句话，就是承诺\vtag}
+\end{figure}
+\srcnote{00:22:15--00:22:45}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_mit_recap.jpg}
+\caption{mit/miss：提交、允许、准许进入、承诺\vtag}
+\end{figure}
+\srcnote{00:27:30--00:27:55}
+
+\subsection{duct / duce：引}
+
+最后一个动作是引：走在前面领着走。先看 \texttt{conduct}，它的几个意思其实是同一个动作。
+
+\texttt{produce}：往前领出来，就是生产、产出。
+
+\texttt{product}：领出来的东西，就是产品。超市货架上摆着的，都是它。
+
+\texttt{introduce}：intro 是往里面：把一个人领进去，让大家认识，就是介绍。
+
+\texttt{educate}：把一个人里面本来就有的本事，一点一点领出来，就是教育。
+
+\texttt{aqueduct}：aque 是水，水族馆 aquarium 也是它。引水的桥，就是渡槽。
+
+\texttt{conduct}：把大家领到一起、往一个方向走，是指挥、带领；把电、热领过去，是传导；领着一件事往前走、把它做完，是进行、实施。领着人、领着电，动作没变。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_duct_recap.jpg}
+\caption{duct：把本事领出来，引水，领着走\vtag}
+\end{figure}
+\srcnote{00:26:45--00:27:15}
+
+\subsection{本章小结}
+
+港口这一章用五个动作把「从这儿到那儿」说完。扔是离手不管，搬是一路扛着，带是自己也扛着，送是手一松让它去，引是走在前面领着走。方向把成对的词分开：往回扔是拒绝，往外扔是弹出；往里搬是进口，往外搬是出口；带回出处是参考，带到前头是更喜欢；放你过去是允许，放你进来是准许进入。港口这个地方本身也还在：护照是通过港口的凭证，作品集是能带着走的一叠纸，支撑是从下面扛住。导电和指挥都是领着走，教育是把里面的本事领出来。章末再回到摘头去尾：先找动作，再看方向。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_ch1_end.jpg}
+\caption{第一章收束：五个动作与各组例词\vtag}
+\end{figure}
+\srcnote{00:27:45--00:28:05}
+
+\section{第二章　工坊：做、建、形、压、折}
+
+第二章走进工坊。五个词根，三十九个（39个）词，讲的是：对一样东西用力，它会怎么被做出来、堆起来、成形、压实或折好。五个动作是 \texttt{fact}/\texttt{fect} 做、\texttt{struct} 建、\texttt{form} 形、\texttt{press} 压、\texttt{plic}/\texttt{ply} 折。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_ch2_open.jpg}
+\caption{第二章工坊开篇：五个词根与词数\vtag}
+\end{figure}
+\srcnote{00:28:00--00:28:20}
+
+\subsection{fact / fect / fic：做}
+
+做，是从没有到有。\texttt{perfect} 这个词里哪儿有「做」？把它拆开就能看见。
+
+\texttt{factory}：做东西的地方，就是工厂。
+
+\texttt{perfect}：从头做到底、没有缺，就是完美的。
+
+\texttt{manufacture}：用手做是制造；这个词没换，意思后来变成了大批量地制造。
+
+\texttt{defect}：没做到、缺了一块，就是缺陷。
+
+\texttt{affect}：朝它做，就是影响，作动词用。
+
+\texttt{effect}：事情做完了，做出来的那个东西，就是结果、效果，作名词用。
+
+\texttt{artificial}：靠手艺做出来的，就是人造的。
+
+\texttt{efficient}：做得出东西来的，就是高效的。同样一个小时，别人做出三件，他做出十件，就是它。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_affect_effect.jpg}
+\caption{affect 朝它做是影响，effect 做出来的是结果\vtag}
+\end{figure}
+\srcnote{00:33:00--00:33:30}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_fact_recap.jpg}
+\caption{fact/fect/fic：人造的、高效的、影响与结果\vtag}
+\end{figure}
+\srcnote{00:33:45--00:34:15}
+
+一对最容易混的词，差在方向：\texttt{A affects B, and B shows the effect.} A 朝 B 做，B 显出那个结果。
+
+\subsection{struct：建}
+
+建，是一层一层往上堆。
+
+\texttt{structure}：堆起来的样子，就是结构。
+
+\texttt{construct}：堆到一起，就是建造。
+
+\texttt{destroy}：de 是往下，struct 变了形。推下来、毁掉，就是毁灭。迎面堆一道墙去挡，也在同一组对照里出现。
+
+\texttt{infrastructure}：最底下的那层结构，就是基础设施。片中说：这个国家，正在投资基础设施。
+
+\texttt{instruct}：往人的脑子里搭东西，就是教、指示。
+
+\texttt{instrument}：搭东西用的工具，后来也专指乐器。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_struct_recap.jpg}
+\caption{struct：结构、建造、毁掉\vtag}
+\end{figure}
+\srcnote{00:36:15--00:36:45}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_struct_more.jpg}
+\caption{最底层的设施、往脑子里搭、搭东西的工具\vtag}
+\end{figure}
+\srcnote{00:38:45--00:39:15}
+
+\subsection{form：形}
+
+形，是给它一个样子。都是 \texttt{form}，差在把样子怎么改。
+
+\texttt{uniform}：一个样子，就是制服；也指统一的。
+
+\texttt{transform}：换一个样子，就是彻底改变。
+
+\texttt{reform}：再塑一次，就是改革。
+
+\texttt{conform}：和大家一个样子，就是遵守、随大流。它和 reform 被放在一起对照。
+
+\texttt{platform}：plat 是平，盘子 plate 也是它。平的形状，就是站台、平台。
+
+\texttt{formation}：成形，就是形成，也是队形。
+
+\texttt{formal}：讲究样子、照着规定的样子来，就是正式的。
+
+\texttt{formula}：一个小小的、固定的形，就是公式、配方；一级方程式也用这个词。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20_form_recap.jpg}
+\caption{form：制服、改造、改革、随大流\vtag}
+\end{figure}
+\srcnote{00:41:15--00:41:45}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_21_form_more.jpg}
+\caption{站台、队形、正式、公式\vtag}
+\end{figure}
+\srcnote{00:44:15--00:44:45}
+
+\subsection{press：压}
+
+\texttt{press} 就是压：用力，往一个方向按下去。
+
+\texttt{pressure}：压着你的那股力，就是压力。
+
+\texttt{compress}：往一起压，就是压缩。
+
+\texttt{impress}：压进去、留下印子，就是给人留下深刻印象。
+
+\texttt{express}：往外压出来：把心里的话压出来，是表达；压出来专程送走，是快递。两个意思是一条线。
+
+\texttt{espresso}：压出来的咖啡，就是意式浓缩。片中有「请给我一杯双份浓缩」。
+
+\texttt{suppress}：按到下面去压住，就是压制。
+
+\texttt{repress}：也常被词典写成「压制」。讲者把它和 suppress 对照：差在压的位置和方向，一个多指压住外面的事物，一个多指把东西压回里面、忍住。
+
+\texttt{depress}：往下压，让人消沉，就是使沮丧。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_22_press_recap.jpg}
+\caption{press：压力、压缩、印象、表达与快递\vtag}
+\end{figure}
+\srcnote{00:47:15--00:47:45}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_23_espresso.jpg}
+\caption{压出来的咖啡：espresso，意式浓缩\vtag}
+\end{figure}
+\srcnote{00:47:45--00:48:10}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_24_suppress_repress.jpg}
+\caption{suppress 与 repress：词典上都是压制，差在哪\vtag}
+\end{figure}
+\srcnote{00:47:30--00:48:00}
+
+\subsection{plic / ply：折}
+
+折进去就看不见，打开来就看得见。\texttt{display} 里哪儿有「折」？它的 play 不是玩，而是 \texttt{ply} 变了形：\texttt{dis} 是打开。
+
+\texttt{multiply}：折很多层，就是乘。
+
+\texttt{duplicate}：折成两层，就是复制。
+
+\texttt{display}：把折着的打开，就是展示。
+
+\texttt{complicated}：折在一起，就是复杂的。
+
+\texttt{reply}：折回去，就是回复。
+
+\texttt{imply}：折在话里，就是暗示。
+
+\texttt{implicit}：折在里面，就是含蓄的。
+
+\texttt{explicit}：摊在外面，就是明确的。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_25_plic_recap.jpg}
+\caption{plic/ply：乘、复制、展示、复杂\vtag}
+\end{figure}
+\srcnote{00:52:45--00:53:15}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_26_plic_more.jpg}
+\caption{折回去是回复，折在里面是含蓄，摊开是明确\vtag}
+\end{figure}
+\srcnote{00:55:15--00:55:45}
+
+\subsection{本章小结}
+
+工坊这一章把「用力之后东西变成什么样」收成五步：做是从没有到有，建是一层一层堆，形是给它一个样子，压是按下去，折是折进去或打开来。\texttt{affect} 和 \texttt{effect} 差在方向，一个是朝它做的动作，一个是做出来的结果。再塑一次是改革，和大家一个样子是遵守；压出来可以是表达，也可以是快递，还可以是一杯意式浓缩；折很多层是乘，折成两层是复制，折回去是回复，摊在外面是明确。最底下那层结构是基础设施，往脑子里搭东西是教。章末仍用摘头去尾把五组词收在一张图上。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_27_ch2_end.jpg}
+\caption{第二章收束：做、建、形、压、折\vtag}
+\end{figure}
+\srcnote{00:56:15--00:56:35}
+
+\section{第三章　机关：拉、挂、转、破、关}
+
+第三章来到机关。五个词根，三十七个（37个）词。拉、挂、转、破、关，五个机关一个一个扳：对一样东西用力，它会怎么动。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_28_ch3_open.jpg}
+\caption{第三章机关：拉、挂、转、破、关\vtag}
+\end{figure}
+\srcnote{00:56:45--00:57:15}
+
+\subsection{tract：拉}
+
+拉，是朝自己这边来。\texttt{tract} 这一组先有机器和算术，再有注意力。
+
+\texttt{tractor}：拉东西的机器，就是拖拉机。
+
+\texttt{extract}：拉出来，就是提取。
+
+\texttt{subtract}：从下面拉走，就是减去。
+
+\texttt{contract}：拉到一起：拉的是人，就是合同；拉的是自己，就是收缩。两个意思是同一个动作。
+
+\texttt{abstract}：从具体的东西里拉出来，就是抽象的；从长文里拉出的几句，就是摘要。
+
+\texttt{attract}：朝自己这边拉，就是吸引。
+
+\texttt{distract}：把注意力拉开，就是让人分心。它和 attract 都是拉你的注意力，差在拉过来还是拉开。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_29_tract_recap.jpg}
+\caption{tract：拖拉机、提取、减去、合同与收缩\vtag}
+\end{figure}
+\srcnote{00:59:30--01:00:00}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_30_attract_distract.jpg}
+\caption{attract 拉过来，distract 拉开\vtag}
+\end{figure}
+\srcnote{00:59:45--01:00:15}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_31_abstract.jpg}
+\caption{从具体里拉出来：abstract，抽象的，也是摘要\vtag}
+\end{figure}
+\srcnote{01:01:45--01:02:15}
+
+\subsection{pend / pens：挂}
+
+挂，是悬着、还没落地。讲者还把这条线接到「称」上：称出去就是付钱。
+
+\texttt{pendulum}：来回挂着摆的那一根，就是钟摆。
+
+\texttt{pending}：正挂着、还没落地，就是待定的。
+
+\texttt{suspend}：吊在下面是悬挂；事情吊在半空、不往下走，就是暂停，也指停学。
+
+\texttt{depend}：挂在它下面，就是依靠，也是取决于。
+
+\texttt{independent}：不挂在别人下面，就是独立的。
+
+\texttt{appendix}：挂在后面的东西，就是附录。
+
+\texttt{compensate}：放到一起称，把轻的一边补平，就是补偿。
+
+\texttt{spend}：称出去，就是花。
+
+\texttt{expensive}：要称出去很多钱的，就是贵的。ex 往外，pens 是称（钱）。挂到称、称到付钱，是讲者给这条线的记忆线索。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_32_pending.jpg}
+\caption{pending：正挂着还没落地，待定\vtag}
+\end{figure}
+\srcnote{01:03:45--01:04:15}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_33_pend_recap.jpg}
+\caption{附录、补偿、把钱称出去\vtag}
+\end{figure}
+\srcnote{01:07:15--01:07:45}
+
+\subsection{vert / vers：转}
+
+转，是换一个方向。结尾一样都是 verse 的词，要问它们是什么关系。
+
+\texttt{reverse}：转回去，就是倒车、颠倒。
+
+\texttt{convert}：整个转过去，就是转换、改造。
+
+\texttt{divert}：转到岔路上去，就是改道，也有把注意力转开的用法。
+
+\texttt{advertise}：让人把头转过来看，就是打广告。
+
+\texttt{version}：转了一下、换了个样子，就是版本。
+
+\texttt{versatile}：转得灵、哪个方向都行，就是多才多艺的、多用途的。
+
+\texttt{diverse}：转向四面八方，就是多种多样的。
+
+\texttt{universe}：所有东西转到一起、合成一个，就是宇宙。它和 diverse 被放在一起问：结尾都是 verse，一个是合成一个，一个是转向八方。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_34_vert_recap.jpg}
+\caption{vert：倒车、转换、改道、让人转头看广告\vtag}
+\end{figure}
+\srcnote{01:10:15--01:10:45}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_35_universe.jpg}
+\caption{转到一起合成一个：universe，宇宙\vtag}
+\end{figure}
+\srcnote{01:11:45--01:12:15}
+
+\subsection{rupt：破}
+
+破，是完整的东西裂开了。
+
+\texttt{abrupt}：一下子断掉，就是突然的。
+
+\texttt{erupt}：冲破喷出来，就是爆发。
+
+\texttt{interrupt}：从中间破开一下，就是打断。
+
+\texttt{disrupt}：破成几块，就是扰乱、整个打碎。它和 interrupt 差在破的范围：一个从中间断一下，一个整个打碎。
+
+\texttt{corrupt}：彻底破了，就是腐败的。
+
+\texttt{bankrupt}：讲者用「长凳破了」来记破产：彻底破掉，就是破产。
+
+\texttt{route}：破开的路，就是路线。它被收在 rupt 这一组的回顾里。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_36_rupt_recap.jpg}
+\caption{rupt：突然、爆发、打断、扰乱\vtag}
+\end{figure}
+\srcnote{01:15:15--01:15:45}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_37_rupt_more.jpg}
+\caption{腐败、破产，以及破开的路 route\vtag}
+\end{figure}
+\srcnote{01:17:45--01:18:15}
+
+\subsection{clud / clus / clos：关}
+
+关，是门里还是门外。\texttt{close} 还是关。
+
+\texttt{include}：关在里面，就是包括。
+
+\texttt{exclude}：关在外面，就是排除。
+
+\texttt{exclusive}：把别人都关在外面的，就是独有的、独家的。看你站在门里还是门外。
+
+\texttt{conclude}：con 在这里是「彻底」：彻底关上，就是结束，也是得出结论。
+
+\texttt{preclude}：提前把门锁上，就是使不可能。
+
+\texttt{disclose}：关的反面：打开，就是公开、透露。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_38_include_exclude.jpg}
+\caption{关在里面是包括，关在外面是排除\vtag}
+\end{figure}
+\srcnote{01:21:00--01:21:30}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_39_clud_more.jpg}
+\caption{彻底关上、提前关上、打开来透露\vtag}
+\end{figure}
+\srcnote{01:21:15--01:21:45}
+
+\subsection{本章小结}
+
+机关这一章全是对一件东西用力之后的运动：拉是朝自己这边来，挂是悬着没落地，转是换方向，破是完整的裂开，关是门里门外。合同和收缩都是拉到一起，抽象是从具体里拉出来，吸引是拉过来，分心是拉开。待定是还挂着没落地，独立是不挂在别人下面，贵是要称出去很多钱。倒车是转回去，广告是让人转头看；宇宙是转到一起合成一个，多样是转向四面八方。打断是从中间破一下，扰乱是整个打碎；包括是关在里面，排除是关在外面，透露是把关上的打开。章末仍回到摘头去尾。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_40_ch3_end.jpg}
+\caption{第三章收束：五个机关\vtag}
+\end{figure}
+\srcnote{01:22:00--01:22:20}
+
+\section{第四章　掌心：拿、握、放、伸、站}
+
+第四章回到一只手上。五个词根，四十个（40个）词，讲的是一只手和一个人：拿是伸手拿到，握是握住不放，放是松手搁下，伸是往外够、一够就绷紧，站是立住不动。站稳了，下一章再迈开腿。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_41_ch4_open.jpg}
+\caption{第四章掌心开篇：四十个词，一只手\vtag}
+\end{figure}
+\srcnote{01:22:15--01:22:40}
+
+\subsection{cept / cap / ceive / cip：拿}
+
+拿，是伸手拿到。\texttt{receive} 和 \texttt{deceive} 都是拿，差在把东西拿回来，还是把人套走。这一组还有另一个样子：cip。
+
+\texttt{capture}：抓到手，就是捕获，也是拍下。
+
+\texttt{capable}：拿得下来的，就是有能力的。
+
+\texttt{receive}：别人送来，你拿回来，就是收到。
+
+\texttt{perceive}：per 是穿过去、到底：用心拿住，就是察觉。
+
+\texttt{deceive}：设个套，把人拿走，就是欺骗。
+
+\texttt{participate}：parti 就是 part：拿一份，就是参与。
+
+\texttt{anticipate}：提前拿到手，就是预料、预先准备。
+
+\texttt{accept}：朝自己这边拿过来，就是接受。
+
+\texttt{except}：从一堆里拿出去，就是除了。Everyone came except Tom，除了汤姆都来了。它和 accept 差在拿过来还是拿出去。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_42_receive_deceive.jpg}
+\caption{receive 拿回来，deceive 把人套走\vtag}
+\end{figure}
+\srcnote{01:25:00--01:25:30}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_43_accept_except.jpg}
+\caption{accept 拿过来，except 拿出去\vtag}
+\end{figure}
+\srcnote{01:27:30--01:28:00}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_44_cept_recap.jpg}
+\caption{拿一份是参与，提前拿到是预料\vtag}
+\end{figure}
+\srcnote{01:27:45--01:28:15}
+
+\subsection{tain：握}
+
+握，是握住、不放。都是「装在里面」，意思却不止一个。
+
+\texttt{contain}：全握在一起，就是装着、包含。集装箱 container 也在同一条线上。
+
+\texttt{maintain}：用手一直握着，就是维持、保养。
+
+\texttt{sustain}：sus 就是 sub，在下面：从下面托住，就是支撑，也是让它持续下去；sustainable 是可持续的。
+
+\texttt{retain}：握住不让走，就是保留。
+
+\texttt{detain}：把人握住、带到一边，就是拘留，也是耽搁。
+
+\texttt{content}：握在里面的东西，就是内容；心被装满了，就是满足的。同一个词，两个意思都是「装在里面」。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_45_content.jpg}
+\caption{content：装着的东西是内容，心装满了是满足\vtag}
+\end{figure}
+\srcnote{01:31:00--01:31:30}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_46_tain_recap.jpg}
+\caption{握在一起、握住不放、把人握住\vtag}
+\end{figure}
+\srcnote{01:31:30--01:32:00}
+
+\subsection{pos：放}
+
+放，是松手、搁下。\texttt{pos} 就是放。
+
+\texttt{position}：放的地方，就是位置，也是职位。
+
+\texttt{deposit}：放下，就是存钱、押金。
+
+\texttt{postpone}：往后放，就是推迟。
+
+\texttt{expose}：放到外面，就是暴露、曝光。
+
+\texttt{propose}：放到大家面前，就是提议；把戒指放到她面前，也是它。
+
+\texttt{component}：放到一起的每一块，就是零件、组成部分。
+
+\texttt{compose}：把一块一块放到一起，就是组成。be composed of，由……组成。
+
+\texttt{impose}：放到别人身上，就是强加。
+
+\texttt{oppose}：放在对面顶住，就是反对。它和 impose 被放在一起对照。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_47_pos_recap.jpg}
+\caption{放到一起是零件和组成，放到别人身上是强加\vtag}
+\end{figure}
+\srcnote{01:37:15--01:37:45}
+
+\subsection{tend / tens：伸}
+
+第四个动作是伸。先看两个词：\texttt{tent} 帐篷，\texttt{tension} 紧张。伸，就会绷紧。
+
+\texttt{tent}：撑开、绷紧的一块布，就是帐篷。
+
+\texttt{tension}：绷紧的那股劲，就是拉力、紧张。
+
+\texttt{intense}：绷到最紧的，就是强烈的。
+
+\texttt{extend}：往外伸，就是伸出、延长、扩大。
+
+\texttt{tendency}：总往一个方向伸，就是倾向。
+
+\texttt{attend}：把心思伸向它，是注意、照料；人也到那儿去，是出席、上学。
+
+\texttt{intend}：对准目标伸过去，就是打算。
+
+\texttt{pretend}：在前面撑开一块布，挡住真的，就是假装。它和 intend 差在：一个对准目标，一个撑块布挡着。伸的不只是手。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_48_tend_recap.jpg}
+\caption{tend：帐篷、紧张、强烈、延长\vtag}
+\end{figure}
+\srcnote{01:39:45--01:40:15}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_49_tend_more.jpg}
+\caption{倾向、出席、打算、假装\vtag}
+\end{figure}
+\srcnote{01:42:30--01:43:00}
+
+\subsection{sist / sta：站}
+
+站，是立住、不动。\texttt{resist} 和 \texttt{persist} 都是站，差在顶住外面的力，还是自己站到底。
+
+\texttt{assist}：站到你旁边，就是协助。assistant 是助理。
+
+\texttt{consist}：站到一起、成了一个整体，就是由……组成。
+
+\texttt{resist}：反着站、顶回去，就是抵抗、忍住。
+
+\texttt{persist}：一直站到底，就是坚持。
+
+\texttt{distant}：分开站着，就是远的。
+
+\texttt{obstacle}：迎面站着挡住你的，就是障碍。
+
+\texttt{substitute}：候在下面、随时站上去的，就是替代。
+
+\texttt{exist}：站出来、让人看得见，就是存在。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_50_sist_recap.jpg}
+\caption{分开站是远的，迎面站着是障碍，站出来是存在\vtag}
+\end{figure}
+\srcnote{01:47:30--01:48:00}
+
+\subsection{本章小结}
+
+掌心这一章把一只手的五个动作收齐。拿是伸手拿到，握是不放，放是搁下，伸会绷紧，站是立住。收到是拿回来，欺骗是设套把人拿走；接受和「除了」差在拿过来还是拿出去；参与是拿一份，预料是提前拿到。内容与满足都是装在里面，拘留是把人握住带到一边。提议是放到大家面前，强加是放到别人身上，反对是放在对面。打算对准目标，假装在前面撑块布。抵抗顶住外面的力，坚持是自己站到底；远的是分开站，障碍是迎面站着挡住你。站稳了，接下来迈开腿。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_51_ch4_end.jpg}
+\caption{第四章收束：拿、握、放、伸、站\vtag}
+\end{figure}
+\srcnote{01:48:15--01:48:35}
+
+\section{第五章　道路：走、迈、来、跑、看}
+
+第五章上路。走、迈、来、跑、看，五个词根，一条路。这一章五个词根，三十八个（38个）词，讲的是人在路上。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_52_ch5_open.jpg}
+\caption{第五章道路开篇：走、迈、来、跑、看\vtag}
+\end{figure}
+\srcnote{01:48:45--01:49:15}
+
+\subsection{ced / ceed / cess：走}
+
+走，是一步一步往前。\texttt{succeed} 既是成功又是接替，先看它怎么走。
+
+\texttt{exceed}：走出了那条线，就是超过。
+
+\texttt{excess}：走出线外的那一截，就是过量、多出来的。
+
+\texttt{succeed}：紧跟着走上来，就是接替；事情一步跟一步走成了，就是成功。
+
+\texttt{success}：走成了这件事，就是成功（名词）。
+
+\texttt{access}：走到跟前去，就是通道、进入、访问。片中出现 Access denied。
+
+\texttt{process}：从第一步到最后一步、往前走的这一整路，就是过程；一步一步地办，就是处理。
+
+\texttt{precede}：走在它前面，就是先于。时间上在先。
+
+\texttt{proceed}：往前走、接着走，就是继续。它和 precede 差在：一个是时间上在先，一个是方向上向前。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_53_ced_recap.jpg}
+\caption{走出线外是超过，紧跟着走上来是接替和成功\vtag}
+\end{figure}
+\srcnote{01:51:15--01:51:45}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_54_precede_proceed.jpg}
+\caption{precede 时间上在先，proceed 方向上向前\vtag}
+\end{figure}
+\srcnote{01:53:15--01:53:45}
+
+\subsection{gress / grad：迈}
+
+下一个动作是迈：一步，一级。先看 \texttt{graduate}，毕业。
+
+\texttt{grade}：一级台阶，就是年级、等级、成绩。
+
+\texttt{gradual}：一步一步的，就是逐渐的。
+
+\texttt{degree}：一级一级的刻度，就是度、程度，也是学位。
+
+\texttt{graduate}：迈上那一级、拿到学位，就是毕业。
+
+\texttt{progress}：往前迈，就是进步。
+
+\texttt{congress}：大家迈到一起，就是代表大会、国会。
+
+\texttt{aggressive}：朝着别人一步一步逼过去，就是好斗的。grad 到 gress，迈的动作没变。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_55_gress_recap.jpg}
+\caption{grade、gradual、degree、graduate：一级一级迈\vtag}
+\end{figure}
+\srcnote{01:56:30--01:57:00}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_56_progress_congress.jpg}
+\caption{往前迈是进步，迈到一起是国会\vtag}
+\end{figure}
+\srcnote{01:58:30--01:59:00}
+
+\subsection{ven / vent：来}
+
+第三个动作是来。先看 \texttt{prevent}，阻止——它跟「来」有什么关系？
+
+\texttt{event}：冒出来的事，就是事件、活动。
+
+\texttt{adventure}：朝你来的、还不知道是什么的事，就是冒险、奇遇。
+
+\texttt{invent}：走着走着碰上了它，就是发明。
+
+\texttt{prevent}：抢在它前面先来一步，挡住它，就是阻止、预防。坏事正在路上，你比它先到。
+
+\texttt{intervene}：来到两边中间，就是干预、介入。
+
+\texttt{convenient}：都来到了一起、正好赶上，就是方便的。
+
+\texttt{avenue}：朝一个地方来的那条路，就是大道。
+
+\texttt{revenue}：回来的钱，就是收入。它和 avenue 被放在一起：人来的路，回来的钱——人来，事来，钱也来。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_57_prevent.jpg}
+\caption{prevent：抢在它前面来，挡住它\vtag}
+\end{figure}
+\srcnote{02:00:25--02:00:55}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_58_ven_recap.jpg}
+\caption{来到中间、凑到一起、人来的路\vtag}
+\end{figure}
+\srcnote{02:03:30--02:04:00}
+
+\subsection{cur：跑}
+
+跑，是快，而且不停。
+
+\texttt{course}：跑的那条道，就是路线，也是课程。片中说：我在上一门计算机课。
+
+\texttt{excursion}：ex 往外，ion 是名词结尾：往外跑一圈，就是短途出行、远足。
+
+\texttt{occur}：迎面跑过来，就是发生；一个念头跑过来，就是想到。片中例句：The accident occurred at midnight。
+
+\texttt{recur}：又跑回来了，就是再次发生。
+
+\texttt{currency}：在人手里跑来跑去的东西，就是货币。
+
+\texttt{current}：正在跑的水、电，是水流、电流；时间正跑到的这一刻，是当前的。片中例句：What is your current address?
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_59_cur_recap.jpg}
+\caption{又跑回来、在手里跑来跑去、正在跑\vtag}
+\end{figure}
+\srcnote{02:07:45--02:08:15}
+
+\subsection{spect：看}
+
+看，是眼睛先到。都是看人，一个看出了敬意，一个看出了疑心；看，最要紧的是往哪儿看。
+
+\texttt{spectator}：坐在看台上、看比赛的人，就是观众。
+
+\texttt{inspect}：往里面仔仔细细地看，就是检查。
+
+\texttt{expect}：ex 往外，后面本来是 spect：往外望着等它来，就是期待、预计。
+
+\texttt{suspect}：从底下往上偷偷打量，心里在想是不是他干的，就是怀疑。
+
+\texttt{respect}：有一个人走过去了，你又回过头再看他一眼，看重，就是尊重。它和 suspect 差在怎么看：回头再看，还是从底下偷看。
+
+\texttt{aspect}：朝着它看、看到的那一面，就是方面。走到东边看，是另一面。
+
+\texttt{retrospect}：往后看，就是回顾。最常用的说法是 in retrospect，回头来看。
+
+\texttt{prospect}：pro 向前：往前看、看到的那一片，就是前景、可能性。
+
+\texttt{perspective}：per 是穿过去：你站在哪个点上看，是视角、看法。纸上有了深度，像是眼睛穿过了纸看进去了，也是透视。片中有：试着从我的角度看看。它和 prospect 差在往哪儿看，以及你站在哪儿看。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_60_respect_suspect.jpg}
+\caption{respect 回头再看，suspect 从底下偷看\vtag}
+\end{figure}
+\srcnote{02:10:00--02:10:30}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_61_spect_recap.jpg}
+\caption{看到的那一面、往后看、往前看、站在哪儿看\vtag}
+\end{figure}
+\srcnote{02:13:30--02:14:00}
+
+\subsection{本章小结}
+
+道路这一章把人放上路：走是一步一步往前，迈是一级一级，来是朝这儿到，跑是又快又不停，看是眼睛先到。超过是走出线外，成功是一步跟一步走成了；先于是时间上走在前面，继续是方向上往前走。毕业是迈上那一级，国会是大家迈到一起，好斗是一步一步逼过来。阻止是抢在它前面来，大道是人来的路，收入是回来的钱。货币是在手里跑来跑去，当前是时间正跑到的这一刻。尊重是回头再看一眼，怀疑是从底下偷看；前景是往前看到的那一片，视角是你站在哪儿看。章末说：接下来，我们把它们从头再过一遍。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_62_ch5_end.jpg}
+\caption{第五章收束，即将进入总复习\vtag}
+\end{figure}
+\srcnote{02:14:30--02:14:55}
+
+\section{总复习、易混词与用法}
+
+总复习按二十五条动作把词再过一遍，不另起一套新词：从 \texttt{ject} 扔开始，经过搬、带、送、引，再进工坊、机关、掌心和道路，直到 \texttt{spect} 看。这一遍的作用是把刚才走过的地图迅速重描一遍，例如缺陷是没做到，高效是做得出东西，抽象是从具体里拉出来，版本是转了一下换个样子，维持是用手一直握着，倾向是总往一边伸，远的是分开站。本讲义不把总复习再抄成第二份完整名单，但会按片中实际走过的顺序，把这一遍里重新点到的意思写下来，方便对照。
+
+总复习里，扔再过 reject、eject、project；搬再过出口；带再过受苦和肥沃；送再过准许进入和传送；引再过把本事领出来的教育。做再过工厂、缺陷和高效；建再过结构、毁掉和往脑子里搭的教；形再过制服、遵守和队形；压再过表达；折再过复杂、回复和摊在外面的明确。拉再过从具体里拉出来的抽象；挂再过钟摆和依靠；转再过改道、版本和宇宙；破再过突然；关再过独家和打开透露。拿再过收到和「除了」；握再过维持和拘留；放再过提议和组成；伸再过强烈和倾向；站再过远的。走再过超过和成功；迈再过度和进步；来再过阻止和方便；跑再过再次发生；看再过期待和前景。这些句子与前面各章一致，只是缩成一口就能复述的长度。
+
+片中还给出了不少当场例句，写在这里作为声音记忆的挂钩：银行拒绝了他的申请；护士把疫苗打进了他的胳膊；球沿着一条弧线飞了出去；货物用火车运输；这个国家的石油大部分靠进口；她向警察报告了这起事故；我把钱转到了她的账户；Who are you referring to?；A affects B, and B shows the effect；这个国家正在投资基础设施；事故发生在午夜；我在上一门计算机课；What is your current address?；试着从我的角度看看。例句服务于刚才讲过的词，不另开新词。
+
+
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_63_review.jpg}
+\caption{总复习开始：回到 ject，扔\vtag}
+\end{figure}
+\srcnote{02:14:45--02:15:10}
+
+易混词快问快答的规则写在标题下面：看到英文，三秒（3秒）之内说出中文。成对出现的，正是前面反复对照过的方向之差：
+
+
+\begin{itemize}
+\item \texttt{reject} 扔回去，拒绝；\texttt{eject} 扔出去，弹出。
+\item \texttt{import} 搬进来；\texttt{export} 搬出去。
+\item \texttt{refer} 带回出处；\texttt{prefer} 带到前头。
+\item \texttt{permit} 放你过去；\texttt{admit} 放你进来。
+\item \texttt{affect} 影响；\texttt{effect} 结果。
+\item \texttt{reform} 改革；\texttt{conform} 遵守。
+\item \texttt{suppress} 压制；\texttt{repress} 压抑。
+\item \texttt{attract} 拉过来；\texttt{distract} 拉开。
+\item \texttt{interrupt} 从中间断一下；\texttt{disrupt} 整个打碎。
+\item \texttt{include} 关在里面；\texttt{exclude} 关在外面。
+\item \texttt{receive} 收到；\texttt{deceive} 欺骗；还有 \texttt{perceive}。
+\item \texttt{impose} 强加；\texttt{oppose} 反对。
+\item \texttt{intend} 对准目标；\texttt{pretend} 撑块布挡着。
+\item \texttt{resist} 顶住外面的力；\texttt{persist} 自己站到底。
+\item \texttt{precede} 先于；\texttt{proceed} 继续。
+\item \texttt{respect} 尊重；\texttt{suspect} 怀疑。
+\item 最后还有 \texttt{prospect} 与 \texttt{perspective}：往前看的前景，和你站在哪儿看的视角。
+\end{itemize}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_64_quiz.jpg}
+\caption{易混词快问快答：三秒之内说出中文\vtag}
+\end{figure}
+\srcnote{02:34:00--02:34:25}
+
+怎么用？讲者收成三个场景。第一，考试：先拆开，找到词根，再精确意思；刚才的快问快答，练的就是这个——看到英文，三秒之内说出中文，逼自己先抓动作再抓方向。第二，精学单词：一家一家地精，不要把一百九十一（191）个词形当成互不相关的条目来背。第三，复习的时候，第一天、第三天、第七天各刷一遍总复习，让同一张地图在间隔里再走三遍。片尾也交代了关注、评论「讲义」等频道互动，那是发布信息，不是本讲的词根内容。地图的下一张会另有题目；本篇就停在这二十五个（25个）动作、一百九十一个（191个）词上。
+
+五章的时间也写在简介里，便于回看：片头之后，第一章港口从大约第21秒开始，第二章工坊约27分59秒，第三章机关约56分24秒，第四章掌心约1小时22分14秒，第五章道路约1小时48分26秒，总复习约2小时14分39秒，易混词快问快答约2小时33分59秒。正式版时长2小时40分54秒，和约19分钟的动作篇短述走同一张地图，只是把每个词的拆分、音标、插图和例句都铺开，并加上总复习与快问快答。
+
+
+\begin{knowledgebox}{几个容易卡住的拆法}
+有些词的难点不在动作本身，而在变形或一词两义。\texttt{project} 当项目讲重音在前，当投射讲重音在后。\texttt{object} 的物体和反对是同一扔：迎面扔来的是东西还是一句话。\texttt{destroy} 里的 struct 变了形，\texttt{de} 是往下推。\texttt{display} 的 play 不是玩，是 ply 变了形，dis 是打开。\texttt{expensive} 看起来像「贵」，拆开是往外称钱。\texttt{route} 被收在「破」里：破开的路。\texttt{content} 既是内容也是满足，都是装在里面。\texttt{succeed} 既是接替也是成功，都是紧跟着走。\texttt{prevent} 不是「不来」，而是抢在它前面先来一步。\texttt{expect} 的 ex 后面本来是 spect，往外望着等。这些拆法都在正文里出现过，集中列在这里，只为复习时一眼能看见。
+\end{knowledgebox}
+
+\begin{importantbox}{先找动作，再看方向}
+摘头去尾整片都用得上。开头和结尾常常是前缀、后缀，中间剩下的是词根。词根是动作，前缀是方向：往回还是往外，拿过来还是拿出去，关在里面还是关在外面，回头再看还是从底下偷看。二十五个（25个）动作记住了，一百九十一个（191个）词就不再是一份互不相关的名单。
+\end{importantbox}
+
+\begin{practicebox}{先自己拆三个}
+快问快答的办法，也可以在纸上做一遍。先遮住后面的解释，只看词，三秒内说出中文，再说出方向。
+
+\texttt{import} / \texttt{export}：一个往里搬，一个往外搬。
+
+\texttt{include} / \texttt{exclude}：一个关在里面，一个关在外面。
+
+\texttt{respect} / \texttt{suspect}：一个回头再看，一个从底下偷看。
+
+若三秒内只记得中文对译、说不出方向，就回到该词所在的那一章，把前缀再看一遍。这和片尾「先拆开，找到词根，再精确意思」是同一件事。
+\end{practicebox}
+
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_65_howto.jpg}
+\caption{怎么用：考试先拆开，快问快答练的就是这个\vtag}
+\end{figure}
+\srcnote{02:40:00--02:40:30}
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_66_close.jpg}
+\caption{精学、复习，以及下一张地图\vtag}
+\end{figure}
+\srcnote{02:40:45--02:40:54}
+
+本讲义按五章整理视频里实际讲到的词根与例词。章首报告的词数是三十七、三十九、三十七、四十、三十八，合计一百九十一；个别开场用的简单词（如 \texttt{jet}）和对照里带出的词，一并写入正文，不另外编造清单外的条目。下表按讲者的五章顺序排列，动作一列用的是片中的说法：扔是离手不管，搬是一路扛着，带是自己也扛着，送是放手让它去，引是走在前面领，做是从没有到有，建是一层一层堆，形是给它一个样子，压是用力按下去，折是折进去或打开来，拉是朝自己这边来，挂是悬着没落地，转是换一个方向，破是完整的裂开，关是门里门外，拿是伸手拿到，握是握住不放，放是松手搁下，伸是往外够就会绷紧，站是立住不动，走是一步一步往前，迈是一步一级，来是朝这儿到，跑是又快又不停，看是眼睛先到。同一系列的短述动作篇、天地篇和国家篇，换了篇幅或换了地图，不在本篇里展开。读表时仍建议回到正文里的方向说明：表只能索引，拆词要靠前面各章的句子。
+
+\begin{table}[H]
+\centering
+\small
+\caption{正式版五章词根与视频中出现的例词}
+\begin{tabular}{llp{0.55\textwidth}}
+\toprule
+词根 & 动作 & 视频中的例词 \\
+\midrule
+ject & 扔 & jet, reject, inject, eject, trajectory, project, adjective, object \\
+port & 搬 & transport, portable, export, import, important, airport, passport, report, support, portfolio \\
+fer & 带 & transfer, offer, suffer, differ, refer, prefer, fertile \\
+mit/miss & 送 & submit, emit, permit, admit, transmit, dismiss, promise, mission \\
+duct/duce & 引 & produce, product, introduce, educate, aqueduct, conduct \\
+fact/fect/fic & 做 & factory, perfect, manufacture, defect, affect, effect, artificial, efficient \\
+struct & 建 & structure, construct, destroy, infrastructure, instruct, instrument \\
+form & 形 & uniform, transform, reform, conform, platform, formation, formal, formula \\
+press & 压 & pressure, compress, impress, express, espresso, suppress, repress, depress \\
+plic/ply & 折 & multiply, duplicate, display, complicated, reply, imply, implicit, explicit \\
+tract & 拉 & tractor, extract, subtract, contract, abstract, attract, distract \\
+pend/pens & 挂 & pendulum, pending, suspend, depend, independent, appendix, compensate, spend, expensive \\
+vert/vers & 转 & reverse, convert, divert, advertise, version, versatile, diverse, universe \\
+rupt & 破 & abrupt, erupt, interrupt, disrupt, corrupt, bankrupt, route \\
+clud/clos & 关 & include, exclude, exclusive, conclude, preclude, disclose \\
+cept/cap & 拿 & capture, capable, receive, perceive, deceive, participate, anticipate, accept, except \\
+tain & 握 & contain, maintain, sustain, retain, detain, content \\
+pos & 放 & position, deposit, postpone, expose, propose, component, compose, impose, oppose \\
+tend/tens & 伸 & tent, tension, intense, extend, tendency, attend, intend, pretend \\
+sist/sta & 站 & assist, consist, resist, persist, distant, obstacle, substitute, exist \\
+ced/cess & 走 & exceed, excess, succeed, success, access, process, precede, proceed \\
+gress/grad & 迈 & grade, gradual, degree, graduate, progress, congress, aggressive \\
+ven/vent & 来 & event, adventure, invent, prevent, intervene, convenient, avenue, revenue \\
+cur & 跑 & course, excursion, occur, recur, currency, current \\
+spect & 看 & spectator, inspect, expect, suspect, respect, aspect, retrospect, prospect, perspective \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% --- 正文内容结束 --- %%
+
+\end{document}

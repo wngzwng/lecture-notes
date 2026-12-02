@@ -1,0 +1,622 @@
+\documentclass[a4paper]{article}
+
+% CJK support: prefer ctex, fallback to XeTeX native line breaking
+\IfFileExists{ctex.sty}{
+  \usepackage[fontset=fandol]{ctex}
+}{
+  % Fallback for minimal TeX installs (e.g. MacTeX Basic, TeX Live scheme-basic)
+  % without ctex/xeCJK. Uses XeTeX's built-in CJK line breaking.
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+  \IfFontExistsTF{Songti SC}{\setmainfont{Songti SC}}{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{}%
+  }
+  \IfFontExistsTF{Heiti SC}{\setsansfont{Heiti SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{}%
+  }
+}
+
+% Basic packages
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\emergencystretch=3em
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+\IfFileExists{pgfplots.sty}{
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+}{}
+
+% ===== Highlight boxes =====
+\newtcolorbox{knowledgebox}[1]{
+    enhanced, colback=blue!5!white, colframe=blue!75!black, colbacktitle=blue!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxrule=1pt, sharp corners
+}
+
+\newtcolorbox{importantbox}[1]{
+    enhanced, colback=yellow!10!white, colframe=yellow!80!black, colbacktitle=yellow!80!black,
+    coltitle=black, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{warningbox}[1]{
+    enhanced, colback=red!5!white, colframe=red!75!black, colbacktitle=red!75!black,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+\newtcolorbox{practicebox}[1]{
+    enhanced, colback=black!3!white, colframe=black!75, colbacktitle=black!75,
+    coltitle=white, fonttitle=\bfseries, title={#1}, sharp corners
+}
+
+% ===== Code listings =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red!60!black},
+    commentstyle=\color{green!60!black},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b,
+    extendedchars=false
+}
+
+% ===== Figure provenance and unit macros =====
+% \vtag goes inside \caption{...}; \srcnote{MM:SS--MM:SS} follows the figure environment.
+\newcommand{\vtag}{\protect\footnotemark}
+\newcommand{\srcnote}[1]{\footnotetext{视频画面时间区间：#1。若为裁剪图，时间区间仍对应原视频画面。}}
+% Units work in text and math mode; never hand-write $^\circ$ or \AA inside \mathrm.
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\angstrom}{\ensuremath{\text{\AA}}}
+
+% ===== Front-page metadata =====
+% Fill these in when generating notes.
+\newcommand{\notetitle}{Hermes的知识库《词根地图：国家篇》}
+\newcommand{\notesubtitle}{这七十五个高频词，只要记二十五个}
+\newcommand{\noteauthors}{课程笔记整理}
+\newcommand{\notedate}{\today}
+\newcommand{\videochannel}{Hermes的知识库}
+\newcommand{\videopublishdate}{2026年11月25日}
+\newcommand{\videoduration}{11分50秒}
+\newcommand{\videourl}{https://www.bilibili.com/video/BV13jyQzbEch/}
+\newcommand{\videocoverpath}{cover.jpg}
+
+\begin{document}
+
+% ===== Title page =====
+\begin{titlepage}
+\centering
+{\Large 课程笔记\par}
+\vspace{1.2cm}
+{\huge\bfseries \notetitle\par}
+\ifdefempty{\notesubtitle}{}{
+\vspace{0.3cm}
+{\large \notesubtitle\par}
+}
+\vspace{0.5cm}
+{\large \noteauthors\par}
+\vspace{0.3cm}
+{\large \notedate\par}
+\vspace{1.0cm}
+
+\ifdefempty{\videocoverpath}{
+{\small 请在生成笔记时填入视频封面图的本地路径。\par}
+}{
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{\videocoverpath}\par
+}
+
+\vfill
+\begin{tcolorbox}[width=0.9\textwidth, colback=black!2!white, colframe=black!60, sharp corners]
+\textbf{视频作者/频道}：\videochannel\par
+\textbf{发布日期}：\videopublishdate\par
+\textbf{视频时长}：\videoduration\par
+\textbf{视频链接}：
+\ifdefempty{\videourl}{
+未填写
+}{
+\href{\videourl}{\nolinkurl{\videourl}}
+}
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%% --- 正文内容开始 --- %%
+
+\section{母语者为什么不用背单词}
+
+开场问：为什么母语者不用背单词？讲者的回答是：因为他们靠拆。这七十五个（75个）高频词，只要记二十五个（25个）。本片是《词根地图系列》的国家篇，从“先得有人”一直走到立国、立法、买卖、守土与和平。结尾再次收束为：二十五个（25个）词根，七十五个（75个）词，搭起一个国家。
+
+\begin{importantbox}{本片的方法}
+先记住二十五个词根（人民、出生、迁移、同伴、站立、拉直、挑选、家、法、公正、交到手上、罚、证人、买卖、价值、相信、分给、干活、武器、结实、挡开、和平、界限等），再看前缀给出的方向。母语者不是把七十五个词形当作互不相关的条目来背，而是靠拆。
+\end{importantbox}
+
+本讲义只整理这一支约11分50秒的视频。片头以法律、证人等画面把国家篇的题目立起来，随即给出方法：先记住二十五个词根，再看前缀给出的方向。下面按讲者的路线走，例词以口播或画面实际出现者为准，不另外补出视频里没有点名的词。
+
+\section{先得有人：人民、市民、出生、迁移、同伴}
+
+\subsection{popul / publ：人民}
+
+让我们从人开始。\texttt{popul}是人民。一个地方所有的人加在一起，就是\texttt{population}，人口；人口普查查的就是这个数。\texttt{popul}换个拼法是\texttt{publ}：属于所有人、不归哪一个人的，就是\texttt{public}，公共的。公园、公交、公共厕所，都是它。把东西交到所有人面前，是\texttt{publish}，发布：书印出来叫出版，一条动态发出去也叫\texttt{publish}。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_01_population.jpg}
+\caption{从人民出发：\texttt{popul} 通向人口与公共的 \texttt{public}\vtag}
+\end{figure}
+\srcnote{00:00:11--00:00:24}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_02_publish.jpg}
+\caption{信息被发送出去，标出 \texttt{publish}：发布、出版\vtag}
+\end{figure}
+\srcnote{00:00:31--00:00:40}
+
+
+\subsection{civ：市民}
+
+人聚在一起，就有了城。\texttt{civ}是市民。先有市民，才有城，就是\texttt{city}，城市。最早指市民、后来一个国家的人也叫它的，是\texttt{citizen}，公民。\texttt{civil}是市民的，\texttt{ize}是变成：变成城里人那样过日子，就是\texttt{civilization}，文明。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_03_citizen.jpg}
+\caption{城里的人标出 \texttt{citizen}：最早指市民，后来也指公民\vtag}
+\end{figure}
+\srcnote{00:00:49--00:01:06}
+
+
+\subsection{nat：出生}
+
+人从哪儿来？\texttt{nat}是出生。\texttt{native}是本地的；\texttt{native speaker}就是从出生起就说这门语言的人。出生在一起的一群人，是\texttt{nation}，民族、国家。所以\texttt{national}既是民族的，也是国家的。\texttt{inter}是之间：国和国之间的，是\texttt{international}，国际的。国际航班、国际比赛，都用它。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_nation.jpg}
+\caption{人群聚成一块土地，标出 \texttt{nation}：民族，也是国家\vtag}
+\end{figure}
+\srcnote{00:01:17--00:01:32}
+
+
+\subsection{migr：迁移}
+
+人还会搬家。\texttt{migr}是迁移。候鸟南飞是它，人搬去别的城市也是它，就是\texttt{migrate}。前面加\texttt{im}，进来：搬进来住的人，对搬进去的那个地方来说是进来的人，就是\texttt{immigrant}，移民。换成\texttt{e}，出去：\texttt{emigrate}，移居国外。一个进、一个出，方向正好相反。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_migrate.jpg}
+\caption{迁徙的弧线标出 \texttt{migrate}：候鸟南飞，人也搬家\vtag}
+\end{figure}
+\srcnote{00:01:36--00:01:50}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_06_emigrate.jpg}
+\caption{往外搬出的方向标出 \texttt{emigrate}，与搬进来的 immigrant 相对\vtag}
+\end{figure}
+\srcnote{00:01:53--00:02:00}
+
+
+\subsection{soci：同伴}
+
+人和人要连起来。\texttt{soci}是同伴。一个人不叫社会，连起来才是\texttt{society}，社会。\texttt{social}是社交的；\texttt{social media}，社交媒体，就是让你找同伴的地方。\texttt{as}是朝着：朝着他走过去、做他的同伴，就是\texttt{associate}，联系在一起；当名词用，是同事、伙伴。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_society.jpg}
+\caption{人与人连成网络，标出 \texttt{society}：连起来才是社会\vtag}
+\end{figure}
+\srcnote{00:02:04--00:02:16}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_08_associate.jpg}
+\caption{节点互相连接，标出 \texttt{associate}：联系在一起，也是同事、伙伴\vtag}
+\end{figure}
+\srcnote{00:02:17--00:02:28}
+
+
+\subsection{本章小结}
+
+国家还没立起来以前，先要有人。人民聚成人口和公共事务，市民聚成城市和文明；讲者特别点出「先有市民，才有城」。出生把人写成民族与国家，\texttt{native speaker}被解释成从出生起就说这门语言的人。迁移分出进与出，同伴把人连成社会。\texttt{im}进来与\texttt{e}出去在移民一词上方向正好相反，是本段最干净的一条前缀对照。
+
+\section{立得住：站立、拉直、挑选、家、公文}
+
+\subsection{stat：站立}
+
+人多了，得有东西立起来。\texttt{stat}是站立。一个立得住的整体，叫\texttt{state}，既是状态，也是国家。广场中间站着的那位，是\texttt{statue}，雕像。国家要管事，先得数数：多少人，多少地，多少粮。这些国家的数字，就是\texttt{statistics}，统计。\texttt{con}是一起，\texttt{stitu}还是立：一块一块一起立起来，是\texttt{constitution}，构成；一个国家的根本法，也叫它：宪法。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_09_state.jpg}
+\caption{立住的殿堂标出 \texttt{state}：状态，也是国家\vtag}
+\end{figure}
+\srcnote{00:02:33--00:02:45}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_statistics.jpg}
+\caption{并排的数字柱标出 \texttt{statistics}：国家要管事，先得数数\vtag}
+\end{figure}
+\srcnote{00:02:50--00:03:05}
+
+
+\subsection{reg：拉直}
+
+立起来之后要管。\texttt{reg}本义是拉直。拉丁语的尺子叫\texttt{regula}。照着尺子来的，就是\texttt{regular}，有规律的、定期的；店里的常客，也叫\texttt{regular}。路口的红绿灯干的就是\texttt{regulate}，调节、监管。地图上一块一块的，是\texttt{region}，地区。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_11_regulate.jpg}
+\caption{路口红绿灯标出 \texttt{regulate}：调节、监管\vtag}
+\end{figure}
+\srcnote{00:03:12--00:03:28}
+
+
+\subsection{lect：挑}
+
+\texttt{se}是分开：挑出来、放到一边，就是\texttt{select}，挑选；购物车里打勾的那一下，就是它。\texttt{col}是一起：把东西挑到一起，是\texttt{collect}，收集。收快递、收邮票，都是它。\texttt{e}是出来：从一群人里挑出一个，是\texttt{elect}，选举。一人一票，票多的那个被挑出来。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_12_select.jpg}
+\caption{打勾挑选，标出 \texttt{select}\vtag}
+\end{figure}
+\srcnote{00:03:35--00:03:46}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_13_elect.jpg}
+\caption{从一群人里挑出一个，标出 \texttt{elect} 选举\vtag}
+\end{figure}
+\srcnote{00:03:51--00:04:00}
+
+
+\subsection{dom：家}
+
+\texttt{dom}是家。家里说了算的人，叫主人。把家放大到一个国家，国内的也是它：国内航班，\texttt{domestic flight}。\texttt{dominate}是占主导、支配；一场比赛一边倒，也用它。\texttt{domain}是领域，网上的地盘叫域名，也是这个词。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_14_domestic.jpg}
+\caption{把家放大到国境之内，标出 \texttt{domestic}\vtag}
+\end{figure}
+\srcnote{00:04:05--00:04:20}
+
+
+\subsection{diplom：对折的公文}
+
+管好家里，还要和外面打交道。古时候正式的公文都折成两折；后来专指毕业证书，文凭。那份公文证明他代表谁，就是\texttt{diplomat}，外交官。一张对折的纸，折出了一整个行当，是\texttt{diplomacy}，外交。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_15_diplomat.jpg}
+\caption{对折的公文通向 \texttt{diplomat}（外交官）与外交\vtag}
+\end{figure}
+\srcnote{00:04:30--00:04:48}
+
+
+\subsection{本章小结}
+
+有了人之后，要有立得住的整体：国家、雕像、统计数字和宪法都从“站立”来。管，是把尺子拉直；选，是把东西或人挑出来；家放大就是国内，对折的公文变成外交。方向再次起作用：\texttt{con}一起立成宪法，\texttt{se}分开是挑选，\texttt{e}出来是选举。
+
+\section{立规矩：法、公正、命令、罚、证人}
+
+\subsection{leg：法}
+
+有了国家，就要立规矩。\texttt{leg}是法。\texttt{legal}是合法的；前面加个\texttt{il}，不，就是\texttt{illegal}，违法的。\texttt{legis}是法，\texttt{late}是提出来：把法提出来、定下来，是\texttt{legislate}，立法；立出来的法，叫\texttt{legislation}。\texttt{privi}是单独、只给某一个人定的法，是\texttt{privilege}，特殊待遇、特权。会员专属通道，就是一种\texttt{privilege}。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_16_legislate.jpg}
+\caption{议事厅上标出 \texttt{legislate}：把法提出来、定下来\vtag}
+\end{figure}
+\srcnote{00:04:52--00:05:10}
+
+
+\subsection{jus：公正}
+
+法要公正。\texttt{jus}是公正。\texttt{justice}是正义，也指司法；天平两边一样重。讲者把法官拆成「法」加上「说」：把法说出来的人，是\texttt{judge}，法官；当动词用，是判断。\texttt{pre}是预先：还没看清楚，就先下了判断，是\texttt{prejudice}，偏见。《傲慢与偏见》的偏见，就是它。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_17_justice.jpg}
+\caption{天平标出公正：通向 \texttt{justice} 与判断\vtag}
+\end{figure}
+\srcnote{00:05:20--00:05:32}
+
+
+\subsection{mand：交到手上}
+
+规矩要有人下达。\texttt{mand}是交到手上。\texttt{command}是命令、指挥；发给电脑的每一条指令，也叫\texttt{command}。\texttt{demand}是要求，经济学里的需求也是它。\texttt{mandatory}是强制的：表单里带红星的必填项，就是\texttt{mandatory}。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_18_command.jpg}
+\caption{指令被发出，标出 \texttt{command}：命令，也是计算机指令\vtag}
+\end{figure}
+\srcnote{00:05:49--00:06:10}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_19_mandatory.jpg}
+\caption{带红星的必填表单标出 \texttt{mandatory}：强制的\vtag}
+\end{figure}
+\srcnote{00:06:06--00:06:16}
+
+
+\subsection{pen：罚}
+
+不守规矩，就要罚。\texttt{pen}是罚。\texttt{punish}是惩罚，名词是\texttt{punishment}。\texttt{penalty}是处罚、罚款；足球里的点球也叫\texttt{penalty}。它和\texttt{punish}是同一个来源，最早的意思就是罚；摸了罚，所以疼——这就是\texttt{pain}，疼痛。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_20_punish.jpg}
+\caption{罚与疼被放在一起：\texttt{punish}、\texttt{penalty}，以及同源的 \texttt{pain}\vtag}
+\end{figure}
+\srcnote{00:06:18--00:06:37}
+
+
+\subsection{test：证人}
+
+罚之前要有证据。\texttt{test}是证人。法庭上举手宣誓的那一位，在\texttt{testify}，作证。白纸黑字记下来、可以当证据的，是\texttt{testimony}，证词。\texttt{con}是一起：两边都把证人叫来，各说各的理，就是\texttt{contest}，争夺、比赛。歌唱比赛，就是\texttt{singing contest}。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_21_testimony.jpg}
+\caption{证人席与记录，标出 \texttt{testimony} 证词\vtag}
+\end{figure}
+\srcnote{00:06:42--00:07:00}
+
+
+\subsection{本章小结}
+
+规矩这一段沿着“有法、要公正、有人下达、不守就罚、罚之前要有证据”往前走。\texttt{il-}把合法翻成违法，\texttt{pre-}把判断做成偏见，\texttt{con}把两边的证人叫到一起变成比赛。\texttt{pain}被讲成与惩罚同源：摸了罚，所以疼。这是讲者给出的记忆线索，用来把疼和罚留在同一条线上。
+
+\section{做买卖与守住它：市场、价值、信用、分配、劳动、武力、和平、界限}
+
+\subsection{merc：买卖}
+
+规矩定了，可以放心做买卖。\texttt{merc}是买卖，传到英语里，词形变成了\texttt{mark}，就是\texttt{market}，市场。\texttt{com}是一起：你卖我买，有来有往，是\texttt{commerce}，商业、贸易。电商，就是\texttt{e-commerce}。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_22_commerce.jpg}
+\caption{有来有往的交易标出 \texttt{commerce}：商业、贸易\vtag}
+\end{figure}
+\srcnote{00:07:11--00:07:28}
+
+
+\subsection{val：价值}
+
+价签上的数字是\texttt{value}，价值；一个人看重什么，也是它。给房子估价、给员工打绩效，是\texttt{evaluate}，评估。\texttt{val}还有一层意思，有力、还有效力的，是\texttt{valid}，有效的。车票过期了，就不\texttt{valid}了。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_23_value.jpg}
+\caption{价签上的数字标出 \texttt{value}，并通向有效的 \texttt{valid}\vtag}
+\end{figure}
+\srcnote{00:07:33--00:07:52}
+
+
+\subsection{cred：相信}
+
+买卖靠的是信任。\texttt{cred}是相信。别人相信你会还，才肯先把东西给你，这就是\texttt{credit}，信用。信用卡是\texttt{credit card}；大学里的学分也叫\texttt{credit}：学校认你学过了。\texttt{in}是不，\texttt{ible}是能：没法相信的，是\texttt{incredible}，难以置信的。夸一件事好得不像真的，也说\texttt{incredible}。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_24_credit.jpg}
+\caption{信用被交出，标出 \texttt{credit}：信用卡，学分也是它\vtag}
+\end{figure}
+\srcnote{00:07:59--00:08:16}
+
+
+\subsection{tribut：分给}
+
+挣了钱，要分。\texttt{tribut}是分给。捐款、给团队出一份力，是\texttt{contribute}，贡献。\texttt{dis}是分开：把一大份拆开，分到每个人手里，是\texttt{distribute}，分发、分配。发传单、派快递，都是它。算在一个东西头上的特点，叫属性，是\texttt{attribute}，归因于。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_25_distribute.jpg}
+\caption{把一份拆到每个人手里，标出 \texttt{distribute}\vtag}
+\end{figure}
+\srcnote{00:08:27--00:08:48}
+
+
+\subsection{labor：干活}
+
+钱从哪儿来？\texttt{labor}是干活，也是劳动、劳动力。劳动节，就是\texttt{Labor Day}。\texttt{atory}是场所：干活的地方，后来专门指做实验的地方，\texttt{laboratory}，实验室，口语里就叫\texttt{lab}。一起干活，是\texttt{collaborate}，合作；两个品牌出联名款，简称\texttt{collab}。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_26_laboratory.jpg}
+\caption{实验场所标出 \texttt{laboratory}，口语里叫 lab\vtag}
+\end{figure}
+\srcnote{00:08:56--00:09:14}
+
+
+\subsection{arm / fort：武器与结实}
+
+最后一步，守住这一切。\texttt{arm}是武器。\texttt{army}是军队；海军、空军另有名字，\texttt{army}专指陆军。意大利语里有一声喊：\texttt{all'arme}，拿起武器。喊着喊着连成了一个词，\texttt{alarm}，警报；每天早上叫你起床的闹钟也是它。\texttt{disarm}是解除武装；一个微笑让人放下戒备，也叫\texttt{disarm}。
+
+\texttt{fort}是强、结实。\texttt{fort}是堡垒，加长版\texttt{fortress}是要塞。\texttt{ef}是出来：把力气全使出来，是\texttt{effort}，努力；口语里的\texttt{make an effort}，就是使一把劲。\texttt{re}是再，\texttt{force}是力：再加一层力，是\texttt{reinforce}，加固、增援。钢筋混凝土，就是\texttt{reinforced concrete}。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_27_arm.jpg}
+\caption{武器一词标出 \texttt{arm}，通向军队 army\vtag}
+\end{figure}
+\srcnote{00:09:20--00:09:36}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_28_alarm.jpg}
+\caption{士兵被喊声召集，标出 \texttt{alarm}：警报，也是闹钟\vtag}
+\end{figure}
+\srcnote{00:09:31--00:09:45}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_29_reinforce.jpg}
+\caption{再加一层力，标出 \texttt{reinforce}：加固、增援\vtag}
+\end{figure}
+\srcnote{00:10:01--00:10:12}
+
+
+\subsection{fend：挡开}
+
+\texttt{de}是挡开：把打过来的挡开，是\texttt{defend}，防守、保卫。球场上的后卫，就叫\texttt{defender}。\texttt{of}是冲着：冲着对方打过去，是\texttt{offend}，冒犯；名词\texttt{offense}是进攻。\texttt{defence}念快了，掉了开头的\texttt{de}，剩下\texttt{fence}：挡在外面的那一圈，栅栏。击剑也叫\texttt{fencing}。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_30_defend.jpg}
+\caption{把打击挡开，标出 \texttt{defend}：防守，后卫就是 defender\vtag}
+\end{figure}
+\srcnote{00:10:17--00:10:32}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_31_fence.jpg}
+\caption{挡在外面的一圈栅栏标出 \texttt{fence}；击剑也叫 fencing\vtag}
+\end{figure}
+\srcnote{00:10:33--00:10:42}
+
+
+\subsection{pac：和平}
+
+守得住，是为了不用打。\texttt{pac}是和平，英语里拼成\texttt{peace}，拼法软了一点，意思一点没变。\texttt{ific}是使它变成：让一切平静下来的，是\texttt{Pacific}，太平洋。讲者说，当年航海的人正好碰上风平浪静，就这么叫了。还有一个你想不到的：\texttt{pay}，付钱。它最早的意思是让对方平静下来——欠了账，人家不消停；把钱付了，对方就平静了。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_32_pacific.jpg}
+\caption{风平浪静的海面标出 \texttt{pac}，通向 peace 与太平洋 Pacific\vtag}
+\end{figure}
+\srcnote{00:10:47--00:11:00}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_33_pay.jpg}
+\caption{把钱付出去，标出 \texttt{pay}：最早是让对方平静下来\vtag}
+\end{figure}
+\srcnote{00:11:01--00:11:12}
+
+
+\subsection{lim：界限}
+
+\texttt{lim}是界线，也是门槛。\texttt{limit}是界限、限制；限速牌上写的，就是\texttt{speed limit}。\texttt{e}是出去，\texttt{limin}是门槛：赶到门槛外面去，是\texttt{eliminate}，淘汰、消除。选秀节目里被淘汰，就是\texttt{eliminated}。\texttt{pre}是前面：还在门槛前面、没正式进门的，是\texttt{preliminary}，初步的。比赛里的预赛，也是它。
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_34_eliminate.jpg}
+\caption{把人赶到门槛外面，标出 \texttt{eliminate}：淘汰、消除\vtag}
+\end{figure}
+\srcnote{00:11:15--00:11:28}
+
+\Needspace{10\baselineskip}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_35_preliminary.jpg}
+\caption{还在门槛前面：\texttt{preliminary} 初步的；片尾收束为二十五个词根、七十五个词\vtag}
+\end{figure}
+\srcnote{00:11:32--00:11:47}
+
+
+\subsection{本章小结}
+
+买卖一段把市场、价值、信用、分配和劳动连成一条账：先有市场和往来，再有价钱和效力，信用让人肯先给，挣了再分，钱从干活来。守土一段把武器、堡垒、挡开、栅栏、和平与门槛收在一起：\texttt{army}专指陆军，海军、空军另有名字；警报来自意大利语里“拿起武器”的一声喊，闹钟也沿用同一个词。付钱最早是为了让对方平静——欠了账人家不消停，把钱付了对方就平静了。淘汰则是把人赶到门槛外面，预赛还停在门槛前面。太平洋的命名，被讲成当年航海的人正好碰上风平浪静。片尾在\texttt{preliminary}之后直接收束，没有另出测验词。
+
+\section{总结与延伸}
+
+讲者的开头和结尾是同一句话的两种说法。片头问为什么母语者不用背单词，回答是因为他们靠拆：这七十五个（75个）高频词，只要记二十五个（25个）。片尾不再设测验题，只把地图收成一句：二十五个（25个）词根，七十五个（75个）词。本讲义据此列出视频里实际讲到的词根与例词，不强行补足未讲解的节点。
+
+\begin{table}[H]
+\centering
+\small
+\caption{国家篇视频中出现的词根与例词}
+\begin{tabular}{llp{0.52\textwidth}}
+\toprule
+词根 & 事物/动作 & 视频中的例词 \\
+\midrule
+popul/publ & 人民 & population, public, publish \\
+civ & 市民 & city, citizen, civil, civilization \\
+nat & 出生 & native, nation, national, international \\
+migr & 迁移 & migrate, immigrant, emigrate \\
+soci & 同伴 & society, social, associate \\
+stat & 站立 & state, statue, statistics, constitution \\
+reg & 拉直 & regular, regulate, region \\
+lect & 挑 & select, collect, elect \\
+dom & 家 & domestic, dominate, domain \\
+diplom & 对折公文 & diplomat, diplomacy \\
+leg & 法 & legal, illegal, legislate, legislation, privilege \\
+jus & 公正 & justice, judge, prejudice \\
+mand & 交到手上 & command, demand, mandatory \\
+pen & 罚 & punish, punishment, penalty, pain \\
+test & 证人 & testify, testimony, contest \\
+merc & 买卖 & market, commerce, e-commerce \\
+val & 价值 & value, evaluate, valid \\
+cred & 相信 & credit, incredible \\
+tribut & 分给 & contribute, distribute, attribute \\
+labor & 干活 & labor, laboratory (lab), collaborate \\
+arm & 武器 & army, alarm, disarm \\
+fort/force & 结实、力 & fort, fortress, effort, reinforce \\
+fend & 挡开 & defend, offend, offense, fence, fencing \\
+pac & 和平 & peace, Pacific, pay \\
+lim & 界限 & limit, eliminate, preliminary \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+对读者最有用的压缩是：先问“这是立国过程里的哪一步”，再问“前缀把它推向哪个方向”。进来的人是\texttt{immigrant}，出去的人是\texttt{emigrate}；挑到一边是\texttt{select}，挑出来做代表是\texttt{elect}；挡开是防守，冲着打过去是冒犯；付账是为了让对方平静。同一系列的动作篇和天地篇换了另外一组词根，不在本篇里展开。
+
+%% --- 正文内容结束 --- %%
+
+\end{document}
